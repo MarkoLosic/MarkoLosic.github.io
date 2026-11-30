@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="sr" data-theme="dark" data-static-lang="sr" data-alt-url="../../../blog/test-doubles-mocks-stubs-fakes/">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mockovi, stubovi i fejkovi: testni dubleri koji prolaze dok ti se integracija lomi — Marko Lošić</title>
+  <meta name="description" content="Jednostavan vodič kroz mockove, stubove i fejkove — zamjene koje testeri koriste umjesto pravih sistema — i konkretne načine na koje svaka od njih može da prop…">
+  <link rel="canonical" href="https://markolosic.github.io/sr/blog/test-doubles-mocks-stubs-fakes/">
+  <link rel="alternate" hreflang="en" href="https://markolosic.github.io/blog/test-doubles-mocks-stubs-fakes/">
+  <link rel="alternate" hreflang="sr" href="https://markolosic.github.io/sr/blog/test-doubles-mocks-stubs-fakes/">
+  <link rel="alternate" hreflang="x-default" href="https://markolosic.github.io/blog/test-doubles-mocks-stubs-fakes/">
+  <meta name="author" content="Marko Lošić">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#07090d">
+  <meta property="og:site_name" content="Marko Lošić">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="sr_RS">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:title" content="Mockovi, stubovi i fejkovi: testni dubleri koji prolaze dok ti se integracija lomi — Marko Lošić">
+  <meta property="og:description" content="Jednostavan vodič kroz mockove, stubove i fejkove — zamjene koje testeri koriste umjesto pravih sistema — i konkretne načine na koje svaka od njih može da prop…">
+  <meta property="og:url" content="https://markolosic.github.io/sr/blog/test-doubles-mocks-stubs-fakes/">
+  <meta property="og:image" content="https://markolosic.github.io/assets/blog/test-doubles-mocks-stubs-fakes.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="670">
+  <meta property="og:image:alt" content="Mockovi, stubovi i fejkovi: testni dubleri koji prolaze dok ti se integracija lomi">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Mockovi, stubovi i fejkovi: testni dubleri koji prolaze dok ti se integracija lomi — Marko Lošić">
+  <meta name="twitter:description" content="Jednostavan vodič kroz mockove, stubove i fejkove — zamjene koje testeri koriste umjesto pravih sistema — i konkretne načine na koje svaka od njih može da prop…">
+  <meta name="twitter:image" content="https://markolosic.github.io/assets/blog/test-doubles-mocks-stubs-fakes.jpg">
+  <link rel="alternate" type="application/rss+xml" title="Marko Lošić — Blog" href="https://markolosic.github.io/rss.xml">
+  <link rel="alternate" type="text/markdown" title="Marko Lošić — LLMs.txt" href="https://markolosic.github.io/llms.txt">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","@id":"https://markolosic.github.io/sr/blog/test-doubles-mocks-stubs-fakes/#article","headline":"Mockovi, stubovi i fejkovi: testni dubleri koji prolaze dok ti se integracija lomi","description":"Jednostavan vodič kroz mockove, stubove i fejkove — zamjene koje testeri koriste umjesto pravih sistema — i konkretne načine na koje svaka od njih može da propusti bug.","image":"https://markolosic.github.io/assets/blog/test-doubles-mocks-stubs-fakes.jpg","url":"https://markolosic.github.io/sr/blog/test-doubles-mocks-stubs-fakes/","inLanguage":"sr","wordCount":1306,"articleSection":"test-automation","mainEntityOfPage":{"@type":"WebPage","@id":"https://markolosic.github.io/sr/blog/test-doubles-mocks-stubs-fakes/"},"datePublished":"2026-11-30T09:00:00.000Z","dateModified":"2026-11-30T09:00:00.000Z","keywords":"test-automation, test-strategy, api-testing","author":{"@type":"Person","@id":"https://markolosic.github.io/#person","name":"Marko Lošić","jobTitle":"QA Engineer","url":"https://markolosic.github.io/","image":"https://markolosic.github.io/assets/marko.jpg","sameAs":["https://www.linkedin.com/in/markolo%C5%A1i%C4%87/","https://github.com/MarkoLosic"]},"publisher":{"@type":"Person","@id":"https://markolosic.github.io/#person","name":"Marko Lošić","jobTitle":"QA Engineer","url":"https://markolosic.github.io/","image":"https://markolosic.github.io/assets/marko.jpg","sameAs":["https://www.linkedin.com/in/markolo%C5%A1i%C4%87/","https://github.com/MarkoLosic"]}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Početna","item":"https://markolosic.github.io/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://markolosic.github.io/sr/blog/"},{"@type":"ListItem","position":3,"name":"Mockovi, stubovi i fejkovi: testni dubleri koji prolaze dok ti se integracija lomi","item":"https://markolosic.github.io/sr/blog/test-doubles-mocks-stubs-fakes/"}]}]}</script>
+  <meta property="article:published_time" content="2026-11-30T09:00:00.000Z">
+  <meta property="article:modified_time" content="2026-11-30T09:00:00.000Z">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 13 13' shape-rendering='crispEdges'%3E%3Crect width='13' height='13' rx='3' fill='%2307090d'/%3E%3Cpath d='M10 3h1v1h-1zM9 4h2v1h-2zM2 5h1v1h-1zM8 5h2v1h-2zM2 6h2v1h-2zM7 6h2v1h-2zM3 7h2v1h-2zM6 7h2v1h-2zM4 8h3v1h-3zM5 9h1v1h-1z' fill='%2334d399'/%3E%3C/svg%3E">
+  <link rel="preload" href="../../../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../../assets/fonts.css">
+  <link rel="stylesheet" href="../../../styles.css">
+  <link rel="stylesheet" href="../../../blog/blog.css">
+  <script>
+    try {
+      var t = localStorage.getItem('theme');
+      if (!t) t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+      document.documentElement.dataset.theme = t;
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  <div class="progress" id="progress" aria-hidden="true"></div>
+  <div class="bg-glow" aria-hidden="true"><span></span><span></span></div>
+
+  <header class="nav" id="nav">
+    <a class="brand" href="../../../" aria-label="Marko Lošić — home">
+      <span class="brand-mark"><svg class="px" viewBox="0 0 9 9" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M8 1h1v1h-1zM7 2h2v1h-2zM0 3h1v1h-1zM6 3h2v1h-2zM0 4h2v1h-2zM5 4h2v1h-2zM1 5h2v1h-2zM4 5h2v1h-2zM2 6h3v1h-3zM3 7h1v1h-1z"/></svg></span>
+      <span class="brand-name">Marko&nbsp;Lošić</span>
+    </a>
+    <nav class="links" id="links" aria-label="Primary">
+      <a href="../../../#top" data-i18n="nav_about">O meni</a>
+      <a href="../../../#skills" data-i18n="nav_skills">Vještine</a>
+      <a href="../../../#ai" data-i18n="nav_ai">AI</a>
+      <a href="../../../#experience" data-i18n="nav_exp">Iskustvo</a>
+      <a href="../../../#education" data-i18n="nav_edu">Obrazovanje</a>
+      <a href="../../../sr/blog/" class="active" data-i18n="nav_blog">Blog</a>
+      <a href="../../../#contact" data-i18n="nav_contact">Kontakt</a>
+    </nav>
+    <div class="tools">
+      <button class="pill-btn" id="lang" type="button" aria-label="Switch language">
+        <span data-lang-label="en">EN</span><span class="sep">/</span><span data-lang-label="sr">SR</span>
+      </button>
+      <button class="icon-btn" id="theme" type="button" aria-label="Toggle light / dark theme">
+        <svg class="px i-moon" viewBox="0 0 9 9" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M3 0h4v1h-4zM2 1h2v1h-2zM1 2h2v1h-2zM1 3h2v1h-2zM1 4h2v1h-2zM1 5h2v1h-2zM8 5h1v1h-1zM2 6h2v1h-2zM7 6h2v1h-2zM3 7h5v1h-5z"/></svg>
+        <svg class="px i-sun" viewBox="0 0 9 9" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M4 0h1v1h-1zM1 1h1v1h-1zM7 1h1v1h-1zM3 2h3v1h-3zM2 3h5v1h-5zM0 4h1v1h-1zM2 4h5v1h-5zM8 4h1v1h-1zM2 5h5v1h-5zM3 6h3v1h-3zM1 7h1v1h-1zM7 7h1v1h-1zM4 8h1v1h-1z"/></svg>
+      </button>
+      <button class="icon-btn menu-btn" id="menu" type="button" aria-label="Menu" aria-expanded="false">
+        <svg class="px" viewBox="0 0 9 9" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M0 1h9v1h-9zM0 4h9v1h-9zM0 7h9v1h-9z"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main class="wrap post-wrap">
+    <a class="back" href="../"><svg class="px" viewBox="0 0 9 9" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M3 1h1v1h-1zM2 2h1v1h-1zM1 3h1v1h-1zM0 4h9v1h-9zM1 5h1v1h-1zM2 6h1v1h-1zM3 7h1v1h-1z"/></svg> <span>Svi članci</span></a>
+    <article>
+      <header class="post-head">
+        <div class="meta"><time datetime="2026-11-30" data-fmt="long">30. novembar 2026.</time><span>·</span><span>6 min čitanja</span></div>
+        <h1>Mockovi, stubovi i fejkovi: testni dubleri koji prolaze dok ti se integracija lomi</h1>
+        <p class="lead">Jednostavan vodič kroz mockove, stubove i fejkove — zamjene koje testeri koriste umjesto pravih sistema — i konkretne načine na koje svaka od njih može da propusti bug.</p>
+        <div class="tags"><span>test-automation</span><span>test-strategy</span><span>api-testing</span></div>
+      </header>
+      <div class="prose"><p>Testovi pozelene, deploy ode u produkciju, a sistem se ipak polomi. U devet od deset slučajeva, analiza nakon incidenta otkrije neku &quot;zamjenu&quot; koja se pretvarala da je pravi dio sistema — i tiho lagala o tome kako se taj pravi dio zapravo ponaša. U testiranju se te zamjene zovu testni dubleri (test doubles), a tri najčešće vrste — mockovi, stubovi i fejkovi — otkazuju na tri različita načina. Pogrešan izbor za dati posao jedan je od najčešćih razloga zašto zeleni testovi postoje uporedo sa polomljenim sistemom.</p>
+<p><img src="../../../assets/blog/test-doubles-mocks-stubs-fakes.jpg" alt="Izometrijska ilustracija: radnici ubacuju zamjenske kutije u sistem za plaćanje i servere — kartonski server i drveni terminal za kartice dobijaju zelene kvačice, dok su pravi kablovi između njih presječeni i varniče" width="1200" height="670" fetchpriority="high" decoding="async"></p>
+<h2 id="zašto-uopšte-koristiti-zamjenu">Zašto uopšte koristiti zamjenu</h2>
+<p>Većina softvera zavisi od drugih sistema koje ne kontroliše: procesora plaćanja, servisa za slanje mejlova, baze podataka, API-ja drugog tima. Kad testiraš svoj kod, obično ne želiš da svaki put zoveš pravi procesor plaćanja ili udaraš u pravu bazu — sporo je, košta, i ne želiš da ti testiranje slučajno naplati pravu karticu. Zato ubaciš zamjenu: nešto što tvom kodu izgleda kao prava zavisnost, ali je jednostavno, brzo i potpuno pod tvojom kontrolom. Ta zamjena je testni dubler, isto kao što kaskader mijenja glumca u opasnoj sceni.</p>
+<p>Tri uobičajene vrste testnih dublera odgovaraju na različita pitanja, i problem počinje kad ih pomiješaš.</p>
+<p><strong>Stub</strong> samo vraća unaprijed pripremljen odgovor. Nije ga briga kako je korišćen — jednostavno kaže &quot;kad pitaš za stanje na računu korisnika, reći ću ti 1.500 $&quot;, šta god da se desi. Stub koristiš kad želiš da kontrolišeš šta zavisnost vraća (npr. da lažni procesor plaćanja kaže &quot;plaćanje uspjelo&quot;), a ništa drugo te ne zanima.</p>
+<p><strong>Mock</strong> provjerava da li je tvoj kod <em>uradio pravu stvar</em>, a ne šta je dobio nazad. Mock ti omogućava da nakon testa potvrdiš da je tvoj kod zaista pozvao procesor plaćanja, sa pravim iznosom, pravi broj puta. Stub odgovara na pitanje &quot;šta je zavisnost odgovorila&quot;; mock odgovara na pitanje &quot;da li se moj kod ispravno ponio prema zavisnosti&quot;.</p>
+<p><strong>Fejk</strong> (fake) je pojednostavljena, ali stvarno funkcionalna verzija prave stvari — prava logika, a ne pripremljen odgovor. Lažna baza podataka koja živi u memoriji umjesto prave, ali zaista čuva i vraća podatke kao što bi prava baza, jeste fejk. Napraviti ga traži više truda nego stub, ali pošto se ponaša kao pravi sistem, može da uhvati probleme koje niko nije unaprijed predvidio.</p>
+<p>| | Šta provjerava | Jednostavan način da ga zamisliš |<br>|---|---|---|<br>| Stub | Odgovor koji vraća | Napisana replika: &quot;reci ovo šta god da se desi&quot; |<br>| Mock | Da li je ispravno korišćen | Ček-lista: &quot;da li si me pozvao na pravi način?&quot; |<br>| Fejk | Pravo, pojednostavljeno ponašanje | Igračka-verzija prave stvari koja zaista radi |</p>
+<h2 id="konkretan-primjer">Konkretan primjer</h2>
+<p>Zamisli online kasu: kad kupac plati, sistem mora da (1) naplati karticu preko procesora plaćanja i (2) smanji stanje artikla na lageru. Test za ovo bi mogao obje stvari da zamijeni mockovima — zamjenama koje samo bilježe &quot;da li sam ispravno pozvan?&quot; — ovako:</p>
+<pre><code class="lang-python">def test_checkout_charges_and_decrements_stock():
+    payment_mock = Mock()       # zamjena za pravi procesor plaćanja
+    inventory_mock = Mock()     # zamjena za pravi sistem lagera
+    checkout = CheckoutService(payment_mock, inventory_mock)
+
+    checkout.complete_order(order)
+
+    # Provjera: da li je kasa tražila od procesora plaćanja da naplati pravi iznos?
+    payment_mock.charge.assert_called_once_with(order.total)
+    # Provjera: da li je kasa rekla lageru da smanji pravi artikal za pravu količinu?
+    inventory_mock.decrement.assert_called_once_with(order.sku, order.qty)</code></pre>
+<p>Jednostavno rečeno: ovaj test nikad ne razgovara sa pravim procesorom plaćanja niti sa pravom bazom lagera. Samo provjerava da je kod kase <em>pokušao</em> da uradi prave stvari. To je zaista korisno — ali obrati pažnju šta ne može da uhvati. Ne govori ništa o tome šta se dešava ako pravi procesor plaćanja odgovori sa &quot;kartica odbijena&quot;, ili ako njegov pravi odgovor izgleda drugačije nego što je zamjena pretpostavila. Ako je pravi procesor prije šest mjeseci dodao novo obavezno polje u odgovor, a niko nije ažurirao zamjenu, ovaj test bi i danas prolazio, slijep za razliku. To je zamka: mock nameće samo oblik koji si mu rekao da očekuje, a ne oblik koji pravi sistem danas zaista proizvodi.</p>
+<p>Fejk sužava taj jaz. Lažni sistem lagera, napravljen sa pravom (iako pojednostavljenom) logikom, zaista će odbiti da proda artikal kad stanje padne na nulu — isto kao pravi sistem — pa taj slučaj možeš da testiraš bez ručnog skriptovanja. Za sam procesor plaćanja ne može da pomogne, jer ne kontrolišeš kako se taj spoljni sistem ponaša. Ali pokazuje opštu ideju: gdje god možeš da priuštiš malu, stvarno funkcionalnu zamjenu umjesto skriptovane, dobijaš test koji izvršava pravu logiku umjesto testa koji samo ponavlja pretpostavke koje si već imao.</p>
+<h2 id="gdje-ovo-krene-po-zlu">Gdje ovo krene po zlu</h2>
+<p><strong>Zamjena za sistem koji ne kontrolišeš.</strong> Ako test napravi zamjenu koja kopira tačan oblik odgovora spoljnog servisa (procesora plaćanja, API-ja za dostavu, biblioteke treće strane), a taj servis kasnije promijeni svoj pravi odgovor, zamjena se ne mijenja sa njim. Test nastavlja da prolazi jer provjerava samo svoju zamrznutu pretpostavku, dok se prava veza tiho lomi. Rješenje je da između svog sistema i spoljnog servisa staviš tanak sloj sopstvenog koda, testiraš protiv tog sloja, i zadržiš bar jedan test koji povremeno razgovara sa pravim servisom.</p>
+<p><strong>Zamjene kojima fale dijelovi.</strong> Ako zamjena sadrži samo ono nekoliko detalja koje trenutni test slučajno provjerava, može tiho da izostavi druge detalje na koje se oslanjaju drugi dijelovi sistema. Ništa u testu ne primjećuje rupu, jer mu nikad nije rečeno da je traži — pa se pokaže tek kad pravi podaci, sa svim svojim pravim detaljima, stignu u produkciju.</p>
+<p><strong>Provjeravanje zamjene umjesto pravog ponašanja.</strong> Lako je završiti tako da provjeravaš &quot;da li je moja zamjena korišćena kako sam očekivao&quot; umjesto &quot;da li je sistem zaista dao pravi rezultat&quot;. Ako svaka provjera u testu samo potvrđuje kako je zamjena pozvana, a ništa ne provjerava rezultat koji bi korisnik zaista vidio, bezazlena reorganizacija koda može da obori gomilu testova bez pravog razloga.</p>
+<p><strong>Dva sistema koja se tiho ne slažu.</strong> Kad dva servisa razgovaraju jedan sa drugim, svaki može da prođe sve svoje testove — napravljene isključivo sa zamjenama — dok se potajno ne slažu oko tačnog oblika onoga što jedan drugom šalju, jer ništa u testovima nijednog tima ne provjerava jedan protiv drugog. Ovu rupu zatvaraju alati za &quot;contract testing&quot;, kao što je Pact: tim koji koristi servis zapiše tačno šta očekuje da dobije, to očekivanje postaje zajednički dogovor koji se može provjeriti, a tim koji pruža servis provjerava protiv njega prije nego što isporuči izmjenu — pa se neslaganje uhvati prije izdanja, a ne poslije.</p>
+<h2 id="šta-dalje">Šta dalje</h2>
+<ul><li>Izaberi jedan test koji koristi zamjenu i pitaj se: da li ijedna provjera u njemu gleda pravi rezultat, ili samo provjerava da je zamjena pozvana na određen način? Ako je samo ovo drugo, vrijedi ga ojačati.</li><li>Za svaku zamjenu koja kopira spoljni servis koji ne kontrolišeš, stavi sopstveni tanak sloj ispred tog servisa, testiraj protiv svog sloja, i zadrži bar jedan test koji povremeno razgovara sa pravim servisom, da se promjena u stvarnom svijetu primijeti.</li><li>Gdje je pripremljen odgovor zamjene ručno ukucan, uporedi ga sa trenutnim, pravim odgovorom tog sistema i vrati detalje koji mu fale — ne samo one koje tvoj test danas slučajno čita.</li><li>Ako dva sistema razgovaraju jedan sa drugim, a obje strane su testirane samo sa zamjenama, razmisli da li bi zajednički, provjerljiv dogovor između njih (&quot;contract test&quot;) uhvatio neslaganje koje testovi nijedne strane nikad ne bi vidjeli.</li></ul>
+<h2 id="izvori">Izvori</h2>
+<ul><li><a href="https://www.browserstack.com/guide/mock-vs-stub-vs-fake" target="_blank" rel="noopener noreferrer">Mock vs Stub vs Fake: Key Differences and When to Use Each</a></li><li><a href="https://playbook.microsoft.com/code-with-engineering/automated-testing/unit-testing/mocking/" target="_blank" rel="noopener noreferrer">Microsoft Engineering Playbook: Mocking in Unit Tests</a></li><li><a href="https://duthaho.github.io/claudekit/skills/methodology/testing-anti-patterns" target="_blank" rel="noopener noreferrer">Testing Anti-Patterns reference</a></li><li><a href="https://docs.pact.io/guides" target="_blank" rel="noopener noreferrer">Pact documentation: consumer-driven contract testing guides</a></li></ul></div>
+    </article>
+    <div class="post-end">
+      <button class="btn ghost" id="share" type="button">Kopiraj link</button>
+      <a class="btn primary" href="../../../#contact">Kontaktiraj me</a>
+    </div>
+    <section class="more-posts"><h2>Slični članci</h2><div class="post-grid">
+      <a class="post-card card glow" href="../test-pyramid-vs-testing-trophy/"><div class="meta"><time datetime="2026-11-09" data-fmt="short">9. nov 2026.</time><span>·</span><span>5 min čitanja</span></div><h3>Test piramida ili testing trofej: birajte oblik koji odgovara vašem riziku, a ne dijagramu</h3><p>Test piramida i testing trofej daju suprotne savjete o tome gdje da uložite testove. Evo kako da odlučite koji oblik zaista odgovara vašem kodu.</p></a>
+      <a class="post-card card glow" href="../pairwise-combinatorial-testing/"><div class="meta"><time datetime="2026-11-04" data-fmt="short">4. nov 2026.</time><span>·</span><span>6 min čitanja</span></div><h3>Pairwise testiranje: kako hiljade kombinacija konfiguracije svesti na test suite koji zaista možete da pokrenete</h3><p>Kako pairwise i kombinatorno testiranje svode kombinatornu eksploziju na mali test suite sa visokom pokrivenošću, uz razrađen primjer i preporuke alata.</p></a>
+      <a class="post-card card glow" href="../property-based-testing-automated-test-generation/"><div class="meta"><time datetime="2026-10-26" data-fmt="short">26. okt 2026.</time><span>·</span><span>5 min čitanja</span></div><h3>Property-based testiranje: jedan test koji pokriva slučajeve kojih se nikad ne biste sjetili</h3><p>Kako property-based testiranje uz Hypothesis ili fast-check pronalazi granične slučajeve koje testovi zasnovani na primjerima propuštaju, i gdje ima svoja ograničenja.</p></a></div></section>
+  </main>
+  <footer class="footer wrap">
+    <span>© <span id="year">2026</span> Marko Lošić</span>
+    <a href="../../../#contact" data-i18n="contact_cta">Kontaktiraj me</a>
+    <button type="button" data-consent data-i18n="cookies">Postavke kolačića</button>
+    <a href="../../../" data-i18n="back_home">Nazad na početnu ↑</a>
+  </footer>
+  <script src="../../../js/consent.js" data-ga="G-TP2Z3K3Z94"></script>
+  <script src="../../../blog/common.js"></script>
+  <script src="../../../blog/post.js"></script>
+</body>
+</html>

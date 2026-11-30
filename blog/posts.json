@@ -1,5 +1,19 @@
 [
   {
+    "slug": "test-doubles-mocks-stubs-fakes",
+    "title": "Mocks, Stubs, and Fakes: The Test Doubles That Can Pass While Your Integration Breaks",
+    "titleSr": "Mockovi, stubovi i fejkovi: testni dubleri koji prolaze dok ti se integracija lomi",
+    "excerpt": "A plain-language guide to mocks, stubs, and fakes — the stand-ins testers use for real systems — and the specific ways each one can let a bug through.",
+    "excerptSr": "Jednostavan vodič kroz mockove, stubove i fejkove — zamjene koje testeri koriste umjesto pravih sistema — i konkretne načine na koje svaka od njih može da propusti bug.",
+    "tags": [
+      "test-automation",
+      "test-strategy",
+      "api-testing"
+    ],
+    "date": "2026-11-30",
+    "readingTime": 7
+  },
+  {
     "slug": "cache-invalidation-stale-data-testing",
     "title": "Why Does a Website Sometimes Show the Old Price? A Plain-English Guide to Caching Bugs",
     "titleSr": "Zašto sajt ponekad prikazuje staru cijenu? Jednostavno objašnjenje keš bugova",

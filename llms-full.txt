@@ -12,7 +12,14 @@
 - Blog (SR): https://markolosic.github.io/sr/blog/
 - RSS: https://markolosic.github.io/rss.xml
 
-## All Blog Articles (49)
+## All Blog Articles (50)
+
+### Mocks, Stubs, and Fakes: The Test Doubles That Can Pass While Your Integration Breaks
+- URL (EN): https://markolosic.github.io/blog/test-doubles-mocks-stubs-fakes/
+- URL (SR): https://markolosic.github.io/sr/blog/test-doubles-mocks-stubs-fakes/
+- Date: 2026-11-30
+- Tags: test-automation, test-strategy, api-testing
+- Summary: A plain-language guide to mocks, stubs, and fakes — the stand-ins testers use for real systems — and the specific ways each one can let a bug through.
 
 ### Why Does a Website Sometimes Show the Old Price? A Plain-English Guide to Caching Bugs
 - URL (EN): https://markolosic.github.io/blog/cache-invalidation-stale-data-testing/
