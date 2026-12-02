@@ -21,15 +21,16 @@ Contact: markolosic1993@gmail.com
 - [LinkedIn](https://www.linkedin.com/in/markološić/)
 - [GitHub](https://github.com/MarkoLosic)
 
-## Blog (50 articles in English and Serbian)
+## Blog (51 articles in English and Serbian)
 
-- [Blog (English)](https://markolosic.github.io/blog/): 50 articles on QA, test automation, mobile and AI testing
-- [Blog (Serbian)](https://markolosic.github.io/sr/blog/): 50 articles in Serbian
+- [Blog (English)](https://markolosic.github.io/blog/): 51 articles on QA, test automation, mobile and AI testing
+- [Blog (Serbian)](https://markolosic.github.io/sr/blog/): 51 articles in Serbian
 - [Full article index for LLMs](https://markolosic.github.io/llms-full.txt): complete catalog with summaries and tags
 - [RSS](https://markolosic.github.io/rss.xml)
 
 ### Latest Articles
 
+- [When Your AI Feature Breaks and You Didn't Change Anything](https://markolosic.github.io/blog/testing-ai-model-drift-vendor-updates/): Why AI-powered features can suddenly behave worse even when nobody touched the code, and simple ways to catch it before users do.
 - [Mocks, Stubs, and Fakes: The Test Doubles That Can Pass While Your Integration Breaks](https://markolosic.github.io/blog/test-doubles-mocks-stubs-fakes/): A plain-language guide to mocks, stubs, and fakes — the stand-ins testers use for real systems — and the specific ways each one can let a bug through.
 - [Why Does a Website Sometimes Show the Old Price? A Plain-English Guide to Caching Bugs](https://markolosic.github.io/blog/cache-invalidation-stale-data-testing/): A simple explanation of why websites sometimes show outdated information, and how testers catch these bugs before users do.
 - [PetLink: The Pet Care App I Built and Tested End to End](https://markolosic.github.io/blog/petlink-pet-care-app/): Why I built PetLink, an Android app for dog and cat owners, how Gemini and Claude wrote and reviewed its React Native and Supabase code, and what testing my own product taught me.
@@ -39,4 +40,3 @@ Contact: markolosic1993@gmail.com
 - [Testing RAG Pipelines: Why Your Retrieval Step Needs Its Own Test Suite](https://markolosic.github.io/blog/testing-rag-pipelines-retrieval-evaluation/): RAG systems fail quietly when retrieval goes wrong. Here's how to test retrieval and generation separately, with a worked example and a metric to watch.
 - [Testing File Uploads: The Edge Cases a Happy-Path Suite Walks Right Past](https://markolosic.github.io/blog/file-upload-testing-edge-cases/): Why file upload features break in production and how to test size limits, type spoofing, concurrency, and interrupted transfers.
 - [Claude Fable 5.2 for Testing: Where the Advantages Are Real and Where They Stop](https://markolosic.github.io/blog/claude-fable-5-2-for-testing/): What Claude Fable 5.2 changes for QA work: long agentic runs, computer use, vision and cost, with the limits spelled out.
-- [Test Pyramid or Testing Trophy: Picking the Shape That Matches Your Risk, Not the Diagram](https://markolosic.github.io/blog/test-pyramid-vs-testing-trophy/): The test pyramid and testing trophy give opposite advice on where to put your tests. Here's how to decide which shape actually fits your codebase.

@@ -12,7 +12,14 @@
 - Blog (SR): https://markolosic.github.io/sr/blog/
 - RSS: https://markolosic.github.io/rss.xml
 
-## All Blog Articles (50)
+## All Blog Articles (51)
+
+### When Your AI Feature Breaks and You Didn't Change Anything
+- URL (EN): https://markolosic.github.io/blog/testing-ai-model-drift-vendor-updates/
+- URL (SR): https://markolosic.github.io/sr/blog/testing-ai-model-drift-vendor-updates/
+- Date: 2026-12-02
+- Tags: ai-in-qa, model-drift, regression-testing, llm-testing, vendor-updates
+- Summary: Why AI-powered features can suddenly behave worse even when nobody touched the code, and simple ways to catch it before users do.
 
 ### Mocks, Stubs, and Fakes: The Test Doubles That Can Pass While Your Integration Breaks
 - URL (EN): https://markolosic.github.io/blog/test-doubles-mocks-stubs-fakes/

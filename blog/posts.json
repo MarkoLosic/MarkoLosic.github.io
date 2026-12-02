@@ -1,5 +1,21 @@
 [
   {
+    "slug": "testing-ai-model-drift-vendor-updates",
+    "title": "When Your AI Feature Breaks and You Didn't Change Anything",
+    "titleSr": "Kad se tvoja AI funkcija pokvari, a ti ništa nisi mijenjao",
+    "excerpt": "Why AI-powered features can suddenly behave worse even when nobody touched the code, and simple ways to catch it before users do.",
+    "excerptSr": "Zašto AI funkcije odjednom mogu da rade lošije iako niko nije dirao kod, i jednostavni načini da to uhvatiš prije korisnika.",
+    "tags": [
+      "ai-in-qa",
+      "model-drift",
+      "regression-testing",
+      "llm-testing",
+      "vendor-updates"
+    ],
+    "date": "2026-12-02",
+    "readingTime": 5
+  },
+  {
     "slug": "test-doubles-mocks-stubs-fakes",
     "title": "Mocks, Stubs, and Fakes: The Test Doubles That Can Pass While Your Integration Breaks",
     "titleSr": "Mockovi, stubovi i fejkovi: testni dubleri koji prolaze dok ti se integracija lomi",
