@@ -53,7 +53,7 @@ Tools: Cypress, TypeScript, Oracle APEX, SQL, PL/SQL
 Stack: React Native, Supabase, DeepSeek (LLM), Gemini, Claude, NFC, push notifications
 
 ### učiteljskidnevnik.online — web portal for class teachers (personal project)
-2026 · https://učiteljskidnevnik.online/
+2026 · https://www.učiteljskidnevnik.online/ · Teaching blog: https://www.učiteljskidnevnik.online/blog
 
 - Before QA I taught first grade, and decided to contribute to teaching and the teaching process: a portal that helps teachers, parents and children work through the primary school curriculum.
 - 1,436 daily lesson plans for grades 1–5 under both curricula in Bosnia and Herzegovina (Republika Srpska and FBiH), tasks differentiated on three levels, printable A4 worksheets and colouring pages, and educational games for children; export to e-Dnevnik and Word, Latin ↔ Cyrillic.
@@ -66,7 +66,7 @@ Stack: React Native, Supabase, DeepSeek (LLM), Gemini, Claude, NFC, push notific
 
 ## Writing
 
-Writes about test automation and QA at https://markolosic.github.io/blog/ (35+ articles). Selected posts:
+Writes about test automation and QA at https://markolosic.github.io/blog/ (50+ articles in English and Serbian). Selected posts:
 
 - Asserting Too Early: The Quiet Source of Flaky Playwright Tests: https://markolosic.github.io/blog/asserting-too-early-flaky-playwright-tests/
 - Testing Idempotency: How to Catch Duplicate-Charge Bugs Before Your Users Do: https://markolosic.github.io/blog/testing-idempotency-duplicate-charges/

@@ -25,7 +25,14 @@
     copy_link: 'Kopiraj link',
     copied: 'Kopirano ✓',
     copy_fail: 'Pritisni Ctrl/Cmd+C',
-    cookies: 'Postavke kolačića'
+    cookies: 'Postavke kolačića',
+    by: 'Autor',
+    updated: 'Ažurirano',
+    about_author: 'O autoru',
+    author_role: 'QA inženjer · 6+ godina u testiranju',
+    author_bio: 'QA inženjer u Bravo System-u u Banjoj Luci, sa više od šest godina iskustva u ručnom i automatizovanom testiranju web i mobilnih aplikacija i ekstenzija za pregledač. Svakodnevno radi sa Playwright-om (C#), Maestro-om i Docker-om u CI-ju i testira lokalne LLM modele za analitiku proizvoda. Po struci profesor razredne nastave (Univerzitet u Banjoj Luci). Piše o onome što se pokazalo u stvarnim test suite-ovima i uvijek navodi izvore.',
+    more_about: 'Više o meni',
+    teaching_blog: 'Učiteljski blog'
   };
   // Pages can add their own Serbian strings (see pipeline/sr.js, llm-testing/sr.js)
   Object.assign(SR, window.PAGE_SR || {});

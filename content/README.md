@@ -16,6 +16,12 @@ draft: true              (opciono; sakriva članak dok ne obrišeš ovu liniju)
 ---
 ```
 
+`updated` koristi samo za veće izmjene (novi pasus, ispravljena tvrdnja), ne za slovnu grešku. Na članku tada piše „Updated …“ / „Ažurirano …“, a datum ide u `dateModified` i sitemap. Build pada ako je `updated` prije `date` ili u budućnosti.
+
+Autor (fotografija, uloga, okvir „O autoru“ sa biografijom i linkovima) dodaje se sam na svaki članak; tekst biografije je u `scripts/build-blog.mjs` (`AUTHOR_BIO`) i u `blog/common.js` (srpski prevod za EN stranicu).
+
+Kad god možeš, dodaj pasus `## From my work` / `## Iz moje prakse` sa nečim što si stvarno vidio ili uradio. To je najjači signal povjerenja za Google i AI pretraživače.
+
 3. Ispod ide tekst u Markdown-u (## naslovi, **podebljano**, - liste, > citat, ``` kod ```, [link](https://...), ![opis slike](assets/blog/slika.jpg)).
 4. Slike stavi u `assets/blog/`.
 5. Za custom HTML (npr. callout kutije ili ručno crtan SVG dijagram) koji Markdown ne pokriva, stavi ga između `<!--html-->` i `<!--/html-->` na svojim linijama — taj blok se ubacuje u stranicu bez izmjena, umjesto da bude eskejpovan kao tekst. Piši ga direktno u `.md` fajl (ne u generisani `blog/.../index.html`), inače nestane kod sljedećeg builda.

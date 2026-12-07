@@ -14,6 +14,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
+import { execFileSync } from 'node:child_process';
 
 const require = createRequire(import.meta.url);
 const MD = require('../js/md.js');
@@ -28,18 +29,32 @@ const OG_IMAGE = `${SITE}/assets/marko.jpg`;
 const GA_ID = process.env.GA_MEASUREMENT_ID || 'G-TP2Z3K3Z94';
 const esc = MD.esc;
 
+// Author profiles: used in JSON-LD sameAs, the byline and the "About the author" box on every post.
+const PROFILES = {
+  linkedin: 'https://www.linkedin.com/in/markolo%C5%A1i%C4%87/',
+  github: 'https://github.com/MarkoLosic',
+  teaching: 'https://www.xn--uiteljskidnevnik-s7b.online/o-meni'
+};
+const AUTHOR_ROLE = {
+  en: 'QA Engineer · 6+ years in testing',
+  sr: 'QA inženjer · 6+ godina u testiranju'
+};
+const AUTHOR_BIO = {
+  en: 'QA Engineer at Bravo System in Banja Luka with 6+ years of manual and automated testing of web apps, mobile apps and browser extensions. Works daily with Playwright (C#), Maestro and Docker in CI, and tests local LLMs for product analytics. A primary school teacher by training (University of Banja Luka). Writes about what holds up in real test suites and always links the sources.',
+  sr: 'QA inženjer u Bravo System-u u Banjoj Luci, sa više od šest godina iskustva u ručnom i automatizovanom testiranju web i mobilnih aplikacija i ekstenzija za pregledač. Svakodnevno radi sa Playwright-om (C#), Maestro-om i Docker-om u CI-ju i testira lokalne LLM modele za analitiku proizvoda. Po struci profesor razredne nastave (Univerzitet u Banjoj Luci). Piše o onome što se pokazalo u stvarnim test suite-ovima i uvijek navodi izvore.'
+};
+
 const PERSON_REF = {
   '@type': 'Person',
   '@id': AUTHOR_ID,
   name: AUTHOR,
   jobTitle: 'QA Engineer',
+  description: AUTHOR_BIO.en,
+  worksFor: { '@type': 'Organization', name: 'Bravo System' },
+  alumniOf: { '@type': 'CollegeOrUniversity', name: 'University of Banja Luka' },
   url: `${SITE}/`,
   image: OG_IMAGE,
-  sameAs: [
-    'https://www.linkedin.com/in/markolo%C5%A1i%C4%87/',
-    'https://github.com/MarkoLosic',
-    'https://www.xn--uiteljskidnevnik-s7b.online/o-meni'
-  ]
+  sameAs: [PROFILES.linkedin, PROFILES.github, PROFILES.teaching]
 };
 
 /* ---------- image dimensions (pure Node, zero deps) ---------- */
@@ -132,6 +147,11 @@ function loadPosts() {
     if (!meta.title) throw new Error(`${f}: "title" is required`);
     if (!/^\d{4}-\d{2}-\d{2}$/.test(meta.date || '')) throw new Error(`${f}: "date" is required as YYYY-MM-DD`);
     if (meta.time && !/^\d{2}:\d{2}$/.test(meta.time)) throw new Error(`${f}: "time" must be HH:MM`);
+    if (meta.updated) {
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(meta.updated)) throw new Error(`${f}: "updated" must be YYYY-MM-DD`);
+      if (meta.updated < meta.date) throw new Error(`${f}: "updated" (${meta.updated}) is before "date" (${meta.date})`);
+      if (meta.updated > new Date().toISOString().slice(0, 10)) throw new Error(`${f}: "updated" (${meta.updated}) is in the future`);
+    }
     const tags = (meta.tags || '').replace(/^\[|\]$/g, '').split(',').map(t => t.trim().toLowerCase()).filter(Boolean);
     const [bodyEn, bodySr] = body.split(/\n<!--\s*sr\s*-->\n/);
     out.push({
@@ -148,7 +168,7 @@ function loadPosts() {
       tags,
       published_at: meta.date,
       published_time: meta.time || '00:00',
-      updated_at: /^\d{4}-\d{2}-\d{2}/.test(meta.updated || '') ? meta.updated : meta.date
+      updated_at: meta.updated || meta.date
     });
   }
   return out;
@@ -163,9 +183,41 @@ const plain = s => s.replace(/[#>*`_~\[\]()!-]+/g, ' ').replace(/\s+/g, ' ').tri
 const wordCount = s => plain(s).split(/\s+/).filter(Boolean).length;
 const write = (file, data) => { fs.mkdirSync(path.dirname(file), { recursive: true }); fs.writeFileSync(file, data); };
 const jsonLd = obj => `<script type="application/ld+json">${JSON.stringify(obj).replace(/</g, '\\u003c')}</script>`;
-const fileLastMod = f => {
-  try { return fs.statSync(rel(f)).mtime.toISOString().slice(0, 10); } catch (_) { return undefined; }
+// Date of the last commit that touched a path (needs full git history: fetch-depth 0 in CI).
+// File mtime is useless here: in CI every file has the checkout time.
+const gitLastMod = p => {
+  try { return execFileSync('git', ['log', '-1', '--format=%cs', '--', p], { cwd: ROOT, encoding: 'utf8' }).trim() || undefined; } catch (_) { return undefined; }
 };
+const maxDate = (...ds) => ds.filter(Boolean).sort().pop();
+
+/* ---------- author byline + "About the author" box (static HTML, so crawlers see it without JS) ---------- */
+const authorImg = (root, size) => `<img src="${root}assets/marko.jpg" alt="${AUTHOR}" width="${size}" height="${size}" loading="lazy" decoding="async">`;
+function bylineHtml(root, lang) {
+  const sr = lang === 'sr';
+  return `<div class="byline">${authorImg(root, 44)}<div><span class="by"><span${sr ? '' : ' data-i18n="by"'}>${sr ? 'Autor' : 'By'}</span> <a href="${root}#about" rel="author">${AUTHOR}</a></span><span class="role"${sr ? '' : ' data-i18n="author_role"'}>${sr ? AUTHOR_ROLE.sr : AUTHOR_ROLE.en}</span></div></div>`;
+}
+function authorBoxHtml(root, lang) {
+  const sr = lang === 'sr';
+  const t = (key, en, srText) => sr ? srText : `<span data-i18n="${key}">${en}</span>`;
+  return `<aside class="author-box card" aria-labelledby="author-box-h">
+      ${authorImg(root, 88)}
+      <div>
+        <span class="author-kicker">${t('about_author', 'About the author', 'O autoru')}</span>
+        <h2 id="author-box-h"><a href="${root}#about" rel="author">${AUTHOR}</a></h2>
+        <p class="role">${t('author_role', AUTHOR_ROLE.en, AUTHOR_ROLE.sr)}</p>
+        <p class="bio">${t('author_bio', AUTHOR_BIO.en, AUTHOR_BIO.sr)}</p>
+        <div class="author-links">
+          <a href="${root}#about">${t('more_about', 'More about me', 'Više o meni')}</a>
+          <a href="${PROFILES.linkedin}" target="_blank" rel="noopener me">LinkedIn</a>
+          <a href="${PROFILES.github}" target="_blank" rel="noopener me">GitHub</a>
+          <a href="${PROFILES.teaching}" target="_blank" rel="noopener me">${t('teaching_blog', 'Teaching blog', 'Učiteljski blog')}</a>
+        </div>
+      </div>
+    </aside>`;
+}
+const updatedHtml = (p, lang) => p.updated_at === p.published_at ? '' : lang === 'sr'
+  ? `<span>·</span><span>Ažurirano <time datetime="${p.updated_at}" data-fmt="long">${fmtLong(p.updated_at, 'sr')}</time></span>`
+  : `<span>·</span><span><span data-i18n="updated">Updated</span> <time datetime="${p.updated_at}" data-fmt="long">${fmtLong(p.updated_at, 'en')}</time></span>`;
 
 function relatedPosts(post, allPosts, count = 3) {
   const myTags = new Set(post.tags);
@@ -489,14 +541,16 @@ for (const p of posts) {
     <a class="back" href="../">${back} <span data-i18n="all_posts">All posts</span></a>
     <article>
       <header class="post-head">
-        <div class="meta"><time datetime="${p.published_at}" data-fmt="long">${fmtLong(p.published_at, 'en')}</time><span>·</span><span>${p.reading_time} <span data-i18n="min_read">min read</span></span></div>
+        <div class="meta"><time datetime="${p.published_at}" data-fmt="long">${fmtLong(p.published_at, 'en')}</time>${updatedHtml(p, 'en')}<span>·</span><span>${p.reading_time} <span data-i18n="min_read">min read</span></span></div>
         <h1 data-title-sr="${esc(p.title_sr)}">${esc(p.title)}</h1>
         ${p.excerpt ? `<p class="lead" data-excerpt-sr="${esc(p.excerpt_sr)}">${esc(p.excerpt)}</p>` : ''}
+        ${bylineHtml('../../', 'en')}
         <div class="tags">${tagSpans(p.tags)}</div>
       </header>
       <div class="prose">${htmlEn}</div>
       ${htmlSrInEn ? `<template id="prose-sr">${htmlSrInEn}</template>` : ''}
     </article>
+    ${authorBoxHtml('../../', 'en')}
     <div class="post-end">
       <button class="btn ghost" id="share" type="button" data-i18n="copy_link">Copy link</button>
       <a class="btn primary" href="../../#contact" data-i18n="contact_cta">Get in touch</a>
@@ -562,13 +616,15 @@ for (const p of posts) {
     <a class="back" href="../">${back} <span>Svi članci</span></a>
     <article>
       <header class="post-head">
-        <div class="meta"><time datetime="${p.published_at}" data-fmt="long">${fmtLong(p.published_at, 'sr')}</time><span>·</span><span>${p.reading_time_sr} min čitanja</span></div>
+        <div class="meta"><time datetime="${p.published_at}" data-fmt="long">${fmtLong(p.published_at, 'sr')}</time>${updatedHtml(p, 'sr')}<span>·</span><span>${p.reading_time_sr} min čitanja</span></div>
         <h1>${esc(p.title_sr)}</h1>
         ${p.excerpt_sr ? `<p class="lead">${esc(p.excerpt_sr)}</p>` : ''}
+        ${bylineHtml('../../../', 'sr')}
         <div class="tags">${tagSpans(p.tags)}</div>
       </header>
       <div class="prose">${htmlSrPage}</div>
     </article>
+    ${authorBoxHtml('../../../', 'sr')}
     <div class="post-end">
       <button class="btn ghost" id="share" type="button">Kopiraj link</button>
       <a class="btn primary" href="../../../#contact">Kontaktiraj me</a>
@@ -694,7 +750,8 @@ ${latestTen.map(p => `- [${p.title}](${SITE}/blog/${p.slug}/): ${p.excerpt}`).jo
 - Case Study — QA Pipeline: ${SITE}/pipeline/
 - Case Study — Testing Local LLMs: ${SITE}/llm-testing/
 - Project — PetLink (Android app on Google Play): https://play.google.com/store/apps/details?id=com.markolosic.petlink
-- Project — učiteljskidnevnik.online (portal for class teachers, grades 1–5, BiH): https://učiteljskidnevnik.online/
+- Project — učiteljskidnevnik.online (portal for class teachers, grades 1–5, BiH): https://www.xn--uiteljskidnevnik-s7b.online/
+- Teaching blog (SR): https://www.xn--uiteljskidnevnik-s7b.online/blog
 - Blog (EN): ${SITE}/blog/
 - Blog (SR): ${SITE}/sr/blog/
 - RSS: ${SITE}/rss.xml
@@ -713,11 +770,12 @@ ${posts.map(p => `### ${p.title}
 /* ---------- sitemap, rss, robots ---------- */
 const latestDate = posts[0] ? String(posts[0].updated_at).slice(0, 10) : undefined;
 const urls = [
-  { loc: `${SITE}/`, lastmod: latestDate },
+  // Home: its own last edit, or the newest post (the 3 latest posts are written into it), whichever is later.
+  { loc: `${SITE}/`, lastmod: maxDate(latestDate, gitLastMod('index.html'), gitLastMod('script.js'), gitLastMod('styles.css')) },
   { loc: `${SITE}/blog/`, lastmod: latestDate },
   { loc: `${SITE}/sr/blog/`, lastmod: latestDate },
-  { loc: `${SITE}/pipeline/`, lastmod: fileLastMod('pipeline/index.html') || latestDate },
-  { loc: `${SITE}/llm-testing/`, lastmod: fileLastMod('llm-testing/index.html') || latestDate },
+  { loc: `${SITE}/pipeline/`, lastmod: gitLastMod('pipeline') },
+  { loc: `${SITE}/llm-testing/`, lastmod: gitLastMod('llm-testing') },
   ...posts.map(p => ({ loc: `${SITE}/blog/${p.slug}/`, lastmod: String(p.updated_at).slice(0, 10) })),
   ...srPosts.map(p => ({ loc: `${SITE}/sr/blog/${p.slug}/`, lastmod: String(p.updated_at).slice(0, 10) }))
 ];
