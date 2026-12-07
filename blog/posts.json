@@ -1,5 +1,18 @@
 [
   {
+    "slug": "equivalence-partitioning-boundary-value-analysis",
+    "title": "Equivalence Partitioning and Boundary Value Analysis: The Boundaries Worth Testing Aren't Always in the Spec",
+    "titleSr": "Particionisanje ekvivalencije i analiza graničnih vrijednosti: granice vrijedne testiranja nisu uvijek u specifikaciji",
+    "excerpt": "A practical refresher on equivalence partitioning and boundary value analysis, and the infrastructure and pagination limits most test suites miss.",
+    "excerptSr": "Praktičan podsjetnik na particionisanje ekvivalencije i analizu graničnih vrijednosti, i na infrastrukturna ograničenja i ograničenja paginacije koja većina test suite-ova propusti.",
+    "tags": [
+      "test-strategy",
+      "manual-testing"
+    ],
+    "date": "2026-12-07",
+    "readingTime": 6
+  },
+  {
     "slug": "testing-ai-model-drift-vendor-updates",
     "title": "When Your AI Feature Breaks and You Didn't Change Anything",
     "titleSr": "Kad se tvoja AI funkcija pokvari, a ti ništa nisi mijenjao",

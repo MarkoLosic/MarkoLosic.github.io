@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" data-alt-url="../../sr/blog/equivalence-partitioning-boundary-value-analysis/">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Equivalence Partitioning and Boundary Value Analysis: The Boundaries Worth Testing Aren't Always in the Spec — Marko Lošić</title>
+  <meta name="description" content="A practical refresher on equivalence partitioning and boundary value analysis, and the infrastructure and pagination limits most test suites miss.">
+  <link rel="canonical" href="https://markolosic.github.io/blog/equivalence-partitioning-boundary-value-analysis/">
+  <link rel="alternate" hreflang="en" href="https://markolosic.github.io/blog/equivalence-partitioning-boundary-value-analysis/">
+  <link rel="alternate" hreflang="sr" href="https://markolosic.github.io/sr/blog/equivalence-partitioning-boundary-value-analysis/">
+  <link rel="alternate" hreflang="x-default" href="https://markolosic.github.io/blog/equivalence-partitioning-boundary-value-analysis/">
+  <meta name="author" content="Marko Lošić">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#07090d">
+  <meta property="og:site_name" content="Marko Lošić">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="sr_RS">
+  <meta property="og:title" content="Equivalence Partitioning and Boundary Value Analysis: The Boundaries Worth Testing Aren't Always in the Spec — Marko Lošić">
+  <meta property="og:description" content="A practical refresher on equivalence partitioning and boundary value analysis, and the infrastructure and pagination limits most test suites miss.">
+  <meta property="og:url" content="https://markolosic.github.io/blog/equivalence-partitioning-boundary-value-analysis/">
+  <meta property="og:image" content="https://markolosic.github.io/assets/blog/equivalence-partitioning-boundary-value-analysis.jpg">
+  <meta property="og:image:width" content="1600">
+  <meta property="og:image:height" content="900">
+  <meta property="og:image:alt" content="Equivalence Partitioning and Boundary Value Analysis: The Boundaries Worth Testing Aren't Always in the Spec">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Equivalence Partitioning and Boundary Value Analysis: The Boundaries Worth Testing Aren't Always in the Spec — Marko Lošić">
+  <meta name="twitter:description" content="A practical refresher on equivalence partitioning and boundary value analysis, and the infrastructure and pagination limits most test suites miss.">
+  <meta name="twitter:image" content="https://markolosic.github.io/assets/blog/equivalence-partitioning-boundary-value-analysis.jpg">
+  <link rel="alternate" type="application/rss+xml" title="Marko Lošić — Blog" href="https://markolosic.github.io/rss.xml">
+  <link rel="alternate" type="text/markdown" title="Marko Lošić — LLMs.txt" href="https://markolosic.github.io/llms.txt">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","@id":"https://markolosic.github.io/blog/equivalence-partitioning-boundary-value-analysis/#article","headline":"Equivalence Partitioning and Boundary Value Analysis: The Boundaries Worth Testing Aren't Always in the Spec","description":"A practical refresher on equivalence partitioning and boundary value analysis, and the infrastructure and pagination limits most test suites miss.","image":"https://markolosic.github.io/assets/blog/equivalence-partitioning-boundary-value-analysis.jpg","url":"https://markolosic.github.io/blog/equivalence-partitioning-boundary-value-analysis/","inLanguage":"en","wordCount":1184,"articleSection":"test-strategy","mainEntityOfPage":{"@type":"WebPage","@id":"https://markolosic.github.io/blog/equivalence-partitioning-boundary-value-analysis/"},"datePublished":"2026-12-07T18:30:00.000Z","dateModified":"2026-12-07T18:30:00.000Z","keywords":"test-strategy, manual-testing","author":{"@type":"Person","@id":"https://markolosic.github.io/#person","name":"Marko Lošić","jobTitle":"QA Engineer","url":"https://markolosic.github.io/","image":"https://markolosic.github.io/assets/marko.jpg","sameAs":["https://www.linkedin.com/in/markolo%C5%A1i%C4%87/","https://github.com/MarkoLosic","https://www.xn--uiteljskidnevnik-s7b.online/o-meni"]},"publisher":{"@type":"Person","@id":"https://markolosic.github.io/#person","name":"Marko Lošić","jobTitle":"QA Engineer","url":"https://markolosic.github.io/","image":"https://markolosic.github.io/assets/marko.jpg","sameAs":["https://www.linkedin.com/in/markolo%C5%A1i%C4%87/","https://github.com/MarkoLosic","https://www.xn--uiteljskidnevnik-s7b.online/o-meni"]}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://markolosic.github.io/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://markolosic.github.io/blog/"},{"@type":"ListItem","position":3,"name":"Equivalence Partitioning and Boundary Value Analysis: The Boundaries Worth Testing Aren't Always in the Spec","item":"https://markolosic.github.io/blog/equivalence-partitioning-boundary-value-analysis/"}]}]}</script>
+  <meta property="article:published_time" content="2026-12-07T18:30:00.000Z">
+  <meta property="article:modified_time" content="2026-12-07T18:30:00.000Z">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 13 13' shape-rendering='crispEdges'%3E%3Crect width='13' height='13' rx='3' fill='%2307090d'/%3E%3Cpath d='M10 3h1v1h-1zM9 4h2v1h-2zM2 5h1v1h-1zM8 5h2v1h-2zM2 6h2v1h-2zM7 6h2v1h-2zM3 7h2v1h-2zM6 7h2v1h-2zM4 8h3v1h-3zM5 9h1v1h-1z' fill='%2334d399'/%3E%3C/svg%3E">
+  <link rel="preload" href="../../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../assets/fonts.css">
+  <link rel="stylesheet" href="../../styles.css">
+  <link rel="stylesheet" href="../../blog/blog.css">
+  <script>
+    try {
+      var t = localStorage.getItem('theme');
+      if (!t) t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+      document.documentElement.dataset.theme = t;
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  <div class="progress" id="progress" aria-hidden="true"></div>
+  <div class="bg-glow" aria-hidden="true"><span></span><span></span></div>
+
+  <header class="nav" id="nav">
+    <a class="brand" href="../../" aria-label="Marko Lošić — home">
+      <span class="brand-mark"><svg class="px" viewBox="0 0 9 9" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M8 1h1v1h-1zM7 2h2v1h-2zM0 3h1v1h-1zM6 3h2v1h-2zM0 4h2v1h-2zM5 4h2v1h-2zM1 5h2v1h-2zM4 5h2v1h-2zM2 6h3v1h-3zM3 7h1v1h-1z"/></svg></span>
+      <span class="brand-name">Marko&nbsp;Lošić</span>
+    </a>
+    <nav class="links" id="links" aria-label="Primary">
+      <a href="../../#top" data-i18n="nav_about">About</a>
+      <a href="../../#skills" data-i18n="nav_skills">Skills</a>
+      <a href="../../#ai" data-i18n="nav_ai">AI</a>
+      <a href="../../#experience" data-i18n="nav_exp">Experience</a>
+      <a href="../../#education" data-i18n="nav_edu">Education</a>
+      <a href="../../blog/" class="active" data-i18n="nav_blog">Blog</a>
+      <a href="../../#contact" data-i18n="nav_contact">Contact</a>
+    </nav>
+    <div class="tools">
+      <button class="pill-btn" id="lang" type="button" aria-label="Switch language">
+        <span data-lang-label="en">EN</span><span class="sep">/</span><span data-lang-label="sr">SR</span>
+      </button>
+      <button class="icon-btn" id="theme" type="button" aria-label="Toggle light / dark theme">
+        <svg class="px i-moon" viewBox="0 0 9 9" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M3 0h4v1h-4zM2 1h2v1h-2zM1 2h2v1h-2zM1 3h2v1h-2zM1 4h2v1h-2zM1 5h2v1h-2zM8 5h1v1h-1zM2 6h2v1h-2zM7 6h2v1h-2zM3 7h5v1h-5z"/></svg>
+        <svg class="px i-sun" viewBox="0 0 9 9" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M4 0h1v1h-1zM1 1h1v1h-1zM7 1h1v1h-1zM3 2h3v1h-3zM2 3h5v1h-5zM0 4h1v1h-1zM2 4h5v1h-5zM8 4h1v1h-1zM2 5h5v1h-5zM3 6h3v1h-3zM1 7h1v1h-1zM7 7h1v1h-1zM4 8h1v1h-1z"/></svg>
+      </button>
+      <button class="icon-btn menu-btn" id="menu" type="button" aria-label="Menu" aria-expanded="false">
+        <svg class="px" viewBox="0 0 9 9" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M0 1h9v1h-9zM0 4h9v1h-9zM0 7h9v1h-9z"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main class="wrap post-wrap">
+    <a class="back" href="../"><svg class="px" viewBox="0 0 9 9" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M3 1h1v1h-1zM2 2h1v1h-1zM1 3h1v1h-1zM0 4h9v1h-9zM1 5h1v1h-1zM2 6h1v1h-1zM3 7h1v1h-1z"/></svg> <span data-i18n="all_posts">All posts</span></a>
+    <article>
+      <header class="post-head">
+        <div class="meta"><time datetime="2026-12-07" data-fmt="long">7 December 2026</time><span>·</span><span>6 <span data-i18n="min_read">min read</span></span></div>
+        <h1 data-title-sr="Particionisanje ekvivalencije i analiza graničnih vrijednosti: granice vrijedne testiranja nisu uvijek u specifikaciji">Equivalence Partitioning and Boundary Value Analysis: The Boundaries Worth Testing Aren't Always in the Spec</h1>
+        <p class="lead" data-excerpt-sr="Praktičan podsjetnik na particionisanje ekvivalencije i analizu graničnih vrijednosti, i na infrastrukturna ograničenja i ograničenja paginacije koja većina test suite-ova propusti.">A practical refresher on equivalence partitioning and boundary value analysis, and the infrastructure and pagination limits most test suites miss.</p>
+        <div class="tags"><span>test-strategy</span><span>manual-testing</span></div>
+      </header>
+      <div class="prose"><p>A test suite can have hundreds of passing cases and still miss the bug that takes down production, because almost nobody tests the exact value where behavior changes. Equivalence partitioning (EP) and boundary value analysis (BVA) are two of the oldest techniques in the test design toolbox, old enough that most QA engineers learned them once, nodded, and never applied them systematically again. That's a mistake, because the bugs they're built to catch — off-by-one errors, miscoded comparisons, silent failures at a limit nobody documented — are still some of the most common defects reaching production.</p>
+<p><img src="../../assets/blog/equivalence-partitioning-boundary-value-analysis.jpg" alt="Illustration of boundary value analysis: a tester kneels with a magnifying glass at the border between colored partitions on a number line, where small test objects cluster right at the boundary" width="1600" height="900" fetchpriority="high" decoding="async"></p>
+<h2 id="the-two-techniques-briefly">The two techniques, briefly</h2>
+<p>Equivalence partitioning starts by splitting an input domain into groups that the system is supposed to treat the same way. If an API accepts a page size between 1 and 100, you don't need to test every integer in that range — you need one representative value from &quot;valid&quot; (say, 50), one from &quot;too small&quot; (0), and one from &quot;too large&quot; (150). That's three tests instead of 151, with the same defect-finding power, as long as the system really does treat every value inside a partition alike.</p>
+<p>Boundary value analysis then targets the edges of those partitions, because that's where implementations actually go wrong. A developer who means to write <code>size &lt;= 100</code> and instead writes <code>size &lt; 100</code> has created a defect that equivalence partitioning's &quot;any valid value&quot; test (50) will never catch, but a boundary test at exactly 100 will.</p>
+<p>There are two common ways to run BVA. Two-value BVA tests each boundary and its nearest neighbor on the other side of the partition: for a limit of 100, that's 100 and 101. Three-value BVA adds the neighbor on the same side too: 99, 100, and 101. The extra value matters more than it looks. If &quot;size ≤ 100&quot; is miscoded as &quot;size = 100,&quot; the pair from two-value BVA (100 and 101) both behave as expected and the defect slips through — only 99, which should pass but doesn't, exposes it. Three-value BVA costs one more test case per boundary and catches a class of bugs two-value BVA structurally cannot.</p>
+<h2 id="where-this-plays-out-a-pagination-example">Where this plays out: a pagination example</h2>
+<p>Imagine an internal reporting API that returns records in pages, with a documented limit of 100 items per page. The spec's boundary is obvious: test page sizes of 99, 100, and 101. Those three cases pass. What the spec doesn't mention is that the underlying export job has a separate, undocumented runtime cap: any query that has to scan 1,000 rows or more hits a 30-second timeout. With offset pagination, page 10 at 100 items per page scans rows 1 through 1,000. A client paging through a large report works fine for nine pages, then the tenth page — landing exactly on the row-count ceiling — times out.</p>
+<p>The boundary that actually broke production wasn't a form-field limit anyone wrote down. It was an infrastructure boundary: a runtime cap buried in a job scheduler config, invisible to anyone reading the API spec. The same pattern shows up constantly in other forms — a session cookie the browser silently drops once it grows past 4 KB after a user links a fifth OAuth provider, a billing job tested against 30-day months that breaks on February's 28, a connection pool sized for 20 concurrent queries that was never tested at 21.</p>
+<p>A simple table makes the planning concrete:</p>
+<p>| Boundary | Just below | At the boundary | Just above |<br>|---|---|---|---|<br>| Page size ≤ 100 | 99 (valid) | 100 (valid) | 101 (rejected) |<br>| Rows scanned &lt; 1,000 (undocumented) | 999 (succeeds) | 1,000 (times out) | 1,001 (times out) |<br>| Cookie size ≤ 4,096 bytes | 4,095 bytes (stored) | 4,096 bytes (stored) | 4,097 bytes (silently dropped) |</p>
+<p>The first row is what the spec tells you to test. The second and third rows are what actually ship the incident.</p>
+<h2 id="pitfalls-and-limits">Pitfalls and limits</h2>
+<p>BVA is not free, and it's easy to apply badly:</p>
+<ul><li><strong>Confusing the border with the boundary values.</strong> The border is the line between two partitions; the boundary values are the concrete inputs on either side of it. Testing &quot;around 100&quot; in the abstract catches nothing — you have to pick 99, 100, and 101 (or whichever values the constraint actually implies).</li><li><strong>Misreading the constraint's wording.</strong> &quot;At least 100,&quot; &quot;fewer than 100,&quot; and &quot;up to 100&quot; each put the boundary in a different place. A large share of off-by-one defects trace back to a tester or developer misreading exactly this kind of phrase.</li><li><strong>Treating the documented spec as the full list of boundaries.</strong> The pagination example above is the normal case, not the exception: config files, database column widths, third-party API quotas, and infrastructure timeouts create boundaries the product spec never mentions.</li><li><strong>Assuming BVA applies cleanly to multiple interacting inputs.</strong> Classic BVA is built for one variable at a time. When two or more inputs interact (a discount percentage and an order total that must jointly stay under a fraud threshold, for instance), you need domain analysis or combinatorial techniques layered on top, not more single-variable boundary tests.</li><li><strong>Missing boundaries where the output doesn't visibly change.</strong> If a shipping fee is the same amount on both sides of a weight threshold, a boundary test that only checks the output value won't reveal anything — you have to test close enough to find where the fee actually does change.</li></ul>
+<h2 id="what-to-do-next">What to do next</h2>
+<ol><li>For your next feature, write down every input's constraints in plain language first, then translate each &quot;at least,&quot; &quot;fewer than,&quot; and &quot;up to&quot; into an explicit boundary value before you start automating.</li><li>Pick one existing suite and run a quick audit: for each numeric or length-based input, do your tests include the boundary and both its neighbors, or just &quot;a valid value&quot; and &quot;an invalid value&quot;?</li><li>Ask where the undocumented boundaries live — config limits, provider quotas, pagination page counts, timeout thresholds — and add at least one test at each that you find.</li><li>For a boundary where two inputs interact, don't force single-variable BVA onto it; flag it for a combinatorial or domain-analysis pass instead.</li></ol>
+<p>When inputs interact, <a href="/blog/pairwise-combinatorial-testing/">Pairwise Testing</a> is the natural next step, <a href="/blog/property-based-testing-automated-test-generation/">Property-Based Testing</a> can hunt for boundaries you didn't know existed, and <a href="/blog/risk-based-testing-prioritization/">Risk-Based Testing Prioritization</a> helps decide which boundaries deserve a test first.</p>
+<h2 id="sources">Sources</h2>
+<ul><li><a href="https://istqb.org/wp-content/uploads/2025/10/Boundary-Value-Analysis-white-paper.pdf" target="_blank" rel="noopener noreferrer">Boundary Value Analysis white paper — ISTQB</a></li><li><a href="https://qawerk.com/blog/boundary-value-analysis/" target="_blank" rel="noopener noreferrer">Boundary Value Analysis: The Functional Testing Technique That Catches Off-By-One Bugs — QAwerk</a></li><li><a href="https://datatracker.ietf.org/doc/html/rfc6265" target="_blank" rel="noopener noreferrer">RFC 6265: HTTP State Management Mechanism (cookie size limits) — IETF</a></li></ul></div>
+      <template id="prose-sr"><p>Test suite može imati stotine testova koji prolaze, a ipak propustiti bag koji obori produkciju, jer skoro niko ne testira tačnu vrijednost na kojoj se ponašanje mijenja. Particionisanje ekvivalencije (equivalence partitioning, EP) i analiza graničnih vrijednosti (boundary value analysis, BVA) su dvije od najstarijih tehnika dizajna testova, dovoljno stare da ih je većina QA inženjera naučila jednom, klimnula glavom i nikad ih više nije sistematski primijenila. To je greška, jer bagovi za koje su napravljene — off-by-one greške, pogrešno napisana poređenja, tihi padovi na granici koju niko nije dokumentovao — i dalje su među najčešćim defektima koji stignu do produkcije.</p>
+<p><img src="../../assets/blog/equivalence-partitioning-boundary-value-analysis.jpg" alt="Ilustracija analize graničnih vrijednosti: testerka kleči sa lupom na granici između obojenih particija na brojevnoj pravoj, gdje se mali test objekti gomilaju tačno uz granicu" width="1600" height="900" fetchpriority="high" decoding="async"></p>
+<h2 id="dvije-tehnike-ukratko">Dvije tehnike, ukratko</h2>
+<p>Particionisanje ekvivalencije počinje tako što se domen ulaza podijeli na grupe koje bi sistem trebalo da tretira na isti način. Ako API prima veličinu stranice od 1 do 100, ne morate testirati svaki cijeli broj u tom opsegu — treba vam jedna reprezentativna vrijednost iz grupe &quot;validno&quot; (recimo 50), jedna iz &quot;premalo&quot; (0) i jedna iz &quot;previše&quot; (150). To su tri testa umjesto 151, sa istom moći pronalaženja defekata, pod uslovom da sistem zaista tretira svaku vrijednost unutar particije jednako.</p>
+<p>Analiza graničnih vrijednosti zatim cilja ivice tih particija, jer tu implementacije zaista griješe. Developer koji je htio da napiše <code>size &lt;= 100</code>, a napisao je <code>size &lt; 100</code>, napravio je defekt koji test &quot;bilo koja validna vrijednost&quot; (50) iz particionisanja ekvivalencije nikad neće uhvatiti, ali granični test tačno na 100 hoće.</p>
+<p>Postoje dva uobičajena načina da se radi BVA. BVA sa dvije vrijednosti testira svaku granicu i njenog najbližeg susjeda sa druge strane particije: za ograničenje od 100 to su 100 i 101. BVA sa tri vrijednosti dodaje i susjeda sa iste strane: 99, 100 i 101. Ta dodatna vrijednost je važnija nego što izgleda. Ako je &quot;size ≤ 100&quot; pogrešno napisano kao &quot;size = 100&quot;, par iz BVA sa dvije vrijednosti (100 i 101) ponaša se kako se očekuje i defekt prolazi — samo 99, koje bi trebalo da prođe, a ne prolazi, ga otkriva. BVA sa tri vrijednosti košta jedan test više po granici i hvata klasu bagova koju BVA sa dvije vrijednosti strukturno ne može da uhvati.</p>
+<h2 id="gdje-se-ovo-dešava-primjer-sa-paginacijom">Gdje se ovo dešava: primjer sa paginacijom</h2>
+<p>Zamislite interni API za izvještaje koji vraća zapise po stranicama, sa dokumentovanim ograničenjem od 100 stavki po stranici. Granica iz specifikacije je očigledna: testirajte veličine stranice 99, 100 i 101. Ta tri testa prolaze. Ono što specifikacija ne pominje je da export job ispod toga ima zasebno, nedokumentovano ograničenje: svaki upit koji mora da skenira 1.000 ili više redova udari u timeout od 30 sekundi. Kod offset paginacije, deseta stranica sa 100 stavki skenira redove od 1 do 1.000. Klijent koji lista veliki izvještaj radi bez problema devet stranica, a onda deseta stranica — koja pada tačno na plafon broja redova — istekne.</p>
+<p>Granica koja je zaista oborila produkciju nije bilo ograničenje polja u formi koje je neko zapisao. Bila je to infrastrukturna granica: ograničenje vremena izvršavanja zakopano u konfiguraciji job scheduler-a, nevidljivo svakome ko čita specifikaciju API-ja. Isti obrazac se stalno pojavljuje u drugim oblicima — session kolačić koji pregledač tiho odbaci kad naraste preko 4 KB nakon što korisnik poveže peti OAuth provajder, job za naplatu testiran na mjesecima od 30 dana koji pukne na februarskih 28, connection pool dimenzionisan za 20 istovremenih upita koji nikad nije testiran na 21.</p>
+<p>Jednostavna tabela čini planiranje konkretnim:</p>
+<p>| Granica | Odmah ispod | Na granici | Odmah iznad |<br>|---|---|---|---|<br>| Veličina stranice ≤ 100 | 99 (validno) | 100 (validno) | 101 (odbijeno) |<br>| Skenirani redovi &lt; 1.000 (nedokumentovano) | 999 (uspješno) | 1.000 (timeout) | 1.001 (timeout) |<br>| Veličina kolačića ≤ 4.096 bajtova | 4.095 bajtova (sačuvan) | 4.096 bajtova (sačuvan) | 4.097 bajtova (tiho odbačen) |</p>
+<p>Prvi red je ono što vam specifikacija kaže da testirate. Drugi i treći red su ono što zaista izazove incident.</p>
+<h2 id="zamke-i-ograničenja">Zamke i ograničenja</h2>
+<p>BVA nije besplatan i lako ga je loše primijeniti:</p>
+<ul><li><strong>Miješanje granice i graničnih vrijednosti.</strong> Granica je linija između dvije particije; granične vrijednosti su konkretni ulazi sa obje strane te linije. Testiranje &quot;negdje oko 100&quot; u apstraktnom smislu ne hvata ništa — morate izabrati 99, 100 i 101 (ili koje god vrijednosti ograničenje zaista podrazumijeva).</li><li><strong>Pogrešno čitanje formulacije ograničenja.</strong> &quot;Najmanje 100&quot;, &quot;manje od 100&quot; i &quot;do 100&quot; svaka stavlja granicu na drugo mjesto. Veliki dio off-by-one defekata potiče od testera ili developera koji je pogrešno pročitao upravo ovakvu frazu.</li><li><strong>Tretiranje dokumentovane specifikacije kao potpune liste granica.</strong> Primjer sa paginacijom iznad je normalan slučaj, a ne izuzetak: konfiguracioni fajlovi, širine kolona u bazi, kvote API-ja trećih strana i infrastrukturni timeout-i stvaraju granice koje specifikacija proizvoda nikad ne pominje.</li><li><strong>Pretpostavka da se BVA čisto primjenjuje na više ulaza koji utiču jedan na drugi.</strong> Klasični BVA je napravljen za jednu promjenljivu odjednom. Kad dva ili više ulaza utiču jedan na drugi (na primjer procenat popusta i ukupan iznos narudžbe koji zajedno moraju ostati ispod praga za prevaru), treba vam domain analysis ili kombinatorne tehnike povrh toga, a ne još graničnih testova za jednu promjenljivu.</li><li><strong>Propuštanje granica na kojima se izlaz vidljivo ne mijenja.</strong> Ako je cijena dostave ista sa obje strane praga težine, granični test koji provjerava samo izlaznu vrijednost neće ništa otkriti — morate testirati dovoljno blizu da nađete gdje se cijena zaista mijenja.</li></ul>
+<h2 id="šta-dalje">Šta dalje</h2>
+<ol><li>Za sljedeću funkcionalnost prvo zapišite ograničenja svakog ulaza običnim jezikom, pa svako &quot;najmanje&quot;, &quot;manje od&quot; i &quot;do&quot; prevedite u eksplicitnu graničnu vrijednost prije nego što počnete sa automatizacijom.</li><li>Izaberite jedan postojeći suite i uradite brzu reviziju: da li za svaki numerički ulaz ili ulaz zasnovan na dužini vaši testovi uključuju granicu i oba njena susjeda, ili samo &quot;jednu validnu&quot; i &quot;jednu nevalidnu vrijednost&quot;?</li><li>Pitajte gdje žive nedokumentovane granice — konfiguraciona ograničenja, kvote provajdera, broj stranica u paginaciji, pragovi timeout-a — i dodajte bar jedan test na svakoj koju nađete.</li><li>Za granicu na kojoj dva ulaza utiču jedan na drugi ne gurajte na silu BVA za jednu promjenljivu; označite je za kombinatornu analizu ili domain analysis.</li></ol>
+<p>Kad ulazi utiču jedan na drugi, <a href="/sr/blog/pairwise-combinatorial-testing/">Pairwise testiranje</a> je prirodan sljedeći korak, <a href="/sr/blog/property-based-testing-automated-test-generation/">Property-based testiranje</a> može da pronađe granice za koje niste ni znali, a <a href="/sr/blog/risk-based-testing-prioritization/">Testiranje zasnovano na riziku</a> pomaže da odlučite koje granice prve zaslužuju test.</p>
+<h2 id="izvori">Izvori</h2>
+<ul><li><a href="https://istqb.org/wp-content/uploads/2025/10/Boundary-Value-Analysis-white-paper.pdf" target="_blank" rel="noopener noreferrer">Boundary Value Analysis white paper — ISTQB</a></li><li><a href="https://qawerk.com/blog/boundary-value-analysis/" target="_blank" rel="noopener noreferrer">Boundary Value Analysis: The Functional Testing Technique That Catches Off-By-One Bugs — QAwerk</a></li><li><a href="https://datatracker.ietf.org/doc/html/rfc6265" target="_blank" rel="noopener noreferrer">RFC 6265: HTTP State Management Mechanism (ograničenja veličine kolačića) — IETF</a></li></ul></template>
+    </article>
+    <div class="post-end">
+      <button class="btn ghost" id="share" type="button" data-i18n="copy_link">Copy link</button>
+      <a class="btn primary" href="../../#contact" data-i18n="contact_cta">Get in touch</a>
+    </div>
+    <section class="more-posts"><h2 data-i18n="more_posts">Related posts</h2><div class="post-grid">
+      <a class="post-card card glow" href="../session-based-exploratory-testing/" data-title-sr="Exploratory testiranje zasnovano na sesijama: kako ad hoc testiranje učiniti ponovljivim i mjerljivim" data-excerpt-sr="Kako session-based test management pretvara exploratory testiranje bez skripte u nešto što možete planirati, mjeriti i o čemu možete izvještavati, uz konkretan primjer charter-a."><div class="meta"><time datetime="2026-11-23" data-fmt="short">23 Nov 2026</time><span>·</span><span>5 <span data-i18n="min_read">min read</span></span></div><h3>Session-Based Exploratory Testing: How to Make Ad Hoc Testing Repeatable and Reportable</h3><p>How session-based test management turns unscripted exploratory testing into something you can plan, measure, and report on, with a worked charter example.</p></a>
+      <a class="post-card card glow" href="../definition-of-done-for-qa/" data-title-sr="Definition of Done za QA: kako se tim dogovori šta zapravo znači „testirano“" data-excerpt-sr="Nejasan Definition of Done svima dozvoljava da pretpostave da je neko drugi testirao granične slučajeve. Evo kako napisati onaj koji zaista hvata bagove prije izdanja."><div class="meta"><time datetime="2026-11-02" data-fmt="short">2 Nov 2026</time><span>·</span><span>6 <span data-i18n="min_read">min read</span></span></div><h3>Definition of Done for QA: How Teams Agree on What 'Tested' Actually Means</h3><p>A vague Definition of Done lets everyone assume someone else tested the edge cases. Here's how to write one that actually catches bugs before release.</p></a>
+      <a class="post-card card glow" href="../writing-bug-reports-that-get-fixed/" data-title-sr="Prijava greške kakvu developeri zaista žele: praktični vodič" data-excerpt-sr="Praktična struktura prijave greške koju developer može da reprodukuje i popravi već iz prvog čitanja, uz primjer „prije i poslije&quot;."><div class="meta"><time datetime="2026-10-05" data-fmt="short">5 Oct 2026</time><span>·</span><span>5 <span data-i18n="min_read">min read</span></span></div><h3>The Bug Report Developers Actually Want: A Field Guide</h3><p>A practical structure for bug reports a developer can reproduce and fix on the first read, with a before/after example.</p></a></div></section>
+  </main>
+  <footer class="footer wrap">
+    <span>© <span id="year">2026</span> Marko Lošić</span>
+    <a href="../../#contact" data-i18n="contact_cta">Get in touch</a>
+    <button type="button" data-consent data-i18n="cookies">Cookie settings</button>
+    <a href="../../" data-i18n="back_home">Back to home ↑</a>
+  </footer>
+  <script src="../../js/consent.js" data-ga="G-TP2Z3K3Z94"></script>
+  <script src="../../blog/common.js"></script>
+  <script src="../post.js"></script>
+</body>
+</html>

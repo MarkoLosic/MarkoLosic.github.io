@@ -12,7 +12,14 @@
 - Blog (SR): https://markolosic.github.io/sr/blog/
 - RSS: https://markolosic.github.io/rss.xml
 
-## All Blog Articles (51)
+## All Blog Articles (52)
+
+### Equivalence Partitioning and Boundary Value Analysis: The Boundaries Worth Testing Aren't Always in the Spec
+- URL (EN): https://markolosic.github.io/blog/equivalence-partitioning-boundary-value-analysis/
+- URL (SR): https://markolosic.github.io/sr/blog/equivalence-partitioning-boundary-value-analysis/
+- Date: 2026-12-07
+- Tags: test-strategy, manual-testing
+- Summary: A practical refresher on equivalence partitioning and boundary value analysis, and the infrastructure and pagination limits most test suites miss.
 
 ### When Your AI Feature Breaks and You Didn't Change Anything
 - URL (EN): https://markolosic.github.io/blog/testing-ai-model-drift-vendor-updates/
