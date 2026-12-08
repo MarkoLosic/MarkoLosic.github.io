@@ -23,7 +23,7 @@
     nav_proj: 'Projekti', proj_h: 'Stvari koje sam napravio, ne samo testirao.',
     p1_n: 'Android aplikacija · dostupna na Google Play-u', p1_t: 'PetLink — aplikacija za kućne ljubimce za Android',
     p1_d: 'Besplatna aplikacija za vlasnike pasa i mačaka: digitalni zdravstveni karton, podsjetnici za vakcine, prijave nestalih ljubimaca sa mapom uživo, NFC pametna ogrlica, oglasi za udomljavanje i AI čet. Ideja i testiranje su moji, a kod su generisali Gemini i Claude, pregledajući rad jedan drugome. Dostupna na 4 jezika.',
-    p1_push: 'Push obavještenja', p1_lang: '4 jezika', p1_play: 'Preuzmi na Google Play-u', p1_web: 'Stranica aplikacije', p1_story: 'Pročitaj priču',
+    p1_push: 'Push obavještenja', p1_lang: '4 jezika', p1_play: 'Preuzmi na Google Play-u', p1_web: 'Sajt', p1_story: 'Pročitaj priču',
     p2_n: 'Web portal za učitelje', p2_t: 'učiteljskidnevnik.online — podrška razrednoj nastavi',
     p2_d: 'Prije QA-a sam radio kao učitelj u prvom razredu i odlučio sam da doprinesem nastavi i nastavnom procesu: portal koji pomaže učiteljima, roditeljima i djeci u radu po nastavnom planu i programu. Sadrži 1.436 dnevnih priprema za 1–5. razred po oba nastavna plana u Bosni i Hercegovini (Republika Srpska i FBiH), zadatke diferencirane na tri nivoa, radne listove i bojanke za štampu i edukativne igre za djecu.',
     p2_c1: '1–5. razred', p2_c2: 'Planovi RS i FBiH', p2_c3: '1.436 priprema', p2_c4: '3 nivoa težine', p2_c5: 'Latinica ↔ ćirilica', p2_visit: 'Posjeti portal', p2_blog: 'Čitaj moj učiteljski blog',

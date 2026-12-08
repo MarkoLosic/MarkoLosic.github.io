@@ -44,7 +44,7 @@ Tools: Cypress, TypeScript, Oracle APEX, SQL, PL/SQL
 ## Projects
 
 ### PetLink — Android app for pet owners (personal project)
-2026 · Google Play: https://play.google.com/store/apps/details?id=com.markolosic.petlink · Product page: https://markolosic.github.io/petlink-web/
+2026 · Google Play: https://play.google.com/store/apps/details?id=com.markolosic.petlink · Website: https://www.petlink.live/
 
 - Conceived, tested and released a free pet care app: digital health record, vaccine reminders, lost-pet alerts with a live map, NFC smart collar, adoption listings and an AI chat on a DeepSeek model trained for pet care.
 - AI-assisted development: code generated with Gemini and Claude, each model reviewing the other's code; I defined every feature and verified it on real devices.

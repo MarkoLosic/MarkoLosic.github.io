@@ -14,7 +14,7 @@ I spend my days breaking other people's software. This time I shipped my own: Pe
 
 Every dog or cat owner knows the routine. The vaccination booklet is in a drawer somewhere, the parasite treatment date lives in your head, and when a pet goes missing the only tools are Facebook groups and paper posters. PetLink puts all of that in one place: health records, reminders, lost-pet alerts, adoption and care advice. It's free, has no ads, and works in Serbian, Croatian, Bosnian and English.
 
-👉 **[Get PetLink on Google Play](https://play.google.com/store/apps/details?id=com.markolosic.petlink)** · [Product page](https://markolosic.github.io/petlink-web/)
+👉 **[Get PetLink on Google Play](https://play.google.com/store/apps/details?id=com.markolosic.petlink)** · [Website: petlink.live](https://www.petlink.live/)
 
 ## What PetLink does
 
@@ -76,7 +76,7 @@ Dane provodim lomeći tuđi softver. Ovog puta sam objavio svoj: PetLink je sada
 
 Svaki vlasnik psa ili mačke zna kako to ide. Knjižica vakcinacije je negdje u fioci, datum tretmana protiv parazita živi u tvojoj glavi, a kad ljubimac nestane, jedini alati su Facebook grupe i papirni plakati. PetLink sve to stavlja na jedno mjesto: zdravstveni karton, podsjetnike, upozorenja za nestale ljubimce, udomljavanje i savjete za njegu. Besplatan je, nema reklama i radi na srpskom, hrvatskom, bosanskom i engleskom.
 
-👉 **[Preuzmi PetLink na Google Play-u](https://play.google.com/store/apps/details?id=com.markolosic.petlink)** · [Stranica proizvoda](https://markolosic.github.io/petlink-web/)
+👉 **[Preuzmi PetLink na Google Play-u](https://play.google.com/store/apps/details?id=com.markolosic.petlink)** · [Sajt: petlink.live](https://www.petlink.live/)
 
 ## Šta PetLink radi
 
