@@ -1,5 +1,20 @@
 [
   {
+    "slug": "structured-output-testing",
+    "title": "Testing Structured AI Output: Where JSON Schemas Quietly Break",
+    "titleSr": "Testiranje strukturisanog AI izlaza: gdje JSON šeme tiho pucaju",
+    "excerpt": "AI features that return data instead of text aren't automatically correct just because the data is well-formed. Here's where that assumption breaks, and how to test for it.",
+    "excerptSr": "AI funkcije koje vraćaju podatke umjesto teksta nisu automatski tačne samo zato što su podaci uredno formatirani. Evo gdje ta pretpostavka puca i kako to testirati.",
+    "tags": [
+      "ai-in-qa",
+      "llm-testing",
+      "json-schema",
+      "test-automation"
+    ],
+    "date": "2026-12-09",
+    "readingTime": 6
+  },
+  {
     "slug": "equivalence-partitioning-boundary-value-analysis",
     "title": "Equivalence Partitioning and Boundary Value Analysis: The Boundaries Worth Testing Aren't Always in the Spec",
     "titleSr": "Particionisanje ekvivalencije i analiza graničnih vrijednosti: granice vrijedne testiranja nisu uvijek u specifikaciji",

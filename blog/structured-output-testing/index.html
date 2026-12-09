@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" data-alt-url="../../sr/blog/structured-output-testing/">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Testing Structured AI Output: Where JSON Schemas Quietly Break — Marko Lošić</title>
+  <meta name="description" content="AI features that return data instead of text aren't automatically correct just because the data is well-formed. Here's where that assumption breaks, and how to…">
+  <link rel="canonical" href="https://markolosic.github.io/blog/structured-output-testing/">
+  <link rel="alternate" hreflang="en" href="https://markolosic.github.io/blog/structured-output-testing/">
+  <link rel="alternate" hreflang="sr" href="https://markolosic.github.io/sr/blog/structured-output-testing/">
+  <link rel="alternate" hreflang="x-default" href="https://markolosic.github.io/blog/structured-output-testing/">
+  <meta name="author" content="Marko Lošić">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#07090d">
+  <meta property="og:site_name" content="Marko Lošić">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="sr_RS">
+  <meta property="og:title" content="Testing Structured AI Output: Where JSON Schemas Quietly Break — Marko Lošić">
+  <meta property="og:description" content="AI features that return data instead of text aren't automatically correct just because the data is well-formed. Here's where that assumption breaks, and how to…">
+  <meta property="og:url" content="https://markolosic.github.io/blog/structured-output-testing/">
+  <meta property="og:image" content="https://markolosic.github.io/assets/blog/structured-output-testing.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="675">
+  <meta property="og:image:alt" content="Testing Structured AI Output: Where JSON Schemas Quietly Break">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Testing Structured AI Output: Where JSON Schemas Quietly Break — Marko Lošić">
+  <meta name="twitter:description" content="AI features that return data instead of text aren't automatically correct just because the data is well-formed. Here's where that assumption breaks, and how to…">
+  <meta name="twitter:image" content="https://markolosic.github.io/assets/blog/structured-output-testing.jpg">
+  <link rel="alternate" type="application/rss+xml" title="Marko Lošić — Blog" href="https://markolosic.github.io/rss.xml">
+  <link rel="alternate" type="text/markdown" title="Marko Lošić — LLMs.txt" href="https://markolosic.github.io/llms.txt">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","@id":"https://markolosic.github.io/blog/structured-output-testing/#article","headline":"Testing Structured AI Output: Where JSON Schemas Quietly Break","description":"AI features that return data instead of text aren't automatically correct just because the data is well-formed. Here's where that assumption breaks, and how to test for it.","image":"https://markolosic.github.io/assets/blog/structured-output-testing.jpg","url":"https://markolosic.github.io/blog/structured-output-testing/","inLanguage":"en","wordCount":1203,"articleSection":"ai-in-qa","mainEntityOfPage":{"@type":"WebPage","@id":"https://markolosic.github.io/blog/structured-output-testing/"},"datePublished":"2026-12-09T09:00:00.000Z","dateModified":"2026-12-09T09:00:00.000Z","keywords":"ai-in-qa, llm-testing, json-schema, test-automation","author":{"@type":"Person","@id":"https://markolosic.github.io/#person","name":"Marko Lošić","jobTitle":"QA Engineer","description":"QA Engineer at Bravo System in Banja Luka with 6+ years of manual and automated testing of web apps, mobile apps and browser extensions. Works daily with Playwright (C#), Maestro and Docker in CI, and tests local LLMs for product analytics. A primary school teacher by training (University of Banja Luka). Writes about what holds up in real test suites and always links the sources.","worksFor":{"@type":"Organization","name":"Bravo System"},"alumniOf":{"@type":"CollegeOrUniversity","name":"University of Banja Luka"},"url":"https://markolosic.github.io/","image":"https://markolosic.github.io/assets/marko.jpg","sameAs":["https://www.linkedin.com/in/markolo%C5%A1i%C4%87/","https://github.com/MarkoLosic","https://www.xn--uiteljskidnevnik-s7b.online/o-meni"]},"publisher":{"@type":"Person","@id":"https://markolosic.github.io/#person","name":"Marko Lošić","jobTitle":"QA Engineer","description":"QA Engineer at Bravo System in Banja Luka with 6+ years of manual and automated testing of web apps, mobile apps and browser extensions. Works daily with Playwright (C#), Maestro and Docker in CI, and tests local LLMs for product analytics. A primary school teacher by training (University of Banja Luka). Writes about what holds up in real test suites and always links the sources.","worksFor":{"@type":"Organization","name":"Bravo System"},"alumniOf":{"@type":"CollegeOrUniversity","name":"University of Banja Luka"},"url":"https://markolosic.github.io/","image":"https://markolosic.github.io/assets/marko.jpg","sameAs":["https://www.linkedin.com/in/markolo%C5%A1i%C4%87/","https://github.com/MarkoLosic","https://www.xn--uiteljskidnevnik-s7b.online/o-meni"]}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://markolosic.github.io/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://markolosic.github.io/blog/"},{"@type":"ListItem","position":3,"name":"Testing Structured AI Output: Where JSON Schemas Quietly Break","item":"https://markolosic.github.io/blog/structured-output-testing/"}]}]}</script>
+  <meta property="article:published_time" content="2026-12-09T09:00:00.000Z">
+  <meta property="article:modified_time" content="2026-12-09T09:00:00.000Z">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 13 13' shape-rendering='crispEdges'%3E%3Crect width='13' height='13' rx='3' fill='%2307090d'/%3E%3Cpath d='M10 3h1v1h-1zM9 4h2v1h-2zM2 5h1v1h-1zM8 5h2v1h-2zM2 6h2v1h-2zM7 6h2v1h-2zM3 7h2v1h-2zM6 7h2v1h-2zM4 8h3v1h-3zM5 9h1v1h-1z' fill='%2334d399'/%3E%3C/svg%3E">
+  <link rel="preload" href="../../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../assets/fonts.css">
+  <link rel="stylesheet" href="../../styles.css">
+  <link rel="stylesheet" href="../../blog/blog.css">
+  <script>
+    try {
+      var t = localStorage.getItem('theme');
+      if (!t) t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+      document.documentElement.dataset.theme = t;
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  <div class="progress" id="progress" aria-hidden="true"></div>
+  <div class="bg-glow" aria-hidden="true"><span></span><span></span></div>
+
+  <header class="nav" id="nav">
+    <a class="brand" href="../../" aria-label="Marko Lošić — home">
+      <span class="brand-mark"><svg class="px" viewBox="0 0 9 9" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M8 1h1v1h-1zM7 2h2v1h-2zM0 3h1v1h-1zM6 3h2v1h-2zM0 4h2v1h-2zM5 4h2v1h-2zM1 5h2v1h-2zM4 5h2v1h-2zM2 6h3v1h-3zM3 7h1v1h-1z"/></svg></span>
+      <span class="brand-name">Marko&nbsp;Lošić</span>
+    </a>
+    <nav class="links" id="links" aria-label="Primary">
+      <a href="../../#top" data-i18n="nav_about">About</a>
+      <a href="../../#skills" data-i18n="nav_skills">Skills</a>
+      <a href="../../#ai" data-i18n="nav_ai">AI</a>
+      <a href="../../#experience" data-i18n="nav_exp">Experience</a>
+      <a href="../../#education" data-i18n="nav_edu">Education</a>
+      <a href="../../blog/" class="active" data-i18n="nav_blog">Blog</a>
+      <a href="../../#contact" data-i18n="nav_contact">Contact</a>
+    </nav>
+    <div class="tools">
+      <button class="pill-btn" id="lang" type="button" aria-label="Switch language">
+        <span data-lang-label="en">EN</span><span class="sep">/</span><span data-lang-label="sr">SR</span>
+      </button>
+      <button class="icon-btn" id="theme" type="button" aria-label="Toggle light / dark theme">
+        <svg class="px i-moon" viewBox="0 0 9 9" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M3 0h4v1h-4zM2 1h2v1h-2zM1 2h2v1h-2zM1 3h2v1h-2zM1 4h2v1h-2zM1 5h2v1h-2zM8 5h1v1h-1zM2 6h2v1h-2zM7 6h2v1h-2zM3 7h5v1h-5z"/></svg>
+        <svg class="px i-sun" viewBox="0 0 9 9" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M4 0h1v1h-1zM1 1h1v1h-1zM7 1h1v1h-1zM3 2h3v1h-3zM2 3h5v1h-5zM0 4h1v1h-1zM2 4h5v1h-5zM8 4h1v1h-1zM2 5h5v1h-5zM3 6h3v1h-3zM1 7h1v1h-1zM7 7h1v1h-1zM4 8h1v1h-1z"/></svg>
+      </button>
+      <button class="icon-btn menu-btn" id="menu" type="button" aria-label="Menu" aria-expanded="false">
+        <svg class="px" viewBox="0 0 9 9" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M0 1h9v1h-9zM0 4h9v1h-9zM0 7h9v1h-9z"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main class="wrap post-wrap">
+    <a class="back" href="../"><svg class="px" viewBox="0 0 9 9" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M3 1h1v1h-1zM2 2h1v1h-1zM1 3h1v1h-1zM0 4h9v1h-9zM1 5h1v1h-1zM2 6h1v1h-1zM3 7h1v1h-1z"/></svg> <span data-i18n="all_posts">All posts</span></a>
+    <article>
+      <header class="post-head">
+        <div class="meta"><time datetime="2026-12-09" data-fmt="long">9 December 2026</time><span>·</span><span>6 <span data-i18n="min_read">min read</span></span></div>
+        <h1 data-title-sr="Testiranje strukturisanog AI izlaza: gdje JSON šeme tiho pucaju">Testing Structured AI Output: Where JSON Schemas Quietly Break</h1>
+        <p class="lead" data-excerpt-sr="AI funkcije koje vraćaju podatke umjesto teksta nisu automatski tačne samo zato što su podaci uredno formatirani. Evo gdje ta pretpostavka puca i kako to testirati.">AI features that return data instead of text aren't automatically correct just because the data is well-formed. Here's where that assumption breaks, and how to test for it.</p>
+        <div class="byline"><img src="../../assets/marko.jpg" alt="Marko Lošić" width="44" height="44" loading="lazy" decoding="async"><div><span class="by"><span data-i18n="by">By</span> <a href="../../#about" rel="author">Marko Lošić</a></span><span class="role" data-i18n="author_role">QA Engineer · 6+ years in testing</span></div></div>
+        <div class="tags"><span>ai-in-qa</span><span>llm-testing</span><span>json-schema</span><span>test-automation</span></div>
+      </header>
+      <div class="prose"><p>A growing share of AI features don't write back a paragraph for a person to read — they write back data for another piece of software to act on directly: an order summary, a support-ticket category, instructions for another program to run. That data is usually written as JSON, a plain-text format for labeled fields that looks like <code>{&quot;status&quot;: &quot;resolved&quot;}</code> — simple enough that code can read it straight off, often without a person checking it first. The problem: most teams only test whether the AI's answer <em>looks</em> well-formed, not whether the data inside it is actually correct. Those are two different guarantees, and the gap between them is where a specific, testable class of AI bugs lives.</p>
+<p><img src="../../assets/blog/structured-output-testing.jpg" alt="Infographic: an AI model sends JSON through a schema validator that shows &quot;Schema validation: pass&quot;, while four failures slip past it — type drift, cross-field contradiction, truncated output and hallucinated data — next to a three-layer test harness of syntax check, schema match and semantic and logic checks" width="1200" height="675" fetchpriority="high" decoding="async"></p>
+<h2 id="valid-json-isn-t-the-same-promise-as-correct-data">&quot;Valid JSON&quot; isn't the same promise as &quot;correct data&quot;</h2>
+<p>AI providers typically offer two related but different features. Plain JSON mode (an instruction like &quot;answer only in JSON&quot;) guarantees the reply is written in valid JSON — it won't crash a program trying to read it — and nothing more. Structured output modes go further and check the reply against a JSON Schema: a form template spelling out which fields are required, what type each one must be (text, a number, yes/no...), and that nothing extra sneaks in. JSON mode guarantees &quot;written in the right format&quot;; a schema guarantees &quot;the form was filled in correctly.&quot; A test that only checks &quot;did this parse without an error&quot; is confirming the first, not the second — and plenty of production systems quietly assume they have the second when they've only confirmed the first.</p>
+<h2 id="the-failure-modes-a-schema-can-and-can-t-catch">The failure modes a schema can, and can't, catch</h2>
+<p><strong>Type drift.</strong> Testing of nested schemas across several current AI models found a recurring pattern: a field meant to hold a properly structured sub-section instead comes back as one long piece of text that merely <em>describes</em> that structure. It reads fine on the surface, because that text happens to itself be valid JSON — but a schema check correctly flags the wrong shape. Without that check, the mistake surfaces two steps later, when some other part of the system tries to pull a value directly out of what it wrongly assumed was already structured.</p>
+<p><strong>Cross-field contradiction.</strong> A schema checks each field in isolation — this one's text, that one's a number — but has no concept of whether fields agree with each other. A support-ticket classifier can legally hand back &quot;status: resolved&quot; next to &quot;resolution date: none&quot; in the same reply, and every individual field still passes. Catching that needs a second, separate check that looks at how fields relate to each other, not just their individual shapes.</p>
+<p><strong>Getting cut off, or rejected outright.</strong> If a model runs out of its allotted reply length partway through, what comes back starts out right and then stops mid-sentence. Separately, a schema written too loosely for a provider's strict checking mode can be rejected before the model ever sees the request. Both can look identical to &quot;the model got it wrong&quot; in a log, but the fix for each is completely different, and neither is really about the model's judgment.</p>
+<p><strong>Forcing the format can cost you accuracy.</strong> Making a model stick rigidly to a form narrows what it can say at each point while composing its answer, and that narrowing has been shown, in published research, to measurably hurt how often the underlying answer is correct — drops of several percentage points on reasoning tasks have been reported. One study on a math problem found accuracy swing by double digits depending on whether the form asked for the final answer before or after the model's working-out: asking up front cut the model off before it could reason its way there, the way a student forced to write the final number first, with no room to work the problem out, tends to do worse. The size of this cost varies by model and form, so measure it for your own case rather than assuming it.</p>
+<h2 id="a-minimal-test-harness">A minimal test harness</h2>
+<p>Here's what this looks like in a test suite: first check the reply is valid JSON at all, then check it against the schema, then run one hand-written check for a field-to-field contradiction a schema can't catch on its own.</p>
+<pre><code class="lang-python">import json
+from jsonschema import validate, ValidationError
+
+def check_structured_response(raw_text, schema):
+    try:
+        data = json.loads(raw_text)
+    except json.JSONDecodeError:
+        return &quot;invalid_json&quot;, None
+    try:
+        validate(instance=data, schema=schema)
+    except ValidationError as e:
+        return f&quot;schema_violation: {e.message}&quot;, data
+    # second layer: relationships a schema can't express
+    if data.get(&quot;status&quot;) == &quot;resolved&quot; and not data.get(&quot;resolution_date&quot;):
+        return &quot;cross_field_contradiction&quot;, data
+    return &quot;ok&quot;, data</code></pre>
+<p>In plain terms: the first check throws out anything that isn't JSON, the second throws out JSON that doesn't match the required form, and the third catches two fields disagreeing even though each looks fine alone. A real test suite needs cases that deliberately target all three gates — not just normal-looking inputs that happen to pass.</p>
+<h2 id="pitfalls-and-limits">Pitfalls and limits</h2>
+<p>Passing the schema check only tells you the shape is right, not that the content is right — a confidently wrong but correctly formatted answer sails straight through. Tightening the schema to catch more shape problems can quietly cost accuracy on the underlying task, so track &quot;is the shape correct&quot; and &quot;is the answer correct&quot; as two separate numbers, not one pass/fail. What works for one provider's strict mode often doesn't carry over to another's. And because none of this holds steady forever, a schema that passed cleanly last month needs re-checking, not assuming, after any model or provider update.</p>
+<h2 id="what-to-do-next">What to do next</h2>
+<ol><li>Add a schema check as a hard gate in the code path — not just &quot;did it parse&quot; — since the two catch entirely different failures.</li><li>Write a small set of field-to-field checks for every reply whose fields should logically agree.</li><li>Add test cases that deliberately cut a reply short or oversize the request — among the most common real-world ways structured output actually breaks.</li><li>Track &quot;shape right&quot; and &quot;answer right&quot; as two separate numbers whenever evaluating a new model version or schema change, and re-check both together.</li></ol>
+<h2 id="sources">Sources</h2>
+<ul><li><a href="https://dev.to/david_moores_cbc0233b7447/benchmarking-llm-structured-outputs-1ijc" target="_blank" rel="noopener noreferrer">Benchmarking LLM Structured Outputs</a></li><li><a href="https://towardsdatascience.com/your-json-is-valid-but-your-data-is-wrong-five-failure-modes-llm-structured-outputs-wont-catch/" target="_blank" rel="noopener noreferrer">Your JSON Is Valid but Your Data Is Wrong: Five Failure Modes LLM Structured Outputs Won't Catch</a></li><li><a href="https://dev.to/rosgluk/llm-structured-output-validation-in-python-that-holds-up-3inc" target="_blank" rel="noopener noreferrer">LLM Structured Output Validation in Python That Holds Up</a></li><li><a href="https://aclanthology.org/2025.ranlp-1.124" target="_blank" rel="noopener noreferrer">The Hidden Cost of Structure: How Constrained Decoding Affects Language Model Performance</a></li><li><a href="https://dev.to/vaibhav_mittal_ac22a2c5d6/structured-output-fixed-my-json-and-cut-math-accuracy-by-18-points-jm5" target="_blank" rel="noopener noreferrer">Structured Output Fixed My JSON and Cut Math Accuracy by 18 Points</a></li></ul></div>
+      <template id="prose-sr"><p>Sve više AI funkcija ne vraća pasus teksta koji čita čovjek — vraćaju podatke na osnovu kojih neki drugi dio softvera direktno nešto radi: sažetak narudžbe, kategoriju tiketa podrške, instrukcije koje treba da izvrši drugi program. Ti podaci su obično zapisani kao JSON, običan tekstualni format sa označenim poljima koji izgleda ovako: <code>{&quot;status&quot;: &quot;resolved&quot;}</code> — dovoljno jednostavan da ga kod pročita direktno, često bez da ga ijedan čovjek prethodno provjeri. Problem je u tome što većina timova testira samo da li AI odgovor <em>izgleda</em> uredno, a ne da li su podaci u njemu zaista tačni. To su dvije različite garancije, a u razmaku između njih živi jedna konkretna klasa AI bagova koja se može testirati.</p>
+<p><img src="../../assets/blog/structured-output-testing.jpg" alt="Infografika: AI model šalje JSON kroz validator šeme koji pokazuje „Schema validation: pass“, dok pored njega prolaze četiri greške — type drift, kontradikcija između polja, odsječen izlaz i izmišljeni podaci — a pored je test harness u tri sloja: provjera sintakse, poklapanje sa šemom i semantičke i logičke provjere" width="1200" height="675" fetchpriority="high" decoding="async"></p>
+<h2 id="validan-json-nije-isto-obećanje-kao-tačni-podaci">„Validan JSON“ nije isto obećanje kao „tačni podaci“</h2>
+<p>AI provajderi obično nude dvije srodne, ali različite funkcije. Obični JSON mod (instrukcija tipa „odgovaraj samo u JSON-u“) garantuje da je odgovor napisan kao validan JSON — neće srušiti program koji pokušava da ga pročita — i ništa više od toga. Modovi za strukturisani izlaz idu korak dalje i provjeravaju odgovor prema JSON šemi (JSON Schema): šablonu obrasca koji tačno kaže koja polja su obavezna, kog tipa svako mora biti (tekst, broj, da/ne...) i da se ništa višak ne ušunja. JSON mod garantuje „napisano u pravom formatu“; šema garantuje „obrazac je ispravno popunjen“. Test koji provjerava samo „da li se ovo parsiralo bez greške“ potvrđuje prvo, a ne drugo — a mnogi produkcijski sistemi tiho pretpostavljaju da imaju drugo, iako su potvrdili samo prvo.</p>
+<h2 id="greške-koje-šema-može-i-ne-može-da-uhvati">Greške koje šema može, i ne može, da uhvati</h2>
+<p><strong>Type drift (pomjeranje tipa).</strong> Testiranje ugniježđenih šema na nekoliko aktuelnih AI modela pokazalo je obrazac koji se ponavlja: polje koje treba da sadrži pravilno strukturisan pod-dio umjesto toga stigne kao jedan dugačak komad teksta koji tu strukturu samo <em>opisuje</em>. Na prvi pogled sve izgleda u redu, jer je i taj tekst sam po sebi validan JSON — ali provjera šeme ispravno prijavi pogrešan oblik. Bez te provjere, greška izađe na vidjelo dva koraka kasnije, kad neki drugi dio sistema pokuša da izvuče vrijednost direktno iz nečega za šta je pogrešno pretpostavio da je već strukturisano.</p>
+<p><strong>Kontradikcija između polja.</strong> Šema provjerava svako polje zasebno — ovo je tekst, ono je broj — ali nema pojma da li se polja međusobno slažu. Klasifikator tiketa podrške može sasvim legalno da vrati „status: riješeno“ pored „datum rješavanja: nema“ u istom odgovoru, i svako pojedinačno polje i dalje prolazi. Da bi se to uhvatilo, potrebna je druga, odvojena provjera koja gleda kako se polja odnose jedno prema drugom, a ne samo njihov pojedinačni oblik.</p>
+<p><strong>Odsječen odgovor, ili odbijen u startu.</strong> Ako modelu ponestane dozvoljene dužine odgovora negdje na pola, ono što stigne počne ispravno pa se prekine usred rečenice. Odvojeno od toga, šema koja je napisana previše labavo za strogi mod provjere kod nekog provajdera može biti odbijena prije nego što model uopšte vidi zahtjev. U logu oba slučaja mogu izgledati identično kao „model je pogriješio“, ali je rješenje za svaki potpuno drugačije, i nijedan zapravo nije stvar procjene modela.</p>
+<p><strong>Forsiranje formata može da te košta tačnosti.</strong> Kad model natjeraš da se kruto drži obrasca, sužavaš ono što smije da kaže u svakom trenutku dok sastavlja odgovor, a objavljena istraživanja pokazuju da to sužavanje mjerljivo smanjuje koliko često je sam odgovor tačan — prijavljeni su padovi od nekoliko procentnih poena na zadacima rezonovanja. Jedna studija na matematičkom zadatku pokazala je da tačnost skače ili pada za dvocifren broj procenata u zavisnosti od toga da li obrazac traži konačan odgovor prije ili poslije modelovog postupka rješavanja: kad se odgovor traži odmah, model se prekine prije nego što stigne da dođe do njega — kao učenik koji mora prvo da napiše konačan broj, bez prostora da uradi zadatak, pa obično prođe lošije. Veličina ove cijene zavisi od modela i obrasca, zato je izmjeri za svoj slučaj umjesto da je pretpostaviš.</p>
+<h2 id="minimalni-test-harness">Minimalni test harness</h2>
+<p>Evo kako to izgleda u test suite-u: prvo provjeri da li je odgovor uopšte validan JSON, zatim ga provjeri prema šemi, pa pokreni jednu ručno napisanu provjeru za kontradikciju između polja koju šema sama ne može da uhvati.</p>
+<pre><code class="lang-python">import json
+from jsonschema import validate, ValidationError
+
+def check_structured_response(raw_text, schema):
+    try:
+        data = json.loads(raw_text)
+    except json.JSONDecodeError:
+        return &quot;invalid_json&quot;, None
+    try:
+        validate(instance=data, schema=schema)
+    except ValidationError as e:
+        return f&quot;schema_violation: {e.message}&quot;, data
+    # drugi sloj: odnosi koje šema ne može da izrazi
+    if data.get(&quot;status&quot;) == &quot;resolved&quot; and not data.get(&quot;resolution_date&quot;):
+        return &quot;cross_field_contradiction&quot;, data
+    return &quot;ok&quot;, data</code></pre>
+<p>Jednostavno rečeno: prva provjera odbacuje sve što nije JSON, druga odbacuje JSON koji ne odgovara traženom obrascu, a treća hvata dva polja koja se ne slažu iako svako zasebno izgleda u redu. Pravi test suite treba slučajeve koji namjerno gađaju sve tri kapije — a ne samo normalne ulaze koji slučajno prođu.</p>
+<h2 id="zamke-i-ograničenja">Zamke i ograničenja</h2>
+<p>To što je provjera šeme prošla govori ti samo da je oblik ispravan, a ne i sadržaj — samouvjereno pogrešan, ali ispravno formatiran odgovor prođe bez problema. Pooštravanje šeme da bi se uhvatilo više problema sa oblikom može tiho da smanji tačnost na samom zadatku, zato prati „da li je oblik ispravan“ i „da li je odgovor tačan“ kao dva odvojena broja, a ne jedan prolaz/pad. Ono što radi za strogi mod jednog provajdera često se ne prenosi na drugog. I pošto ništa od ovoga ne ostaje isto zauvijek, šemu koja je prošla bez problema prošlog mjeseca treba ponovo provjeriti, a ne pretpostaviti, nakon svakog ažuriranja modela ili provajdera.</p>
+<h2 id="šta-dalje">Šta dalje</h2>
+<ol><li>Dodaj provjeru šeme kao obaveznu kapiju u kodu — ne samo „da li se parsiralo“ — jer te dvije provjere hvataju potpuno različite greške.</li><li>Napiši mali skup provjera između polja za svaki odgovor čija bi polja logično morala da se slažu.</li><li>Dodaj test slučajeve koji namjerno skrate odgovor ili naprave prevelik zahtjev — to su neki od najčešćih stvarnih načina na koje strukturisani izlaz puca.</li><li>Prati „oblik ispravan“ i „odgovor tačan“ kao dva odvojena broja kad god procjenjuješ novu verziju modela ili izmjenu šeme, i provjeravaj ih zajedno.</li></ol>
+<h2 id="izvori">Izvori</h2>
+<ul><li><a href="https://dev.to/david_moores_cbc0233b7447/benchmarking-llm-structured-outputs-1ijc" target="_blank" rel="noopener noreferrer">Benchmarking LLM Structured Outputs</a></li><li><a href="https://towardsdatascience.com/your-json-is-valid-but-your-data-is-wrong-five-failure-modes-llm-structured-outputs-wont-catch/" target="_blank" rel="noopener noreferrer">Your JSON Is Valid but Your Data Is Wrong: Five Failure Modes LLM Structured Outputs Won't Catch</a></li><li><a href="https://dev.to/rosgluk/llm-structured-output-validation-in-python-that-holds-up-3inc" target="_blank" rel="noopener noreferrer">LLM Structured Output Validation in Python That Holds Up</a></li><li><a href="https://aclanthology.org/2025.ranlp-1.124" target="_blank" rel="noopener noreferrer">The Hidden Cost of Structure: How Constrained Decoding Affects Language Model Performance</a></li><li><a href="https://dev.to/vaibhav_mittal_ac22a2c5d6/structured-output-fixed-my-json-and-cut-math-accuracy-by-18-points-jm5" target="_blank" rel="noopener noreferrer">Structured Output Fixed My JSON and Cut Math Accuracy by 18 Points</a></li></ul></template>
+    </article>
+    <aside class="author-box card" aria-labelledby="author-box-h">
+      <img src="../../assets/marko.jpg" alt="Marko Lošić" width="88" height="88" loading="lazy" decoding="async">
+      <div>
+        <span class="author-kicker"><span data-i18n="about_author">About the author</span></span>
+        <h2 id="author-box-h"><a href="../../#about" rel="author">Marko Lošić</a></h2>
+        <p class="role"><span data-i18n="author_role">QA Engineer · 6+ years in testing</span></p>
+        <p class="bio"><span data-i18n="author_bio">QA Engineer at Bravo System in Banja Luka with 6+ years of manual and automated testing of web apps, mobile apps and browser extensions. Works daily with Playwright (C#), Maestro and Docker in CI, and tests local LLMs for product analytics. A primary school teacher by training (University of Banja Luka). Writes about what holds up in real test suites and always links the sources.</span></p>
+        <div class="author-links">
+          <a href="../../#about"><span data-i18n="more_about">More about me</span></a>
+          <a href="https://www.linkedin.com/in/markolo%C5%A1i%C4%87/" target="_blank" rel="noopener me">LinkedIn</a>
+          <a href="https://github.com/MarkoLosic" target="_blank" rel="noopener me">GitHub</a>
+          <a href="https://www.xn--uiteljskidnevnik-s7b.online/o-meni" target="_blank" rel="noopener me"><span data-i18n="teaching_blog">Teaching blog</span></a>
+        </div>
+      </div>
+    </aside>
+    <div class="post-end">
+      <button class="btn ghost" id="share" type="button" data-i18n="copy_link">Copy link</button>
+      <a class="btn primary" href="../../#contact" data-i18n="contact_cta">Get in touch</a>
+    </div>
+    <section class="more-posts"><h2 data-i18n="more_posts">Related posts</h2><div class="post-grid">
+      <a class="post-card card glow" href="../testing-ai-model-drift-vendor-updates/" data-title-sr="Kad se tvoja AI funkcija pokvari, a ti ništa nisi mijenjao" data-excerpt-sr="Zašto AI funkcije odjednom mogu da rade lošije iako niko nije dirao kod, i jednostavni načini da to uhvatiš prije korisnika."><div class="meta"><time datetime="2026-12-02" data-fmt="short">2 Dec 2026</time><span>·</span><span>5 <span data-i18n="min_read">min read</span></span></div><h3>When Your AI Feature Breaks and You Didn't Change Anything</h3><p>Why AI-powered features can suddenly behave worse even when nobody touched the code, and simple ways to catch it before users do.</p></a>
+      <a class="post-card card glow" href="../test-doubles-mocks-stubs-fakes/" data-title-sr="Mockovi, stubovi i fejkovi: testni dubleri koji prolaze dok ti se integracija lomi" data-excerpt-sr="Jednostavan vodič kroz mockove, stubove i fejkove — zamjene koje testeri koriste umjesto pravih sistema — i konkretne načine na koje svaka od njih može da propusti bug."><div class="meta"><time datetime="2026-11-30" data-fmt="short">30 Nov 2026</time><span>·</span><span>7 <span data-i18n="min_read">min read</span></span></div><h3>Mocks, Stubs, and Fakes: The Test Doubles That Can Pass While Your Integration Breaks</h3><p>A plain-language guide to mocks, stubs, and fakes — the stand-ins testers use for real systems — and the specific ways each one can let a bug through.</p></a>
+      <a class="post-card card glow" href="../vision-ai-testing-image-inputs/" data-title-sr="Testiranje AI funkcionalnosti koje vide: QA za ulazne slike i dokumente" data-excerpt-sr="Vision AI funkcionalnosti zakazuju na dva načina koje QA fokusiran samo na tekst propušta: loše ulazne slike i samouvjerene halucinacije. Evo kako testirati oba."><div class="meta"><time datetime="2026-11-25" data-fmt="short">25 Nov 2026</time><span>·</span><span>6 <span data-i18n="min_read">min read</span></span></div><h3>Testing AI Features That See: QA for Image and Document Inputs</h3><p>Vision AI features fail in two ways text-only QA misses: bad input images and confident hallucinations. Here's how to test for both.</p></a></div></section>
+  </main>
+  <footer class="footer wrap">
+    <span>© <span id="year">2026</span> Marko Lošić</span>
+    <a href="../../#contact" data-i18n="contact_cta">Get in touch</a>
+    <button type="button" data-consent data-i18n="cookies">Cookie settings</button>
+    <a href="../../" data-i18n="back_home">Back to home ↑</a>
+  </footer>
+  <script src="../../js/consent.js" data-ga="G-TP2Z3K3Z94"></script>
+  <script src="../../blog/common.js"></script>
+  <script src="../post.js"></script>
+</body>
+</html>

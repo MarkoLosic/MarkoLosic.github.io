@@ -13,7 +13,14 @@
 - Blog (SR): https://markolosic.github.io/sr/blog/
 - RSS: https://markolosic.github.io/rss.xml
 
-## All Blog Articles (52)
+## All Blog Articles (53)
+
+### Testing Structured AI Output: Where JSON Schemas Quietly Break
+- URL (EN): https://markolosic.github.io/blog/structured-output-testing/
+- URL (SR): https://markolosic.github.io/sr/blog/structured-output-testing/
+- Date: 2026-12-09
+- Tags: ai-in-qa, llm-testing, json-schema, test-automation
+- Summary: AI features that return data instead of text aren't automatically correct just because the data is well-formed. Here's where that assumption breaks, and how to test for it.
 
 ### Equivalence Partitioning and Boundary Value Analysis: The Boundaries Worth Testing Aren't Always in the Spec
 - URL (EN): https://markolosic.github.io/blog/equivalence-partitioning-boundary-value-analysis/
