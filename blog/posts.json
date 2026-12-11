@@ -1,5 +1,21 @@
 [
   {
+    "slug": "realtime-reconnect-duplicate-messages-testing",
+    "title": "Testing Real-Time Features: The Reconnect Bug That Shows the Same Message Twice",
+    "titleSr": "Testiranje real-time funkcija: bag pri ponovnom povezivanju koji istu poruku prikaže dvaput",
+    "excerpt": "Why chat, live dashboards, and collaboration tools duplicate or lose updates after a dropped connection, and how to actually test for it.",
+    "excerptSr": "Zašto chat, live dashboardi i alati za saradnju dupliraju ili gube ažuriranja nakon prekida veze, i kako to zaista testirati.",
+    "tags": [
+      "qa",
+      "real-world-use-case",
+      "websocket",
+      "real-time-testing",
+      "reconnection"
+    ],
+    "date": "2026-12-11",
+    "readingTime": 6
+  },
+  {
     "slug": "structured-output-testing",
     "title": "Testing Structured AI Output: Where JSON Schemas Quietly Break",
     "titleSr": "Testiranje strukturisanog AI izlaza: gdje JSON šeme tiho pucaju",

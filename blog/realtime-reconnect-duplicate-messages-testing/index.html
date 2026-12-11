@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" data-alt-url="../../sr/blog/realtime-reconnect-duplicate-messages-testing/">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Testing Real-Time Features: The Reconnect Bug That Shows the Same Message Twice — Marko Lošić</title>
+  <meta name="description" content="Why chat, live dashboards, and collaboration tools duplicate or lose updates after a dropped connection, and how to actually test for it.">
+  <link rel="canonical" href="https://markolosic.github.io/blog/realtime-reconnect-duplicate-messages-testing/">
+  <link rel="alternate" hreflang="en" href="https://markolosic.github.io/blog/realtime-reconnect-duplicate-messages-testing/">
+  <link rel="alternate" hreflang="sr" href="https://markolosic.github.io/sr/blog/realtime-reconnect-duplicate-messages-testing/">
+  <link rel="alternate" hreflang="x-default" href="https://markolosic.github.io/blog/realtime-reconnect-duplicate-messages-testing/">
+  <meta name="author" content="Marko Lošić">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#07090d">
+  <meta property="og:site_name" content="Marko Lošić">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="sr_RS">
+  <meta property="og:title" content="Testing Real-Time Features: The Reconnect Bug That Shows the Same Message Twice — Marko Lošić">
+  <meta property="og:description" content="Why chat, live dashboards, and collaboration tools duplicate or lose updates after a dropped connection, and how to actually test for it.">
+  <meta property="og:url" content="https://markolosic.github.io/blog/realtime-reconnect-duplicate-messages-testing/">
+  <meta property="og:image" content="https://markolosic.github.io/assets/blog/realtime-reconnect-duplicate-messages-testing.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="675">
+  <meta property="og:image:alt" content="Testing Real-Time Features: The Reconnect Bug That Shows the Same Message Twice">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Testing Real-Time Features: The Reconnect Bug That Shows the Same Message Twice — Marko Lošić">
+  <meta name="twitter:description" content="Why chat, live dashboards, and collaboration tools duplicate or lose updates after a dropped connection, and how to actually test for it.">
+  <meta name="twitter:image" content="https://markolosic.github.io/assets/blog/realtime-reconnect-duplicate-messages-testing.jpg">
+  <link rel="alternate" type="application/rss+xml" title="Marko Lošić — Blog" href="https://markolosic.github.io/rss.xml">
+  <link rel="alternate" type="text/markdown" title="Marko Lošić — LLMs.txt" href="https://markolosic.github.io/llms.txt">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","@id":"https://markolosic.github.io/blog/realtime-reconnect-duplicate-messages-testing/#article","headline":"Testing Real-Time Features: The Reconnect Bug That Shows the Same Message Twice","description":"Why chat, live dashboards, and collaboration tools duplicate or lose updates after a dropped connection, and how to actually test for it.","image":"https://markolosic.github.io/assets/blog/realtime-reconnect-duplicate-messages-testing.jpg","url":"https://markolosic.github.io/blog/realtime-reconnect-duplicate-messages-testing/","inLanguage":"en","wordCount":1164,"articleSection":"real-world-use-case","mainEntityOfPage":{"@type":"WebPage","@id":"https://markolosic.github.io/blog/realtime-reconnect-duplicate-messages-testing/"},"datePublished":"2026-12-11T09:00:00.000Z","dateModified":"2026-12-11T09:00:00.000Z","keywords":"qa, real-world-use-case, websocket, real-time-testing, reconnection","author":{"@type":"Person","@id":"https://markolosic.github.io/#person","name":"Marko Lošić","jobTitle":"QA Engineer","description":"QA Engineer at Bravo System in Banja Luka with 6+ years of manual and automated testing of web apps, mobile apps and browser extensions. Works daily with Playwright (C#), Maestro and Docker in CI, and tests local LLMs for product analytics. A primary school teacher by training (University of Banja Luka). Writes about what holds up in real test suites and always links the sources.","worksFor":{"@type":"Organization","name":"Bravo System"},"alumniOf":{"@type":"CollegeOrUniversity","name":"University of Banja Luka"},"url":"https://markolosic.github.io/","image":"https://markolosic.github.io/assets/marko.jpg","sameAs":["https://www.linkedin.com/in/markolo%C5%A1i%C4%87/","https://github.com/MarkoLosic","https://www.xn--uiteljskidnevnik-s7b.online/o-meni"]},"publisher":{"@type":"Person","@id":"https://markolosic.github.io/#person","name":"Marko Lošić","jobTitle":"QA Engineer","description":"QA Engineer at Bravo System in Banja Luka with 6+ years of manual and automated testing of web apps, mobile apps and browser extensions. Works daily with Playwright (C#), Maestro and Docker in CI, and tests local LLMs for product analytics. A primary school teacher by training (University of Banja Luka). Writes about what holds up in real test suites and always links the sources.","worksFor":{"@type":"Organization","name":"Bravo System"},"alumniOf":{"@type":"CollegeOrUniversity","name":"University of Banja Luka"},"url":"https://markolosic.github.io/","image":"https://markolosic.github.io/assets/marko.jpg","sameAs":["https://www.linkedin.com/in/markolo%C5%A1i%C4%87/","https://github.com/MarkoLosic","https://www.xn--uiteljskidnevnik-s7b.online/o-meni"]}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://markolosic.github.io/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://markolosic.github.io/blog/"},{"@type":"ListItem","position":3,"name":"Testing Real-Time Features: The Reconnect Bug That Shows the Same Message Twice","item":"https://markolosic.github.io/blog/realtime-reconnect-duplicate-messages-testing/"}]}]}</script>
+  <meta property="article:published_time" content="2026-12-11T09:00:00.000Z">
+  <meta property="article:modified_time" content="2026-12-11T09:00:00.000Z">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 13 13' shape-rendering='crispEdges'%3E%3Crect width='13' height='13' rx='3' fill='%2307090d'/%3E%3Cpath d='M10 3h1v1h-1zM9 4h2v1h-2zM2 5h1v1h-1zM8 5h2v1h-2zM2 6h2v1h-2zM7 6h2v1h-2zM3 7h2v1h-2zM6 7h2v1h-2zM4 8h3v1h-3zM5 9h1v1h-1z' fill='%2334d399'/%3E%3C/svg%3E">
+  <link rel="preload" href="../../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../assets/fonts.css">
+  <link rel="stylesheet" href="../../styles.css">
+  <link rel="stylesheet" href="../../blog/blog.css">
+  <script>
+    try {
+      var t = localStorage.getItem('theme');
+      if (!t) t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+      document.documentElement.dataset.theme = t;
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  <div class="progress" id="progress" aria-hidden="true"></div>
+  <div class="bg-glow" aria-hidden="true"><span></span><span></span></div>
+
+  <header class="nav" id="nav">
+    <a class="brand" href="../../" aria-label="Marko Lošić — home">
+      <span class="brand-mark"><svg class="px" viewBox="0 0 9 9" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M8 1h1v1h-1zM7 2h2v1h-2zM0 3h1v1h-1zM6 3h2v1h-2zM0 4h2v1h-2zM5 4h2v1h-2zM1 5h2v1h-2zM4 5h2v1h-2zM2 6h3v1h-3zM3 7h1v1h-1z"/></svg></span>
+      <span class="brand-name">Marko&nbsp;Lošić</span>
+    </a>
+    <nav class="links" id="links" aria-label="Primary">
+      <a href="../../#top" data-i18n="nav_about">About</a>
+      <a href="../../#skills" data-i18n="nav_skills">Skills</a>
+      <a href="../../#ai" data-i18n="nav_ai">AI</a>
+      <a href="../../#experience" data-i18n="nav_exp">Experience</a>
+      <a href="../../#education" data-i18n="nav_edu">Education</a>
+      <a href="../../blog/" class="active" data-i18n="nav_blog">Blog</a>
+      <a href="../../#contact" data-i18n="nav_contact">Contact</a>
+    </nav>
+    <div class="tools">
+      <button class="pill-btn" id="lang" type="button" aria-label="Switch language">
+        <span data-lang-label="en">EN</span><span class="sep">/</span><span data-lang-label="sr">SR</span>
+      </button>
+      <button class="icon-btn" id="theme" type="button" aria-label="Toggle light / dark theme">
+        <svg class="px i-moon" viewBox="0 0 9 9" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M3 0h4v1h-4zM2 1h2v1h-2zM1 2h2v1h-2zM1 3h2v1h-2zM1 4h2v1h-2zM1 5h2v1h-2zM8 5h1v1h-1zM2 6h2v1h-2zM7 6h2v1h-2zM3 7h5v1h-5z"/></svg>
+        <svg class="px i-sun" viewBox="0 0 9 9" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M4 0h1v1h-1zM1 1h1v1h-1zM7 1h1v1h-1zM3 2h3v1h-3zM2 3h5v1h-5zM0 4h1v1h-1zM2 4h5v1h-5zM8 4h1v1h-1zM2 5h5v1h-5zM3 6h3v1h-3zM1 7h1v1h-1zM7 7h1v1h-1zM4 8h1v1h-1z"/></svg>
+      </button>
+      <button class="icon-btn menu-btn" id="menu" type="button" aria-label="Menu" aria-expanded="false">
+        <svg class="px" viewBox="0 0 9 9" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M0 1h9v1h-9zM0 4h9v1h-9zM0 7h9v1h-9z"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main class="wrap post-wrap">
+    <a class="back" href="../"><svg class="px" viewBox="0 0 9 9" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M3 1h1v1h-1zM2 2h1v1h-1zM1 3h1v1h-1zM0 4h9v1h-9zM1 5h1v1h-1zM2 6h1v1h-1zM3 7h1v1h-1z"/></svg> <span data-i18n="all_posts">All posts</span></a>
+    <article>
+      <header class="post-head">
+        <div class="meta"><time datetime="2026-12-11" data-fmt="long">11 December 2026</time><span>·</span><span>6 <span data-i18n="min_read">min read</span></span></div>
+        <h1 data-title-sr="Testiranje real-time funkcija: bag pri ponovnom povezivanju koji istu poruku prikaže dvaput">Testing Real-Time Features: The Reconnect Bug That Shows the Same Message Twice</h1>
+        <p class="lead" data-excerpt-sr="Zašto chat, live dashboardi i alati za saradnju dupliraju ili gube ažuriranja nakon prekida veze, i kako to zaista testirati.">Why chat, live dashboards, and collaboration tools duplicate or lose updates after a dropped connection, and how to actually test for it.</p>
+        <div class="byline"><img src="../../assets/marko.jpg" alt="Marko Lošić" width="44" height="44" loading="lazy" decoding="async"><div><span class="by"><span data-i18n="by">By</span> <a href="../../#about" rel="author">Marko Lošić</a></span><span class="role" data-i18n="author_role">QA Engineer · 6+ years in testing</span></div></div>
+        <div class="tags"><span>qa</span><span>real-world-use-case</span><span>websocket</span><span>real-time-testing</span><span>reconnection</span></div>
+      </header>
+      <div class="prose"><p>Picture opening a chat app on a train that goes through a tunnel. The connection drops for ten seconds, comes back, and the message you sent right before the tunnel is now sitting in the thread twice. Nobody tapped &quot;send&quot; again — the app did that on its own while reconnecting. This is one of the most common bugs in any feature built on a live connection, and it almost never shows up in a test suite that only checks the happy path where the network never blinks.</p>
+<p><img src="../../assets/blog/realtime-reconnect-duplicate-messages-testing.jpg" alt="Illustration: a train leaves a tunnel as the connection goes from &quot;Connection lost&quot; to &quot;Reconnected (WebSocket)&quot;, and a phone chat shows the same message &quot;Hey, is the store still open?&quot; twice, flagged as a duplicate bug; a timeline below reads Message sent → Dropped signal → Reconnect → Duplicate message (id: 42)" width="1200" height="675" fetchpriority="high" decoding="async"></p>
+<h2 id="why-reconnection-is-where-real-time-bugs-hide">Why reconnection is where real-time bugs hide</h2>
+<p>Chat threads, live dashboards, multiplayer tools, and collaborative documents all rely on a WebSocket: a connection that stays open so the server can push updates to the app, instead of the app having to keep asking &quot;anything new?&quot; every few seconds. While that connection is open and stable, these features generally behave. The interesting failures show up at the edges — the moment the connection drops and the app tries to pick back up where it left off.</p>
+<p>The reason is structural, not incidental. A single open connection normally delivers messages in the order they were sent, but reconnecting after a drop opens a brand-new connection, and anything that was in flight during the gap has no guaranteed place in that new sequence. If the client re-subscribes to a data feed without checking whether it was already subscribed, it gets two copies of everything that arrives next. If it has no way to ask &quot;what did I miss,&quot; it just quietly loses whatever happened while it was offline. Both bugs can sit in production for a long time, because on a fast, stable connection they never fire.</p>
+<h2 id="a-support-chat-widget-reconnecting-mid-ticket">A support-chat widget, reconnecting mid-ticket</h2>
+<p>To make this concrete, imagine a team shipping a live support-chat widget for an online store (the scenario below is illustrative, not a specific real incident). A customer is mid-conversation with a support agent when their phone briefly loses signal. The widget auto-reconnects a few seconds later, and the customer sees the agent's last reply appear a second time. Separately, a QA engineer testing on an unreliable office Wi-Fi notices that messages sent by the agent during the exact moment of a dropped connection never arrive at all — the customer's view simply skips ahead.</p>
+<p>Both bugs trace back to the same root cause: the team had tested that the widget reconnects, but never tested what state the conversation was in after it reconnected. The connection indicator turned green again, which the test suite treated as success. Whether the message history was complete and free of duplicates was never actually checked.</p>
+<h2 id="what-a-reconnect-test-actually-needs-to-check">What a reconnect test actually needs to check</h2>
+<p>A useful reconnect test does three things: establishes a connection, forces a disconnect partway through a sequence of messages, and then asserts on the exact final state the client ends up with — not just that it reconnected. One common fix for the underlying bug is to give every message a unique ID or an increasing sequence number, so both the server and the client can tell a duplicate from a genuinely new message. A simplified version looks like this:</p>
+<pre><code class="lang-javascript">// Client remembers the ID of the last message it has processed
+let offset = getLastSeenOffset(); // 0 on first connection
+
+socket.on('chat message', (msg, id) =&gt; {
+  if (id &lt;= offset) return;  // already applied this one, ignore it
+  renderMessage(msg);
+  offset = id;
+});
+
+// On reconnect, the client tells the server where it left off
+socket.on('connect', () =&gt; {
+  socket.emit('resume', { since: offset });
+});</code></pre>
+<p>In plain terms: instead of trusting that reconnecting means &quot;all caught up,&quot; the client remembers the last message it actually processed and tells the server to resume from there. The server, in turn, needs to be able to answer &quot;what happened after offset X,&quot; which usually means persisting recent events rather than only pushing them live.</p>
+<p>A reconnect test suite built around this should specifically check:</p>
+<ul><li><strong>Duplicate delivery</strong> — disconnect and reconnect mid-stream, then assert that no message appears twice in the final state, not just that the count &quot;looks about right.&quot;</li><li><strong>Out-of-order delivery</strong> — send several messages in quick succession around a disconnect and confirm they're applied in the right order, since a new connection doesn't inherit the ordering guarantees of the old one.</li><li><strong>Silent gaps</strong> — hold a message back during the disconnected window and confirm it's delivered on resume, instead of being dropped because the client only listens for new events, not missed ones.</li></ul>
+<h2 id="pitfalls-and-limits">Pitfalls and limits</h2>
+<p>This approach has real limits worth knowing before you invest in it. Testing that the connection indicator turns green again is easy and tempting, but it tells you nothing about whether application state recovered correctly — treat &quot;reconnected&quot; and &quot;caught up&quot; as two separate things to verify. Simulating disconnects in a test environment (killing a socket, pausing a container) also doesn't fully reproduce real mobile network conditions, where connections degrade gradually, frames arrive fragmented, and timeouts behave less predictably than a clean cut. And chasing a strict no-duplicates, no-gaps guarantee is sometimes the wrong investment: a live stock ticker or a &quot;someone is typing&quot; indicator can usually tolerate an occasional duplicate or stale frame, while a shared document or an order queue usually cannot. Decide which guarantee the feature actually needs before building tests (and client logic) around the strongest one.</p>
+<h2 id="what-to-do-next">What to do next</h2>
+<ul><li>Write at least one test that disconnects mid-sequence and asserts the exact final state after reconnect, not just that the socket reconnected.</li><li>Give messages or events a stable ID or sequence number, so both your tests and your production code can tell a duplicate from something new.</li><li>Test the resume path on purpose: send an event while the client is disconnected and confirm it's delivered once reconnection completes.</li><li>Write down which delivery guarantee the feature actually needs — occasional duplicates tolerated, no loss but duplicates handled downstream, or neither — so the test suite is checking against a real requirement instead of a guess.</li></ul>
+<h2 id="sources">Sources</h2>
+<ul><li><a href="https://dev.to/jeff_pdc/how-to-test-websocket-apis-handshakes-auth-reconnection-and-repeatable-scenarios-557p" target="_blank" rel="noopener noreferrer">How to test WebSocket APIs: handshakes, auth, reconnection, and repeatable scenarios</a> — DEV Community</li><li><a href="https://socket.io/docs/v4/delivery-guarantees" target="_blank" rel="noopener noreferrer">Socket.IO: Delivery guarantees</a> — Socket.IO documentation</li><li><a href="https://www.c-sharpcorner.com/article/how-to-test-websocket-reconnection-and-network-failures-in-net" target="_blank" rel="noopener noreferrer">How to Test WebSocket Reconnection and Network Failures in .NET</a> — C# Corner</li><li><a href="https://dev.to/magickong/build-a-reconnecting-sse-task-stream-with-nodejs-g92" target="_blank" rel="noopener noreferrer">Build a Reconnecting SSE Task Stream With Node.js</a> — DEV Community</li></ul></div>
+      <template id="prose-sr"><p>Zamisli da otvoriš chat aplikaciju u vozu koji prolazi kroz tunel. Veza pukne na deset sekundi, vrati se, a poruka koju si poslao tik prije tunela sad stoji u razgovoru dvaput. Niko nije ponovo pritisnuo „pošalji“ — aplikacija je to uradila sama dok se ponovo povezivala. Ovo je jedan od najčešćih bagova u svakoj funkciji koja radi preko žive veze, i gotovo nikad se ne pojavi u testovima koji provjeravaju samo „srećan put“, gdje mreža nikad ne trepne.</p>
+<p><img src="../../assets/blog/realtime-reconnect-duplicate-messages-testing.jpg" alt="Ilustracija: voz izlazi iz tunela dok veza prelazi iz „Connection lost“ u „Reconnected (WebSocket)“, a chat na telefonu prikazuje istu poruku „Hey, is the store still open?“ dvaput, označenu kao duplikat bag; ispod je vremenska linija: poruka poslata → izgubljen signal → ponovno povezivanje → duplirana poruka (id: 42)" width="1200" height="675" fetchpriority="high" decoding="async"></p>
+<h2 id="zašto-se-real-time-bagovi-kriju-baš-u-ponovnom-povezivanju">Zašto se real-time bagovi kriju baš u ponovnom povezivanju</h2>
+<p>Chat razgovori, live dashboardi, alati za više igrača i dokumenti na kojima više ljudi radi istovremeno oslanjaju se na WebSocket: vezu koja ostaje otvorena da bi server mogao sam da gura ažuriranja aplikaciji, umjesto da aplikacija svakih par sekundi pita „ima li nešto novo?“. Dok je ta veza otvorena i stabilna, ove funkcije uglavnom rade kako treba. Zanimljive greške se pojavljuju na ivicama — u trenutku kad veza pukne i aplikacija pokuša da nastavi tamo gdje je stala.</p>
+<p>Razlog je u samoj strukturi, a ne slučajnost. Jedna otvorena veza obično isporučuje poruke redom kojim su poslate, ali ponovno povezivanje nakon prekida otvara potpuno novu vezu, i ono što je bilo „u letu“ tokom prekida nema zagarantovano mjesto u tom novom nizu. Ako se klijent ponovo pretplati na tok podataka bez provjere da li je već pretplaćen, dobija dvije kopije svega što stigne poslije. Ako nema način da pita „šta sam propustio“, jednostavno tiho izgubi sve što se desilo dok je bio offline. Oba baga mogu dugo da žive u produkciji, jer se na brzoj, stabilnoj vezi nikad ne aktiviraju.</p>
+<h2 id="chat-podrške-koji-se-ponovo-povezuje-usred-tiketa">Chat podrške koji se ponovo povezuje usred tiketa</h2>
+<p>Da bude konkretnije, zamisli tim koji pušta live chat podrške za online prodavnicu (scenario je ilustrativan, nije konkretan stvarni incident). Kupac je usred razgovora sa agentom podrške kad mu telefon nakratko izgubi signal. Widget se sam ponovo poveže nakon par sekundi, a kupac vidi agentov posljednji odgovor po drugi put. Odvojeno od toga, QA inženjer koji testira na nepouzdanom kancelarijskom Wi-Fi-ju primijeti da poruke koje agent pošalje baš u trenutku prekida veze nikad ne stignu — kupčev prikaz jednostavno preskoči naprijed.</p>
+<p>Oba baga imaju isti uzrok: tim je testirao da se widget ponovo povezuje, ali nikad nije testirao u kakvom je stanju razgovor nakon što se povezao. Indikator veze je ponovo postao zelen, i testovi su to tretirali kao uspjeh. Da li je istorija poruka kompletna i bez duplikata, niko zapravo nije provjerio.</p>
+<h2 id="šta-test-ponovnog-povezivanja-zaista-treba-da-provjeri">Šta test ponovnog povezivanja zaista treba da provjeri</h2>
+<p>Koristan test ponovnog povezivanja radi tri stvari: uspostavi vezu, nasilno je prekine usred niza poruka, a zatim provjerava tačno konačno stanje u kojem klijent završi — ne samo da se ponovo povezao. Jedno uobičajeno rješenje za sam bag je da svaka poruka dobije jedinstveni ID ili rastući redni broj, kako bi i server i klijent mogli da razlikuju duplikat od zaista nove poruke. Pojednostavljena verzija izgleda ovako:</p>
+<pre><code class="lang-javascript">// Klijent pamti ID posljednje poruke koju je obradio
+let offset = getLastSeenOffset(); // 0 pri prvom povezivanju
+
+socket.on('chat message', (msg, id) =&gt; {
+  if (id &lt;= offset) return;  // ovu smo već primijenili, ignoriši je
+  renderMessage(msg);
+  offset = id;
+});
+
+// Pri ponovnom povezivanju klijent kaže serveru gdje je stao
+socket.on('connect', () =&gt; {
+  socket.emit('resume', { since: offset });
+});</code></pre>
+<p>Prostim riječima: umjesto da vjeruje da „ponovo povezan“ znači „sve sustigao“, klijent pamti posljednju poruku koju je stvarno obradio i kaže serveru da nastavi odatle. Server, sa svoje strane, mora da zna da odgovori na pitanje „šta se desilo poslije offseta X“, što obično znači da čuva skorašnje događaje, a ne da ih samo gura uživo.</p>
+<p>Skup testova ponovnog povezivanja izgrađen oko ovoga treba posebno da provjeri:</p>
+<ul><li><strong>Duplu isporuku</strong> — prekini i ponovo uspostavi vezu usred toka, pa provjeri da se nijedna poruka ne pojavljuje dvaput u konačnom stanju, a ne samo da broj poruka „otprilike izgleda u redu“.</li><li><strong>Isporuku van redoslijeda</strong> — pošalji nekoliko poruka brzo jednu za drugom oko trenutka prekida i potvrdi da su primijenjene pravim redom, jer nova veza ne nasljeđuje garancije redoslijeda stare.</li><li><strong>Tihe rupe</strong> — zadrži poruku tokom perioda bez veze i potvrdi da je isporučena pri nastavku, umjesto da se izgubi zato što klijent sluša samo nove događaje, a ne propuštene.</li></ul>
+<h2 id="zamke-i-ograničenja">Zamke i ograničenja</h2>
+<p>Ovaj pristup ima stvarna ograničenja koja vrijedi znati prije nego što uložiš vrijeme. Testirati da indikator veze ponovo postane zelen je lako i primamljivo, ali ti ne govori ništa o tome da li se stanje aplikacije ispravno oporavilo — tretiraj „ponovo povezan“ i „sve sustigao“ kao dvije odvojene stvari koje treba provjeriti. Simuliranje prekida u test okruženju (gašenje socketa, pauziranje kontejnera) takođe ne reprodukuje u potpunosti stvarne uslove mobilne mreže, gdje veza slabi postepeno, frejmovi stižu isjeckani, a timeouti se ponašaju manje predvidljivo nego kod čistog prekida. I jurenje stroge garancije „bez duplikata, bez rupa“ ponekad je pogrešna investicija: live berzanski ticker ili indikator „neko kuca“ obično može da podnese povremeni duplikat ili zastario frejm, dok dijeljeni dokument ili red narudžbi obično ne može. Odluči koju garanciju funkcija zaista treba prije nego što gradiš testove (i logiku klijenta) oko najstrože.</p>
+<h2 id="šta-dalje">Šta dalje</h2>
+<ul><li>Napiši bar jedan test koji prekine vezu usred niza i provjerava tačno konačno stanje nakon ponovnog povezivanja, a ne samo da se socket ponovo povezao.</li><li>Daj porukama ili događajima stabilan ID ili redni broj, kako bi i testovi i produkcijski kod mogli da razlikuju duplikat od nečeg novog.</li><li>Namjerno testiraj putanju nastavka: pošalji događaj dok je klijent bez veze i potvrdi da je isporučen kad se povezivanje završi.</li><li>Zapiši koju garanciju isporuke funkcija zaista treba — povremeni duplikati su prihvatljivi, bez gubitaka ali sa duplikatima koji se rješavaju dalje u sistemu, ili ni jedno ni drugo — kako bi testovi provjeravali stvarni zahtjev, a ne pretpostavku.</li></ul>
+<h2 id="izvori">Izvori</h2>
+<ul><li><a href="https://dev.to/jeff_pdc/how-to-test-websocket-apis-handshakes-auth-reconnection-and-repeatable-scenarios-557p" target="_blank" rel="noopener noreferrer">How to test WebSocket APIs: handshakes, auth, reconnection, and repeatable scenarios</a> — DEV Community</li><li><a href="https://socket.io/docs/v4/delivery-guarantees" target="_blank" rel="noopener noreferrer">Socket.IO: Delivery guarantees</a> — Socket.IO dokumentacija</li><li><a href="https://www.c-sharpcorner.com/article/how-to-test-websocket-reconnection-and-network-failures-in-net" target="_blank" rel="noopener noreferrer">How to Test WebSocket Reconnection and Network Failures in .NET</a> — C# Corner</li><li><a href="https://dev.to/magickong/build-a-reconnecting-sse-task-stream-with-nodejs-g92" target="_blank" rel="noopener noreferrer">Build a Reconnecting SSE Task Stream With Node.js</a> — DEV Community</li></ul></template>
+    </article>
+    <aside class="author-box card" aria-labelledby="author-box-h">
+      <img src="../../assets/marko.jpg" alt="Marko Lošić" width="88" height="88" loading="lazy" decoding="async">
+      <div>
+        <span class="author-kicker"><span data-i18n="about_author">About the author</span></span>
+        <h2 id="author-box-h"><a href="../../#about" rel="author">Marko Lošić</a></h2>
+        <p class="role"><span data-i18n="author_role">QA Engineer · 6+ years in testing</span></p>
+        <p class="bio"><span data-i18n="author_bio">QA Engineer at Bravo System in Banja Luka with 6+ years of manual and automated testing of web apps, mobile apps and browser extensions. Works daily with Playwright (C#), Maestro and Docker in CI, and tests local LLMs for product analytics. A primary school teacher by training (University of Banja Luka). Writes about what holds up in real test suites and always links the sources.</span></p>
+        <div class="author-links">
+          <a href="../../#about"><span data-i18n="more_about">More about me</span></a>
+          <a href="https://www.linkedin.com/in/markolo%C5%A1i%C4%87/" target="_blank" rel="noopener me">LinkedIn</a>
+          <a href="https://github.com/MarkoLosic" target="_blank" rel="noopener me">GitHub</a>
+          <a href="https://www.xn--uiteljskidnevnik-s7b.online/o-meni" target="_blank" rel="noopener me"><span data-i18n="teaching_blog">Teaching blog</span></a>
+        </div>
+      </div>
+    </aside>
+    <div class="post-end">
+      <button class="btn ghost" id="share" type="button" data-i18n="copy_link">Copy link</button>
+      <a class="btn primary" href="../../#contact" data-i18n="contact_cta">Get in touch</a>
+    </div>
+    <section class="more-posts"><h2 data-i18n="more_posts">Related posts</h2><div class="post-grid">
+      <a class="post-card card glow" href="../structured-output-testing/" data-title-sr="Testiranje strukturisanog AI izlaza: gdje JSON šeme tiho pucaju" data-excerpt-sr="AI funkcije koje vraćaju podatke umjesto teksta nisu automatski tačne samo zato što su podaci uredno formatirani. Evo gdje ta pretpostavka puca i kako to testirati."><div class="meta"><time datetime="2026-12-09" data-fmt="short">9 Dec 2026</time><span>·</span><span>6 <span data-i18n="min_read">min read</span></span></div><h3>Testing Structured AI Output: Where JSON Schemas Quietly Break</h3><p>AI features that return data instead of text aren't automatically correct just because the data is well-formed. Here's where that assumption breaks, and how to test for it.</p></a>
+      <a class="post-card card glow" href="../equivalence-partitioning-boundary-value-analysis/" data-title-sr="Particionisanje ekvivalencije i analiza graničnih vrijednosti: granice vrijedne testiranja nisu uvijek u specifikaciji" data-excerpt-sr="Praktičan podsjetnik na particionisanje ekvivalencije i analizu graničnih vrijednosti, i na infrastrukturna ograničenja i ograničenja paginacije koja većina test suite-ova propusti."><div class="meta"><time datetime="2026-12-07" data-fmt="short">7 Dec 2026</time><span>·</span><span>6 <span data-i18n="min_read">min read</span></span></div><h3>Equivalence Partitioning and Boundary Value Analysis: The Boundaries Worth Testing Aren't Always in the Spec</h3><p>A practical refresher on equivalence partitioning and boundary value analysis, and the infrastructure and pagination limits most test suites miss.</p></a>
+      <a class="post-card card glow" href="../testing-ai-model-drift-vendor-updates/" data-title-sr="Kad se tvoja AI funkcija pokvari, a ti ništa nisi mijenjao" data-excerpt-sr="Zašto AI funkcije odjednom mogu da rade lošije iako niko nije dirao kod, i jednostavni načini da to uhvatiš prije korisnika."><div class="meta"><time datetime="2026-12-02" data-fmt="short">2 Dec 2026</time><span>·</span><span>5 <span data-i18n="min_read">min read</span></span></div><h3>When Your AI Feature Breaks and You Didn't Change Anything</h3><p>Why AI-powered features can suddenly behave worse even when nobody touched the code, and simple ways to catch it before users do.</p></a></div></section>
+  </main>
+  <footer class="footer wrap">
+    <span>© <span id="year">2026</span> Marko Lošić</span>
+    <a href="../../#contact" data-i18n="contact_cta">Get in touch</a>
+    <button type="button" data-consent data-i18n="cookies">Cookie settings</button>
+    <a href="../../" data-i18n="back_home">Back to home ↑</a>
+  </footer>
+  <script src="../../js/consent.js" data-ga="G-TP2Z3K3Z94"></script>
+  <script src="../../blog/common.js"></script>
+  <script src="../post.js"></script>
+</body>
+</html>

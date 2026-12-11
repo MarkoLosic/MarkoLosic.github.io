@@ -22,15 +22,16 @@ Contact: markolosic1993@gmail.com
 - [GitHub](https://github.com/MarkoLosic)
 - [Teaching blog (Serbian)](https://www.xn--uiteljskidnevnik-s7b.online/blog): my blog on classroom practice, education research and technology in teaching
 
-## Blog (53 articles in English and Serbian)
+## Blog (54 articles in English and Serbian)
 
-- [Blog (English)](https://markolosic.github.io/blog/): 53 articles on QA, test automation, mobile and AI testing
-- [Blog (Serbian)](https://markolosic.github.io/sr/blog/): 53 articles in Serbian
+- [Blog (English)](https://markolosic.github.io/blog/): 54 articles on QA, test automation, mobile and AI testing
+- [Blog (Serbian)](https://markolosic.github.io/sr/blog/): 54 articles in Serbian
 - [Full article index for LLMs](https://markolosic.github.io/llms-full.txt): complete catalog with summaries and tags
 - [RSS](https://markolosic.github.io/rss.xml)
 
 ### Latest Articles
 
+- [Testing Real-Time Features: The Reconnect Bug That Shows the Same Message Twice](https://markolosic.github.io/blog/realtime-reconnect-duplicate-messages-testing/): Why chat, live dashboards, and collaboration tools duplicate or lose updates after a dropped connection, and how to actually test for it.
 - [Testing Structured AI Output: Where JSON Schemas Quietly Break](https://markolosic.github.io/blog/structured-output-testing/): AI features that return data instead of text aren't automatically correct just because the data is well-formed. Here's where that assumption breaks, and how to test for it.
 - [Equivalence Partitioning and Boundary Value Analysis: The Boundaries Worth Testing Aren't Always in the Spec](https://markolosic.github.io/blog/equivalence-partitioning-boundary-value-analysis/): A practical refresher on equivalence partitioning and boundary value analysis, and the infrastructure and pagination limits most test suites miss.
 - [When Your AI Feature Breaks and You Didn't Change Anything](https://markolosic.github.io/blog/testing-ai-model-drift-vendor-updates/): Why AI-powered features can suddenly behave worse even when nobody touched the code, and simple ways to catch it before users do.
@@ -40,4 +41,3 @@ Contact: markolosic1993@gmail.com
 - [Testing AI Features That See: QA for Image and Document Inputs](https://markolosic.github.io/blog/vision-ai-testing-image-inputs/): Vision AI features fail in two ways text-only QA misses: bad input images and confident hallucinations. Here's how to test for both.
 - [Session-Based Exploratory Testing: How to Make Ad Hoc Testing Repeatable and Reportable](https://markolosic.github.io/blog/session-based-exploratory-testing/): How session-based test management turns unscripted exploratory testing into something you can plan, measure, and report on, with a worked charter example.
 - [Load Testing for QA Teams: What k6 Catches, and What a Passing Threshold Can Still Hide](https://markolosic.github.io/blog/load-testing-qa-teams-k6-thresholds/): A practical k6 walkthrough for QA teams: scripting a load test, setting thresholds, and the pitfalls that make a green dashboard misleading.
-- [Testing RAG Pipelines: Why Your Retrieval Step Needs Its Own Test Suite](https://markolosic.github.io/blog/testing-rag-pipelines-retrieval-evaluation/): RAG systems fail quietly when retrieval goes wrong. Here's how to test retrieval and generation separately, with a worked example and a metric to watch.
