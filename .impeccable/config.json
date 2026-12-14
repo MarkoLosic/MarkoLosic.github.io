@@ -19,12 +19,6 @@
         "reason": "Claude: site-wide brand fonts already used on every page of markolosic.github.io"
       },
       {
-        "rule": "overused-font",
-        "value": "space grotesk",
-        "createdAt": "2026-11-10T13:53:22.102Z",
-        "reason": "Claude: site-wide brand fonts already used on every page of markolosic.github.io"
-      },
-      {
         "rule": "pulsing-dot",
         "value": "*",
         "files": [

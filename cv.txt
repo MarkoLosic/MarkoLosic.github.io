@@ -43,6 +43,12 @@ Tools: Cypress, TypeScript, Oracle APEX, SQL, PL/SQL
 
 ## Projects
 
+### Vetify — practice management software for veterinary clinics (personal project)
+2026 · https://vetify.cloud/
+
+- Founder of Vetify, a browser-based SaaS for veterinary clinics in Croatia, Bosnia and Herzegovina and Serbia: appointment calendar with email reminders, medical records, vaccination and parasite-protection alerts, fiscalized invoicing, online booking for clients, hospitalization, inventory and reports.
+- Multi-user roles, several clinics under one account and a 7-language interface; offered as a monthly subscription.
+
 ### PetLink — Android app for pet owners (personal project)
 2026 · Google Play: https://play.google.com/store/apps/details?id=com.markolosic.petlink · Website: https://www.petlink.live/
 

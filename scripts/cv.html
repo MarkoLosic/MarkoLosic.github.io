@@ -1,45 +1,57 @@
 <!DOCTYPE html>
 <!-- Source for assets/Marko-Losic-CV.pdf. Keep in sync with index.html and cv.txt.
      Single-column on purpose: ATS parsers read PDFs by position, and a sidebar gets interleaved with the main text.
-     Render: "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless --no-pdf-header-footer \
-             --print-to-pdf=assets/Marko-Losic-CV.pdf scripts/cv.html
-     No-photo version (US/UK applications): same command with
-             --print-to-pdf=assets/Marko-Losic-CV-no-photo.pdf "file://$PWD/scripts/cv.html?nophoto" -->
+     Two A4 pages at a readable 10pt; entries never split across the page break (break-inside: avoid).
+     Uses the site's self-hosted fonts (Saira + Inter) so the PDF looks the same on any OS.
+     Render (from the repo root):
+       chromium --headless=new --no-pdf-header-footer --print-to-pdf=assets/Marko-Losic-CV.pdf "file://$PWD/scripts/cv.html"
+     No-photo version (US/UK applications):
+       chromium --headless=new --no-pdf-header-footer --print-to-pdf=assets/Marko-Losic-CV-no-photo.pdf "file://$PWD/scripts/cv.html?nophoto" -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <title>Marko Lošić — CV</title>
+<link rel="stylesheet" href="../assets/fonts.css">
 <style>
-  @page { size: A4; margin: 0; }
+  @page { size: A4; margin: 12mm 15mm 11mm; }
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  :root { --ink: #1d1d1b; --muted: #5d5d58; --accent: #2f6b4f; --rule: #dcdbd4; --paper: #fbfaf6; }
-  html, body { width: 210mm; height: 297mm; }
-  body { font: 400 8.4pt/1.3 "Avenir Next", "Helvetica Neue", sans-serif; color: var(--ink); background: var(--paper); -webkit-print-color-adjust: exact; print-color-adjust: exact; padding: 7mm 14mm 2mm; }
+  :root { --ink: #16171a; --body: #2b2d31; --muted: #62666e; --accent: #6f5f00; --mark: #ffe600; --rule: #dedfe2; }
+  body { font: 400 9.6pt/1.45 Inter, "Helvetica Neue", Arial, sans-serif; color: var(--body); background: #fff; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   a { color: inherit; text-decoration: none; }
-  header { display: flex; justify-content: space-between; align-items: flex-start; gap: 6mm; }
-  .photo { flex: none; width: 24mm; height: 24mm; object-fit: cover; border-radius: 3mm; }
-  h1 { font: 700 26pt/1 Charter, Georgia, serif; letter-spacing: -.01em; }
-  .role { margin: 2mm 0 2mm; font: 600 9.4pt "Helvetica Neue", Helvetica, sans-serif; color: var(--accent); }
-  .contact { color: var(--muted); }
+  b { font-weight: 600; color: var(--ink); }
+
+  header { display: flex; justify-content: space-between; align-items: center; gap: 8mm; padding-bottom: 4mm; border-bottom: 2px solid var(--ink); }
+  .photo { flex: none; width: 27mm; height: 27mm; object-fit: cover; border-radius: 2mm; }
+  h1 { font: 700 32pt/1 Saira, Arial, sans-serif; letter-spacing: -.03em; color: var(--ink); }
+  .role { display: inline-block; margin: 2.5mm 0 3mm; padding: .4mm 2mm; background: var(--mark); color: var(--ink); font: 600 10pt Saira, Arial, sans-serif; letter-spacing: .06em; }
+  .contact { color: var(--muted); font-size: 9.2pt; line-height: 1.55; }
   .contact a { color: var(--accent); }
-  h2 { font: 600 8.8pt "Helvetica Neue", Helvetica, sans-serif; color: var(--accent); margin: 1.9mm 0 1mm; border-bottom: 1px solid var(--rule); padding-bottom: 1mm; }
-  .summary { color: #33332f; margin-top: 2.5mm; }
-  .nums { margin-top: 1.6mm; }
-  .nums b { color: var(--accent); }
-  .rows p { margin-bottom: .6mm; }
-  .rows b { font-weight: 600; }
-  .job { margin-bottom: 1.6mm; }
-  .job-head { display: flex; justify-content: space-between; align-items: baseline; gap: 4mm; }
-  .job-head h3 { font: 700 11pt/1.2 Charter, Georgia, serif; }
-  .when { color: var(--muted); white-space: nowrap; }
-  .org { color: var(--accent); font-weight: 500; margin: .2mm 0 .8mm; }
-  ul.b { padding-left: 4mm; }
-  ul.b li { margin-bottom: .2mm; }
-  .tools { margin-top: .6mm; color: var(--muted); font-size: 8.2pt; }
-  .early { margin-bottom: 1mm; }
-  .early .job-head b { font-weight: 600; }
-  .org2 { color: var(--muted); }
-  .posts a, .rows a { color: var(--accent); }
+
+  h2 { display: flex; align-items: center; gap: 2.5mm; margin: 5mm 0 2.2mm; font: 700 11pt Saira, Arial, sans-serif; letter-spacing: .08em; color: var(--ink); break-after: avoid; page-break-after: avoid; }
+  h2::before { content: ''; flex: none; width: 2.6mm; height: 2.6mm; background: var(--mark); }
+  h2::after { content: ''; flex: 1; height: 1px; background: var(--rule); }
+
+  .summary { margin-top: 4mm; font-size: 10pt; line-height: 1.5; color: var(--body); }
+  .nums { margin-top: 2.5mm; padding: 2mm 3.5mm; background: #f6f6f2; border-left: 2px solid var(--mark); }
+  .nums b { color: var(--ink); }
+
+  .rows p { margin-bottom: 1.2mm; break-inside: avoid; }
+  .job { margin-bottom: 3.6mm; break-inside: avoid; page-break-inside: avoid; }
+  .job-head, .org { break-after: avoid; page-break-after: avoid; }
+  ul.b li, .tools { break-inside: avoid; page-break-inside: avoid; }
+  .job-head { display: flex; justify-content: space-between; align-items: baseline; gap: 5mm; }
+  .job-head h3 { font: 600 12.5pt/1.25 Saira, Arial, sans-serif; color: var(--ink); letter-spacing: -.01em; }
+  .when { color: var(--muted); white-space: nowrap; font-size: 9.2pt; }
+  .org { color: var(--accent); font-weight: 500; margin: .3mm 0 1.4mm; }
+  ul.b { padding-left: 4.5mm; }
+  ul.b li { margin-bottom: .7mm; padding-left: .5mm; }
+  ul.b li::marker { color: var(--accent); }
+  .tools { margin-top: 1.2mm; color: var(--muted); font-size: 9.2pt; }
+  .early { margin-bottom: 2.6mm; break-inside: avoid; page-break-inside: avoid; }
+  .early .job-head b { font-weight: 600; font-size: 10.5pt; }
+  .early p { margin-top: .6mm; }
+  .org2 { color: var(--muted); font-weight: 400; }
+  .posts a, .rows a, .early a { color: var(--accent); }
 </style>
 </head>
 <body>
@@ -47,7 +59,8 @@
   <div>
   <h1>Marko Lošić</h1>
   <p class="role">QA ENGINEER · TEST AUTOMATION</p>
-  <p class="contact">Banja Luka, Bosnia and Herzegovina · <b>Open to remote</b> · +387 63 759 197 · <a href="mailto:markolosic1993@gmail.com">markolosic1993@gmail.com</a></p>
+  <p class="contact">Banja Luka, Bosnia and Herzegovina · <b>Open to remote</b></p>
+  <p class="contact">+387 63 759 197 · <a href="mailto:markolosic1993@gmail.com">markolosic1993@gmail.com</a></p>
   <p class="contact"><a href="https://markolosic.github.io/">markolosic.github.io</a> · <a href="https://www.linkedin.com/in/markolo%C5%A1i%C4%87/">linkedin.com/in/markološić</a> · <a href="https://github.com/MarkoLosic">github.com/MarkoLosic</a></p>
   </div>
   <img class="photo" src="../assets/marko.jpg" alt="Marko Lošić">
@@ -91,6 +104,15 @@
 </div>
 
 <h2>PROJECTS</h2>
+<div class="job">
+  <div class="job-head"><h3>Vetify — software for veterinary clinics</h3><span class="when">2026</span></div>
+  <p class="org">Founder · <a href="https://vetify.cloud/">vetify.cloud</a> <span class="org2">· browser-based SaaS · monthly subscription</span></p>
+  <ul class="b">
+    <li>Practice management software for veterinary clinics in Croatia, Bosnia and Herzegovina and Serbia: appointment calendar with email reminders, medical records, vaccination and parasite-protection alerts, fiscalized invoicing, online booking for clients, hospitalization, inventory and reports.</li>
+    <li>Multi-user roles, several clinics under one account and an interface in 7 languages; runs in the browser on computer, tablet and phone.</li>
+  </ul>
+</div>
+
 <div class="job">
   <div class="job-head"><h3>PetLink — Android app for pet owners</h3><span class="when">2026</span></div>
   <p class="org">Personal project · <a href="https://play.google.com/store/apps/details?id=com.markolosic.petlink">Live on Google Play</a> · <a href="https://www.petlink.live/">petlink.live</a> <span class="org2">· React Native · Supabase · DeepSeek · Gemini · Claude</span></p>

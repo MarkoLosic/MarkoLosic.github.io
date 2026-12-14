@@ -285,7 +285,7 @@ function shell({
   <link rel="alternate" type="application/rss+xml" title="${AUTHOR} — Blog" href="${SITE}/rss.xml">
   <link rel="alternate" type="text/markdown" title="${AUTHOR} — LLMs.txt" href="${SITE}/llms.txt">
   ${head}
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 13 13' shape-rendering='crispEdges'%3E%3Crect width='13' height='13' rx='3' fill='%2307090d'/%3E%3Cpath d='M10 3h1v1h-1zM9 4h2v1h-2zM2 5h1v1h-1zM8 5h2v1h-2zM2 6h2v1h-2zM7 6h2v1h-2zM3 7h2v1h-2zM6 7h2v1h-2zM4 8h3v1h-3zM5 9h1v1h-1z' fill='%2334d399'/%3E%3C/svg%3E">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 13 13' shape-rendering='crispEdges'%3E%3Crect width='13' height='13' rx='3' fill='%2307090d'/%3E%3Cpath d='M10 3h1v1h-1zM9 4h2v1h-2zM2 5h1v1h-1zM8 5h2v1h-2zM2 6h2v1h-2zM7 6h2v1h-2zM3 7h2v1h-2zM6 7h2v1h-2zM4 8h3v1h-3zM5 9h1v1h-1z' fill='%23ffe600'/%3E%3C/svg%3E">
   <link rel="preload" href="${root}assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="${root}assets/fonts.css">
   <link rel="stylesheet" href="${root}styles.css">
@@ -723,6 +723,7 @@ Contact: markolosic1993@gmail.com
 - [How I ship reliable software](${SITE}/pipeline/): interactive walkthrough of the QA pipeline (Playwright with C# in Docker on every PR, Maestro, quality gate)
 - [Testing local LLMs](${SITE}/llm-testing/): case study of manually testing a locally hosted Llama 3 model for product analytics: 100 expert prompts, every answer graded in a validation table for correctness, consistency and safety; the table now serves as the regression set after every model or prompt change
 - [PetLink on Google Play](https://play.google.com/store/apps/details?id=com.markolosic.petlink): personal project, a free Android pet care app (health record, vaccine reminders, lost-pet alerts with a live map, NFC collar, adoption, AI chat on DeepSeek); my idea and testing, code generated with Gemini and Claude reviewing each other; React Native + Supabase. Story: ${SITE}/blog/petlink-pet-care-app/
+- [Vetify](https://vetify.cloud/): personal project, practice management software for veterinary clinics in Croatia, Bosnia and Herzegovina and Serbia (appointment calendar with email reminders, medical records, vaccination alerts, fiscalized invoicing, online booking, hospitalization, inventory, reports); browser-based SaaS with a 7-language interface
 - [učiteljskidnevnik.online](https://www.xn--uiteljskidnevnik-s7b.online/): personal project, a portal that helps teachers, parents and children with the primary school curriculum in Bosnia and Herzegovina: 1,436 daily lesson plans for grades 1–5 (Republika Srpska and FBiH curricula), three-level differentiated tasks, printable worksheets and educational games
 - [LinkedIn](https://www.linkedin.com/in/markološić/)
 - [GitHub](https://github.com/MarkoLosic)
@@ -750,6 +751,7 @@ ${latestTen.map(p => `- [${p.title}](${SITE}/blog/${p.slug}/): ${p.excerpt}`).jo
 - Case Study — QA Pipeline: ${SITE}/pipeline/
 - Case Study — Testing Local LLMs: ${SITE}/llm-testing/
 - Project — PetLink (Android app on Google Play): https://play.google.com/store/apps/details?id=com.markolosic.petlink
+- Project — Vetify (software for veterinary clinics, web SaaS): https://vetify.cloud/
 - Project — učiteljskidnevnik.online (portal for class teachers, grades 1–5, BiH): https://www.xn--uiteljskidnevnik-s7b.online/
 - Teaching blog (SR): https://www.xn--uiteljskidnevnik-s7b.online/blog
 - Blog (EN): ${SITE}/blog/

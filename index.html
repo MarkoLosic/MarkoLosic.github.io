@@ -26,7 +26,7 @@
   <meta name="twitter:title" content="Marko Lošić — QA Engineer · Test Automation">
   <meta name="twitter:description" content="I make software reliable before users ever see it. Playwright, C#, Cypress, TypeScript, Maestro, CI/CD, AI model testing.">
   <meta name="twitter:image" content="https://markolosic.github.io/assets/marko.jpg">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 13 13' shape-rendering='crispEdges'%3E%3Crect width='13' height='13' rx='3' fill='%2307090d'/%3E%3Cpath d='M10 3h1v1h-1zM9 4h2v1h-2zM2 5h1v1h-1zM8 5h2v1h-2zM2 6h2v1h-2zM7 6h2v1h-2zM3 7h2v1h-2zM6 7h2v1h-2zM4 8h3v1h-3zM5 9h1v1h-1z' fill='%2334d399'/%3E%3C/svg%3E">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 13 13' shape-rendering='crispEdges'%3E%3Crect width='13' height='13' rx='3' fill='%2307090d'/%3E%3Cpath d='M10 3h1v1h-1zM9 4h2v1h-2zM2 5h1v1h-1zM8 5h2v1h-2zM2 6h2v1h-2zM7 6h2v1h-2zM3 7h2v1h-2zM6 7h2v1h-2zM4 8h3v1h-3zM5 9h1v1h-1z' fill='%23ffe600'/%3E%3C/svg%3E">
   <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/fonts.css">
   <link rel="stylesheet" href="styles.css">
@@ -91,6 +91,18 @@
         "image": "https://markolosic.github.io/assets/blog/petlink-pet-care-app.jpg",
         "author": { "@id": "https://markolosic.github.io/#person" },
         "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" }
+      },
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://markolosic.github.io/#vetify",
+        "name": "Vetify",
+        "description": "Practice management software for veterinary clinics: appointment calendar with reminders, medical records, vaccination alerts, fiscalized invoicing, online booking, hospitalization, inventory and reports.",
+        "operatingSystem": "Web",
+        "applicationCategory": "BusinessApplication",
+        "inLanguage": ["hr", "sr", "bs", "en", "it", "es", "de"],
+        "url": "https://vetify.cloud/",
+        "image": "https://markolosic.github.io/assets/vetify-cloud.jpg",
+        "author": { "@id": "https://markolosic.github.io/#person" }
       },
       {
         "@type": "WebSite",
@@ -358,6 +370,22 @@
     <section id="projects" class="wrap section">
       <div class="sec-head reveal"><span class="eyebrow"><span class="sec-num" aria-hidden="true"></span><span data-i18n="nav_proj">Projects</span></span><h2 data-i18n="proj_h">Things I built, not just tested.</h2></div>
       <div class="projects">
+        <article class="project card glow reveal">
+          <div class="project-vis">
+            <img src="assets/vetify-cloud.jpg" style="object-position: left top" alt="Vetify dashboard in dark mode: today's appointments for a veterinary clinic, alerts, low-stock items, open and unpaid invoices, follow-up checks and a list of owners with outstanding balances" width="1600" height="1000" loading="lazy" decoding="async">
+          </div>
+          <div class="project-body">
+            <span class="case-n"><span data-i18n="p3_n">Web app for veterinary clinics</span> · 2026</span>
+            <h3 data-i18n="p3_t">Vetify — practice management software for vet clinics</h3>
+            <p data-i18n="p3_d">My own SaaS product for veterinary clinics in Croatia, Bosnia and Herzegovina and Serbia: an appointment calendar with email reminders, medical records, vaccination and parasite-protection alerts, fiscalized invoicing, online booking for clients, hospitalization, inventory and reports. It runs in the browser on a computer, tablet or phone, and the interface is available in 7 languages.</p>
+            <div class="chips tiny"><span data-i18n="p3_c1">Web app</span><span>SaaS</span><span data-i18n="p3_c2">Online booking</span><span data-i18n="p3_c3">Fiscalized invoices</span><span data-i18n="p3_c4">Multi-clinic</span><span data-i18n="p3_c5">7 languages</span></div>
+            <div class="project-cta">
+              <a class="btn primary" href="https://vetify.cloud/" target="_blank" rel="noopener"><span data-i18n="p3_visit">Visit</span> vetify.cloud
+                <svg class="px" viewBox="0 0 9 9" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M5 1h1v1h-1zM6 2h1v1h-1zM7 3h1v1h-1zM0 4h9v1h-9zM7 5h1v1h-1zM6 6h1v1h-1zM5 7h1v1h-1z"/></svg></a>
+              <a class="job-more" href="https://vetify.cloud/features" target="_blank" rel="noopener"><span data-i18n="p3_feat">See all features</span> →</a>
+            </div>
+          </div>
+        </article>
         <article class="project card glow reveal">
           <div class="project-vis">
             <img src="assets/blog/petlink-pet-care-app.jpg" alt="PetLink features around a dog and a cat: pet health record, vaccination calendar with a reminder, lost-pet map, chat, adoption card and NFC collar tag" width="1600" height="893" loading="lazy" decoding="async">

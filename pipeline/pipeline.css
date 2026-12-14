@@ -1,6 +1,6 @@
 /* Interactive QA pipeline page. Builds on the site tokens in ../styles.css. */
 :root {
-  --pl-ok: var(--accent);
+  --pl-ok: var(--ok);
   --pl-bad: #fb7185;
   --pl-warn: #fbbf24;
   --pl-info: var(--accent-2);
