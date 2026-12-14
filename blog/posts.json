@@ -1,5 +1,21 @@
 [
   {
+    "slug": "characterization-testing-legacy-code-safety-net",
+    "title": "Characterization Testing: How to Put a Safety Net Under Code Nobody Dares to Touch",
+    "titleSr": "Characterization testiranje: kako postaviti sigurnosnu mrežu ispod koda koji niko ne smije da dira",
+    "excerpt": "A practical guide to characterization (golden master) testing: capturing what untested legacy code actually does, so you can change it without guessing what breaks.",
+    "excerptSr": "Praktičan vodič kroz characterization (golden master) testiranje: kako zabilježiti šta netestirani legacy kod zaista radi, da bi mogao da ga mijenjaš bez nagađanja šta će puknuti.",
+    "tags": [
+      "qa",
+      "test-automation",
+      "legacy-code",
+      "characterization-testing",
+      "golden-master"
+    ],
+    "date": "2026-12-14",
+    "readingTime": 5
+  },
+  {
     "slug": "realtime-reconnect-duplicate-messages-testing",
     "title": "Testing Real-Time Features: The Reconnect Bug That Shows the Same Message Twice",
     "titleSr": "Testiranje real-time funkcija: bag pri ponovnom povezivanju koji istu poruku prikaže dvaput",

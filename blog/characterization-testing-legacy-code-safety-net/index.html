@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" data-alt-url="../../sr/blog/characterization-testing-legacy-code-safety-net/">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Characterization Testing: How to Put a Safety Net Under Code Nobody Dares to Touch — Marko Lošić</title>
+  <meta name="description" content="A practical guide to characterization (golden master) testing: capturing what untested legacy code actually does, so you can change it without guessing what br…">
+  <link rel="canonical" href="https://markolosic.github.io/blog/characterization-testing-legacy-code-safety-net/">
+  <link rel="alternate" hreflang="en" href="https://markolosic.github.io/blog/characterization-testing-legacy-code-safety-net/">
+  <link rel="alternate" hreflang="sr" href="https://markolosic.github.io/sr/blog/characterization-testing-legacy-code-safety-net/">
+  <link rel="alternate" hreflang="x-default" href="https://markolosic.github.io/blog/characterization-testing-legacy-code-safety-net/">
+  <meta name="author" content="Marko Lošić">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#07090d">
+  <meta property="og:site_name" content="Marko Lošić">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="sr_RS">
+  <meta property="og:title" content="Characterization Testing: How to Put a Safety Net Under Code Nobody Dares to Touch — Marko Lošić">
+  <meta property="og:description" content="A practical guide to characterization (golden master) testing: capturing what untested legacy code actually does, so you can change it without guessing what br…">
+  <meta property="og:url" content="https://markolosic.github.io/blog/characterization-testing-legacy-code-safety-net/">
+  <meta property="og:image" content="https://markolosic.github.io/assets/blog/characterization-testing-legacy-code-safety-net.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="675">
+  <meta property="og:image:alt" content="Characterization Testing: How to Put a Safety Net Under Code Nobody Dares to Touch">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Characterization Testing: How to Put a Safety Net Under Code Nobody Dares to Touch — Marko Lošić">
+  <meta name="twitter:description" content="A practical guide to characterization (golden master) testing: capturing what untested legacy code actually does, so you can change it without guessing what br…">
+  <meta name="twitter:image" content="https://markolosic.github.io/assets/blog/characterization-testing-legacy-code-safety-net.jpg">
+  <link rel="alternate" type="application/rss+xml" title="Marko Lošić — Blog" href="https://markolosic.github.io/rss.xml">
+  <link rel="alternate" type="text/markdown" title="Marko Lošić — LLMs.txt" href="https://markolosic.github.io/llms.txt">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","@id":"https://markolosic.github.io/blog/characterization-testing-legacy-code-safety-net/#article","headline":"Characterization Testing: How to Put a Safety Net Under Code Nobody Dares to Touch","description":"A practical guide to characterization (golden master) testing: capturing what untested legacy code actually does, so you can change it without guessing what breaks.","image":"https://markolosic.github.io/assets/blog/characterization-testing-legacy-code-safety-net.jpg","url":"https://markolosic.github.io/blog/characterization-testing-legacy-code-safety-net/","inLanguage":"en","wordCount":1008,"articleSection":"test-automation","mainEntityOfPage":{"@type":"WebPage","@id":"https://markolosic.github.io/blog/characterization-testing-legacy-code-safety-net/"},"datePublished":"2026-12-14T09:00:00.000Z","dateModified":"2026-12-14T09:00:00.000Z","keywords":"qa, test-automation, legacy-code, characterization-testing, golden-master","author":{"@type":"Person","@id":"https://markolosic.github.io/#person","name":"Marko Lošić","jobTitle":"QA Engineer","description":"QA Engineer at Bravo System in Banja Luka with 6+ years of manual and automated testing of web apps, mobile apps and browser extensions. Works daily with Playwright (C#), Maestro and Docker in CI, and tests local LLMs for product analytics. A primary school teacher by training (University of Banja Luka). Writes about what holds up in real test suites and always links the sources.","worksFor":{"@type":"Organization","name":"Bravo System"},"alumniOf":{"@type":"CollegeOrUniversity","name":"University of Banja Luka"},"url":"https://markolosic.github.io/","image":"https://markolosic.github.io/assets/marko.jpg","sameAs":["https://www.linkedin.com/in/markolo%C5%A1i%C4%87/","https://github.com/MarkoLosic","https://www.xn--uiteljskidnevnik-s7b.online/o-meni"]},"publisher":{"@type":"Person","@id":"https://markolosic.github.io/#person","name":"Marko Lošić","jobTitle":"QA Engineer","description":"QA Engineer at Bravo System in Banja Luka with 6+ years of manual and automated testing of web apps, mobile apps and browser extensions. Works daily with Playwright (C#), Maestro and Docker in CI, and tests local LLMs for product analytics. A primary school teacher by training (University of Banja Luka). Writes about what holds up in real test suites and always links the sources.","worksFor":{"@type":"Organization","name":"Bravo System"},"alumniOf":{"@type":"CollegeOrUniversity","name":"University of Banja Luka"},"url":"https://markolosic.github.io/","image":"https://markolosic.github.io/assets/marko.jpg","sameAs":["https://www.linkedin.com/in/markolo%C5%A1i%C4%87/","https://github.com/MarkoLosic","https://www.xn--uiteljskidnevnik-s7b.online/o-meni"]}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://markolosic.github.io/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://markolosic.github.io/blog/"},{"@type":"ListItem","position":3,"name":"Characterization Testing: How to Put a Safety Net Under Code Nobody Dares to Touch","item":"https://markolosic.github.io/blog/characterization-testing-legacy-code-safety-net/"}]}]}</script>
+  <meta property="article:published_time" content="2026-12-14T09:00:00.000Z">
+  <meta property="article:modified_time" content="2026-12-14T09:00:00.000Z">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 13 13' shape-rendering='crispEdges'%3E%3Crect width='13' height='13' rx='3' fill='%2307090d'/%3E%3Cpath d='M10 3h1v1h-1zM9 4h2v1h-2zM2 5h1v1h-1zM8 5h2v1h-2zM2 6h2v1h-2zM7 6h2v1h-2zM3 7h2v1h-2zM6 7h2v1h-2zM4 8h3v1h-3zM5 9h1v1h-1z' fill='%2334d399'/%3E%3C/svg%3E">
+  <link rel="preload" href="../../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../assets/fonts.css">
+  <link rel="stylesheet" href="../../styles.css">
+  <link rel="stylesheet" href="../../blog/blog.css">
+  <script>
+    try {
+      var t = localStorage.getItem('theme');
+      if (!t) t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+      document.documentElement.dataset.theme = t;
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  <div class="progress" id="progress" aria-hidden="true"></div>
+  <div class="bg-glow" aria-hidden="true"><span></span><span></span></div>
+
+  <header class="nav" id="nav">
+    <a class="brand" href="../../" aria-label="Marko Lošić — home">
+      <span class="brand-mark"><svg class="px" viewBox="0 0 9 9" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M8 1h1v1h-1zM7 2h2v1h-2zM0 3h1v1h-1zM6 3h2v1h-2zM0 4h2v1h-2zM5 4h2v1h-2zM1 5h2v1h-2zM4 5h2v1h-2zM2 6h3v1h-3zM3 7h1v1h-1z"/></svg></span>
+      <span class="brand-name">Marko&nbsp;Lošić</span>
+    </a>
+    <nav class="links" id="links" aria-label="Primary">
+      <a href="../../#top" data-i18n="nav_about">About</a>
+      <a href="../../#skills" data-i18n="nav_skills">Skills</a>
+      <a href="../../#ai" data-i18n="nav_ai">AI</a>
+      <a href="../../#experience" data-i18n="nav_exp">Experience</a>
+      <a href="../../#education" data-i18n="nav_edu">Education</a>
+      <a href="../../blog/" class="active" data-i18n="nav_blog">Blog</a>
+      <a href="../../#contact" data-i18n="nav_contact">Contact</a>
+    </nav>
+    <div class="tools">
+      <button class="pill-btn" id="lang" type="button" aria-label="Switch language">
+        <span data-lang-label="en">EN</span><span class="sep">/</span><span data-lang-label="sr">SR</span>
+      </button>
+      <button class="icon-btn" id="theme" type="button" aria-label="Toggle light / dark theme">
+        <svg class="px i-moon" viewBox="0 0 9 9" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M3 0h4v1h-4zM2 1h2v1h-2zM1 2h2v1h-2zM1 3h2v1h-2zM1 4h2v1h-2zM1 5h2v1h-2zM8 5h1v1h-1zM2 6h2v1h-2zM7 6h2v1h-2zM3 7h5v1h-5z"/></svg>
+        <svg class="px i-sun" viewBox="0 0 9 9" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M4 0h1v1h-1zM1 1h1v1h-1zM7 1h1v1h-1zM3 2h3v1h-3zM2 3h5v1h-5zM0 4h1v1h-1zM2 4h5v1h-5zM8 4h1v1h-1zM2 5h5v1h-5zM3 6h3v1h-3zM1 7h1v1h-1zM7 7h1v1h-1zM4 8h1v1h-1z"/></svg>
+      </button>
+      <button class="icon-btn menu-btn" id="menu" type="button" aria-label="Menu" aria-expanded="false">
+        <svg class="px" viewBox="0 0 9 9" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M0 1h9v1h-9zM0 4h9v1h-9zM0 7h9v1h-9z"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main class="wrap post-wrap">
+    <a class="back" href="../"><svg class="px" viewBox="0 0 9 9" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M3 1h1v1h-1zM2 2h1v1h-1zM1 3h1v1h-1zM0 4h9v1h-9zM1 5h1v1h-1zM2 6h1v1h-1zM3 7h1v1h-1z"/></svg> <span data-i18n="all_posts">All posts</span></a>
+    <article>
+      <header class="post-head">
+        <div class="meta"><time datetime="2026-12-14" data-fmt="long">14 December 2026</time><span>·</span><span>5 <span data-i18n="min_read">min read</span></span></div>
+        <h1 data-title-sr="Characterization testiranje: kako postaviti sigurnosnu mrežu ispod koda koji niko ne smije da dira">Characterization Testing: How to Put a Safety Net Under Code Nobody Dares to Touch</h1>
+        <p class="lead" data-excerpt-sr="Praktičan vodič kroz characterization (golden master) testiranje: kako zabilježiti šta netestirani legacy kod zaista radi, da bi mogao da ga mijenjaš bez nagađanja šta će puknuti.">A practical guide to characterization (golden master) testing: capturing what untested legacy code actually does, so you can change it without guessing what breaks.</p>
+        <div class="byline"><img src="../../assets/marko.jpg" alt="Marko Lošić" width="44" height="44" loading="lazy" decoding="async"><div><span class="by"><span data-i18n="by">By</span> <a href="../../#about" rel="author">Marko Lošić</a></span><span class="role" data-i18n="author_role">QA Engineer · 6+ years in testing</span></div></div>
+        <div class="tags"><span>qa</span><span>test-automation</span><span>legacy-code</span><span>characterization-testing</span><span>golden-master</span></div>
+      </header>
+      <div class="prose"><p>Every codebase has at least one function like this: a pricing calculator, a report generator, a tax rule, something nobody fully understands anymore, with no tests, that everyone is afraid to touch because nobody knows what else it's quietly doing. The usual advice — &quot;just write tests first&quot; — doesn't work here, because to write a normal test you have to know what the code is <em>supposed</em> to do, and that's exactly what's been lost. Characterization testing is the technique for this specific situation: instead of testing what the code should do, you test what it actually does right now, so you have something to check your work against when you change it.</p>
+<p><img src="../../assets/blog/characterization-testing-legacy-code-safety-net.jpg" alt="Illustration: a tangle of old servers, gauges and cables hangs from rusty scaffolding, with loose parts falling into a glowing golden safety net labeled &quot;Golden Master&quot;, &quot;Baseline&quot;, &quot;Input / Output&quot; and &quot;Characterization Test&quot;, while engineers with laptops on platforms on both sides hold the net in place" width="1200" height="675" fetchpriority="high" decoding="async"></p>
+<h2 id="what-a-characterization-test-actually-checks">What a characterization test actually checks</h2>
+<p>A characterization test (also called a golden master test) doesn't assert correctness. It asserts <em>sameness</em>. You run the existing code with a set of real inputs, record whatever it outputs, and save that recorded output as your baseline — the &quot;golden master.&quot; From then on, the test simply re-runs the code and compares the new output to the saved one. If they match, nothing changed. If they don't, something did, and now you have to decide whether that's the refactor working as intended or a regression.</p>
+<p>This is a useful inversion of normal testing. A regular test says &quot;input X should produce output Y, because that's the requirement.&quot; A characterization test says &quot;input X currently produces output Y, whatever that's worth, and I want to know the moment that stops being true.&quot; It's deliberately agnostic about whether Y is correct — it only cares that it stays the same while you're not trying to change behavior.</p>
+<p>A simplified example, using a legacy shipping-cost function nobody wants to open:</p>
+<pre><code class="lang-python">import json
+
+# Step 1: capture current behavior across a representative set of inputs
+cases = [
+    {&quot;weight_kg&quot;: 0.5, &quot;country&quot;: &quot;US&quot;, &quot;express&quot;: False},
+    {&quot;weight_kg&quot;: 0.5, &quot;country&quot;: &quot;US&quot;, &quot;express&quot;: True},
+    {&quot;weight_kg&quot;: 12, &quot;country&quot;: &quot;DE&quot;, &quot;express&quot;: False},
+    {&quot;weight_kg&quot;: 0, &quot;country&quot;: &quot;XX&quot;, &quot;express&quot;: False},  # edge case
+]
+
+baseline = [
+    {&quot;input&quot;: c, &quot;output&quot;: calculate_shipping_cost(**c)} for c in cases
+]
+with open(&quot;shipping_cost.golden.json&quot;, &quot;w&quot;) as f:
+    json.dump(baseline, f, indent=2)
+
+# Step 2: the actual test, run on every future change
+def test_shipping_cost_matches_golden_master():
+    with open(&quot;shipping_cost.golden.json&quot;) as f:
+        golden = json.load(f)
+    for record in golden:
+        actual = calculate_shipping_cost(**record[&quot;input&quot;])
+        assert actual == record[&quot;output&quot;], f&quot;changed for {record['input']}&quot;</code></pre>
+<p>The inputs matter more than the code here: a handful of realistic cases plus a deliberately odd one (an unrecognized country code, a zero weight) is more useful than one happy-path run, because an edge case is exactly where a &quot;harmless&quot; refactor tends to quietly change behavior.</p>
+<h2 id="getting-legacy-code-to-run-under-test-in-the-first-place">Getting legacy code to run under test in the first place</h2>
+<p>Before you can capture anything, the code has to be runnable in isolation — and legacy code is often wired directly into a database, a clock, or some other system that makes that hard. Software engineer Michael Feathers, who popularized this whole approach in his book on working with legacy code, calls the place where you can substitute that kind of dependency a &quot;seam&quot;: a spot where you can swap in a fake version of something without editing the code itself. A function that calls <code>datetime.now()</code> directly has no seam; one that accepts a clock as a parameter does. Finding or creating one seam — often just enough to pass in a fake database connection or a fixed timestamp — is usually the real unblocker, more than the test-writing itself.</p>
+<h2 id="pitfalls-and-limits">Pitfalls and limits</h2>
+<p>A golden master test proves nothing about correctness — it only proves that output hasn't changed. If the legacy function has a bug, the characterization test will faithfully capture that bug and then fail the moment someone accidentally fixes it. Review the captured baseline before you trust it; don't assume &quot;it matched&quot; means &quot;it's right.&quot;</p>
+<p>Non-determinism is the other recurring trap. Timestamps, random IDs, locale-formatted numbers, or hash ordering will make the same logical output look different on every run, producing a test that fails for reasons that have nothing to do with the code you changed. These values need to be normalized or masked out of both the recorded baseline and the new output before comparing them, or the test becomes too flaky to trust.</p>
+<p>Golden master tests also tend to accumulate as large, unreviewed snapshot files — useful as a temporary net, but a poor long-term test suite, since nobody reads a 500-line recorded output closely enough to notice a wrong value buried in it. Treat them as scaffolding for a specific refactor, not as a permanent replacement for tests that check actual requirements.</p>
+<h2 id="what-to-do-next">What to do next</h2>
+<ol><li>Pick one untested function you're genuinely nervous about changing, not a random easy one — the fear is usually a sign it's worth the exercise.</li><li>Capture its output across 5–10 realistic inputs, including at least one edge case, and save that as your baseline before you write a single line of the refactor.</li><li>Find or introduce one seam so the function can run in a test harness without its real dependencies, and mask any non-deterministic values before comparing outputs.</li><li>Once the refactor is done and the characterization tests pass, replace them over time with real tests that assert what the code <em>should</em> do — don't leave the golden master as the permanent safety net.</li></ol>
+<h2 id="sources">Sources</h2>
+<ul><li><a href="https://en.wikipedia.org/wiki/Characterization_test" target="_blank" rel="noopener noreferrer">Characterization test — Wikipedia</a></li><li><a href="https://martinfowler.com/bliki/LegacySeam.html" target="_blank" rel="noopener noreferrer">Legacy Seam — Martin Fowler</a></li><li><a href="http://blog.thecodewhisperer.com/permalink/surviving-legacy-code-with-golden-master-and-sampling" target="_blank" rel="noopener noreferrer">J.B. Rainsberger, &quot;Surviving Legacy Code with Golden Master and Sampling&quot;</a></li><li>Michael Feathers, <em>Working Effectively with Legacy Code</em></li></ul></div>
+      <template id="prose-sr"><p>Svaki projekat ima bar jednu ovakvu funkciju: kalkulator cijena, generator izvještaja, poresko pravilo — nešto što više niko u potpunosti ne razumije, bez ijednog testa, i što svi izbjegavaju da diraju jer niko ne zna šta još tiho radi u pozadini. Uobičajeni savjet — „prvo napiši testove“ — ovdje ne pali, jer da bi napisao običan test moraš da znaš šta kod <em>treba</em> da radi, a upravo je to znanje izgubljeno. Characterization testiranje je tehnika baš za ovu situaciju: umjesto da testiraš šta kod treba da radi, testiraš šta on zaista radi upravo sada, pa imaš sa čim da uporediš svoj rad kad počneš da ga mijenjaš.</p>
+<p><img src="../../assets/blog/characterization-testing-legacy-code-safety-net.jpg" alt="Ilustracija: splet starih servera, mjerača i kablova visi sa zarđale skele, a dijelovi koji otpadaju padaju u svijetleću zlatnu sigurnosnu mrežu sa natpisima „Golden Master“, „Baseline“, „Input / Output“ i „Characterization Test“, dok inženjeri sa laptopovima na platformama sa obje strane drže mrežu na mjestu" width="1200" height="675" fetchpriority="high" decoding="async"></p>
+<h2 id="šta-characterization-test-zapravo-provjerava">Šta characterization test zapravo provjerava</h2>
+<p>Characterization test (zove se i golden master test) ne provjerava ispravnost. On provjerava <em>istost</em>. Pokreneš postojeći kod sa skupom stvarnih ulaza, zabilježiš šta god da vrati i sačuvaš taj zapis kao polaznu tačku (baseline) — „golden master“. Od tog trenutka test samo ponovo pokreće kod i poredi novi izlaz sa sačuvanim. Ako se poklapaju, ništa se nije promijenilo. Ako se ne poklapaju, nešto jeste, i sad moraš da odlučiš da li je to refaktor koji radi kako je zamišljeno ili regresija.</p>
+<p>Ovo je korisno izvrtanje uobičajenog testiranja. Običan test kaže „ulaz X treba da da izlaz Y, jer to traži zahtjev“. Characterization test kaže „ulaz X trenutno daje izlaz Y, koliko god to vrijedilo, i želim da znam onog trenutka kad to prestane da važi“. Namjerno ga ne zanima da li je Y tačan — zanima ga samo da Y ostane isti dok ne pokušavaš da mijenjaš ponašanje.</p>
+<p>Pojednostavljen primjer, na staroj funkciji za obračun troškova dostave koju niko ne želi da otvori:</p>
+<pre><code class="lang-python">import json
+
+# Korak 1: zabilježi trenutno ponašanje na reprezentativnom skupu ulaza
+cases = [
+    {&quot;weight_kg&quot;: 0.5, &quot;country&quot;: &quot;US&quot;, &quot;express&quot;: False},
+    {&quot;weight_kg&quot;: 0.5, &quot;country&quot;: &quot;US&quot;, &quot;express&quot;: True},
+    {&quot;weight_kg&quot;: 12, &quot;country&quot;: &quot;DE&quot;, &quot;express&quot;: False},
+    {&quot;weight_kg&quot;: 0, &quot;country&quot;: &quot;XX&quot;, &quot;express&quot;: False},  # granični slučaj
+]
+
+baseline = [
+    {&quot;input&quot;: c, &quot;output&quot;: calculate_shipping_cost(**c)} for c in cases
+]
+with open(&quot;shipping_cost.golden.json&quot;, &quot;w&quot;) as f:
+    json.dump(baseline, f, indent=2)
+
+# Korak 2: sam test, koji se pokreće pri svakoj budućoj izmjeni
+def test_shipping_cost_matches_golden_master():
+    with open(&quot;shipping_cost.golden.json&quot;) as f:
+        golden = json.load(f)
+    for record in golden:
+        actual = calculate_shipping_cost(**record[&quot;input&quot;])
+        assert actual == record[&quot;output&quot;], f&quot;changed for {record['input']}&quot;</code></pre>
+<p>Ovdje su ulazi važniji od samog koda: šačica realnih slučajeva plus jedan namjerno čudan (nepoznat kod države, težina nula) vrijedi više od jednog prolaza kroz „srećan put“, jer su granični slučajevi upravo mjesto gdje „bezazlen“ refaktor obično tiho promijeni ponašanje.</p>
+<h2 id="kako-uopšte-pokrenuti-legacy-kod-pod-testom">Kako uopšte pokrenuti legacy kod pod testom</h2>
+<p>Prije nego što bilo šta zabilježiš, kod mora moći da se pokrene izolovano — a legacy kod je često direktno vezan za bazu, sistemski sat ili neki drugi sistem koji to otežava. Softverski inženjer Michael Feathers, koji je ovaj pristup popularizovao u svojoj knjizi o radu sa legacy kodom, mjesto na kojem možeš da zamijeniš takvu zavisnost naziva „seam“ (šav): tačka na kojoj možeš da ubaciš lažnu verziju nečega bez mijenjanja samog koda. Funkcija koja direktno poziva <code>datetime.now()</code> nema šav; funkcija koja prima sat kao parametar ima. Pronalaženje ili pravljenje jednog šava — često taman dovoljno da proslijediš lažnu konekciju na bazu ili fiksni timestamp — obično je ono što zaista otključa posao, više nego samo pisanje testa.</p>
+<h2 id="zamke-i-ograničenja">Zamke i ograničenja</h2>
+<p>Golden master test ne dokazuje ništa o ispravnosti — dokazuje samo da se izlaz nije promijenio. Ako legacy funkcija ima bag, characterization test će ga vjerno zabilježiti, a zatim pasti onog trenutka kad ga neko slučajno popravi. Pregledaj zabilježeni baseline prije nego što mu povjeruješ; nemoj pretpostaviti da „poklapa se“ znači „tačno je“.</p>
+<p>Nedeterminizam je druga zamka koja se stalno ponavlja. Timestampovi, nasumični ID-jevi, brojevi formatirani po lokalnim podešavanjima ili redoslijed u hash strukturama učiniće da isti logički izlaz izgleda drugačije pri svakom pokretanju, pa dobiješ test koji pada iz razloga koji nemaju veze sa kodom koji si mijenjao. Te vrijednosti treba normalizovati ili maskirati i u zabilježenom baselineu i u novom izlazu prije poređenja, inače test postane previše nestabilan (flaky) da bi mu se vjerovalo.</p>
+<p>Golden master testovi takođe imaju tendenciju da se nagomilaju u velike, nepregledane snapshot fajlove — korisne kao privremena mreža, ali loše kao dugoročni skup testova, jer niko ne čita zabilježeni izlaz od 500 linija dovoljno pažljivo da primijeti pogrešnu vrijednost zakopanu u njemu. Tretiraj ih kao skelu za jedan konkretan refaktor, a ne kao trajnu zamjenu za testove koji provjeravaju stvarne zahtjeve.</p>
+<h2 id="šta-dalje">Šta dalje</h2>
+<ol><li>Izaberi jednu netestiranu funkciju koje se zaista plašiš da mijenjaš, a ne neku nasumičnu laku — taj strah je obično znak da se vježba isplati.</li><li>Zabilježi njen izlaz za 5–10 realnih ulaza, uključujući bar jedan granični slučaj, i sačuvaj to kao baseline prije nego što napišeš ijednu liniju refaktora.</li><li>Pronađi ili uvedi jedan šav kako bi funkcija mogla da se pokrene u test okruženju bez svojih stvarnih zavisnosti, i maskiraj sve nedeterminističke vrijednosti prije poređenja izlaza.</li><li>Kad je refaktor gotov i characterization testovi prolaze, postepeno ih zamijeni pravim testovima koji provjeravaju šta kod <em>treba</em> da radi — ne ostavljaj golden master kao trajnu sigurnosnu mrežu.</li></ol>
+<h2 id="izvori">Izvori</h2>
+<ul><li><a href="https://en.wikipedia.org/wiki/Characterization_test" target="_blank" rel="noopener noreferrer">Characterization test — Wikipedia</a></li><li><a href="https://martinfowler.com/bliki/LegacySeam.html" target="_blank" rel="noopener noreferrer">Legacy Seam — Martin Fowler</a></li><li><a href="http://blog.thecodewhisperer.com/permalink/surviving-legacy-code-with-golden-master-and-sampling" target="_blank" rel="noopener noreferrer">J.B. Rainsberger, „Surviving Legacy Code with Golden Master and Sampling“</a></li><li>Michael Feathers, <em>Working Effectively with Legacy Code</em></li></ul></template>
+    </article>
+    <aside class="author-box card" aria-labelledby="author-box-h">
+      <img src="../../assets/marko.jpg" alt="Marko Lošić" width="88" height="88" loading="lazy" decoding="async">
+      <div>
+        <span class="author-kicker"><span data-i18n="about_author">About the author</span></span>
+        <h2 id="author-box-h"><a href="../../#about" rel="author">Marko Lošić</a></h2>
+        <p class="role"><span data-i18n="author_role">QA Engineer · 6+ years in testing</span></p>
+        <p class="bio"><span data-i18n="author_bio">QA Engineer at Bravo System in Banja Luka with 6+ years of manual and automated testing of web apps, mobile apps and browser extensions. Works daily with Playwright (C#), Maestro and Docker in CI, and tests local LLMs for product analytics. A primary school teacher by training (University of Banja Luka). Writes about what holds up in real test suites and always links the sources.</span></p>
+        <div class="author-links">
+          <a href="../../#about"><span data-i18n="more_about">More about me</span></a>
+          <a href="https://www.linkedin.com/in/markolo%C5%A1i%C4%87/" target="_blank" rel="noopener me">LinkedIn</a>
+          <a href="https://github.com/MarkoLosic" target="_blank" rel="noopener me">GitHub</a>
+          <a href="https://www.xn--uiteljskidnevnik-s7b.online/o-meni" target="_blank" rel="noopener me"><span data-i18n="teaching_blog">Teaching blog</span></a>
+        </div>
+      </div>
+    </aside>
+    <div class="post-end">
+      <button class="btn ghost" id="share" type="button" data-i18n="copy_link">Copy link</button>
+      <a class="btn primary" href="../../#contact" data-i18n="contact_cta">Get in touch</a>
+    </div>
+    <section class="more-posts"><h2 data-i18n="more_posts">Related posts</h2><div class="post-grid">
+      <a class="post-card card glow" href="../structured-output-testing/" data-title-sr="Testiranje strukturisanog AI izlaza: gdje JSON šeme tiho pucaju" data-excerpt-sr="AI funkcije koje vraćaju podatke umjesto teksta nisu automatski tačne samo zato što su podaci uredno formatirani. Evo gdje ta pretpostavka puca i kako to testirati."><div class="meta"><time datetime="2026-12-09" data-fmt="short">9 Dec 2026</time><span>·</span><span>6 <span data-i18n="min_read">min read</span></span></div><h3>Testing Structured AI Output: Where JSON Schemas Quietly Break</h3><p>AI features that return data instead of text aren't automatically correct just because the data is well-formed. Here's where that assumption breaks, and how to test for it.</p></a>
+      <a class="post-card card glow" href="../test-doubles-mocks-stubs-fakes/" data-title-sr="Mockovi, stubovi i fejkovi: testni dubleri koji prolaze dok ti se integracija lomi" data-excerpt-sr="Jednostavan vodič kroz mockove, stubove i fejkove — zamjene koje testeri koriste umjesto pravih sistema — i konkretne načine na koje svaka od njih može da propusti bug."><div class="meta"><time datetime="2026-11-30" data-fmt="short">30 Nov 2026</time><span>·</span><span>7 <span data-i18n="min_read">min read</span></span></div><h3>Mocks, Stubs, and Fakes: The Test Doubles That Can Pass While Your Integration Breaks</h3><p>A plain-language guide to mocks, stubs, and fakes — the stand-ins testers use for real systems — and the specific ways each one can let a bug through.</p></a>
+      <a class="post-card card glow" href="../vision-ai-testing-image-inputs/" data-title-sr="Testiranje AI funkcionalnosti koje vide: QA za ulazne slike i dokumente" data-excerpt-sr="Vision AI funkcionalnosti zakazuju na dva načina koje QA fokusiran samo na tekst propušta: loše ulazne slike i samouvjerene halucinacije. Evo kako testirati oba."><div class="meta"><time datetime="2026-11-25" data-fmt="short">25 Nov 2026</time><span>·</span><span>6 <span data-i18n="min_read">min read</span></span></div><h3>Testing AI Features That See: QA for Image and Document Inputs</h3><p>Vision AI features fail in two ways text-only QA misses: bad input images and confident hallucinations. Here's how to test for both.</p></a></div></section>
+  </main>
+  <footer class="footer wrap">
+    <span>© <span id="year">2026</span> Marko Lošić</span>
+    <a href="../../#contact" data-i18n="contact_cta">Get in touch</a>
+    <button type="button" data-consent data-i18n="cookies">Cookie settings</button>
+    <a href="../../" data-i18n="back_home">Back to home ↑</a>
+  </footer>
+  <script src="../../js/consent.js" data-ga="G-TP2Z3K3Z94"></script>
+  <script src="../../blog/common.js"></script>
+  <script src="../post.js"></script>
+</body>
+</html>
