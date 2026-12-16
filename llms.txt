@@ -23,15 +23,16 @@ Contact: markolosic1993@gmail.com
 - [GitHub](https://github.com/MarkoLosic)
 - [Teaching blog (Serbian)](https://www.xn--uiteljskidnevnik-s7b.online/blog): my blog on classroom practice, education research and technology in teaching
 
-## Blog (55 articles in English and Serbian)
+## Blog (56 articles in English and Serbian)
 
-- [Blog (English)](https://markolosic.github.io/blog/): 55 articles on QA, test automation, mobile and AI testing
-- [Blog (Serbian)](https://markolosic.github.io/sr/blog/): 55 articles in Serbian
+- [Blog (English)](https://markolosic.github.io/blog/): 56 articles on QA, test automation, mobile and AI testing
+- [Blog (Serbian)](https://markolosic.github.io/sr/blog/): 56 articles in Serbian
 - [Full article index for LLMs](https://markolosic.github.io/llms-full.txt): complete catalog with summaries and tags
 - [RSS](https://markolosic.github.io/rss.xml)
 
 ### Latest Articles
 
+- [Testing AI Guardrails: Why a Wrongly Blocked Request Is a Bug Too](https://markolosic.github.io/blog/testing-ai-guardrails-over-refusal-under-refusal/): A practical guide to testing AI safety filters for both failure directions: unsafe content that slips through, and safe requests that get wrongly refused.
 - [Characterization Testing: How to Put a Safety Net Under Code Nobody Dares to Touch](https://markolosic.github.io/blog/characterization-testing-legacy-code-safety-net/): A practical guide to characterization (golden master) testing: capturing what untested legacy code actually does, so you can change it without guessing what breaks.
 - [Testing Real-Time Features: The Reconnect Bug That Shows the Same Message Twice](https://markolosic.github.io/blog/realtime-reconnect-duplicate-messages-testing/): Why chat, live dashboards, and collaboration tools duplicate or lose updates after a dropped connection, and how to actually test for it.
 - [Testing Structured AI Output: Where JSON Schemas Quietly Break](https://markolosic.github.io/blog/structured-output-testing/): AI features that return data instead of text aren't automatically correct just because the data is well-formed. Here's where that assumption breaks, and how to test for it.
@@ -41,4 +42,3 @@ Contact: markolosic1993@gmail.com
 - [Why Does a Website Sometimes Show the Old Price? A Plain-English Guide to Caching Bugs](https://markolosic.github.io/blog/cache-invalidation-stale-data-testing/): A simple explanation of why websites sometimes show outdated information, and how testers catch these bugs before users do.
 - [PetLink: The Pet Care App I Built and Tested End to End](https://markolosic.github.io/blog/petlink-pet-care-app/): Why I built PetLink, an Android app for dog and cat owners, how Gemini and Claude wrote and reviewed its React Native and Supabase code, and what testing my own product taught me.
 - [Testing AI Features That See: QA for Image and Document Inputs](https://markolosic.github.io/blog/vision-ai-testing-image-inputs/): Vision AI features fail in two ways text-only QA misses: bad input images and confident hallucinations. Here's how to test for both.
-- [Session-Based Exploratory Testing: How to Make Ad Hoc Testing Repeatable and Reportable](https://markolosic.github.io/blog/session-based-exploratory-testing/): How session-based test management turns unscripted exploratory testing into something you can plan, measure, and report on, with a worked charter example.

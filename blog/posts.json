@@ -1,5 +1,20 @@
 [
   {
+    "slug": "testing-ai-guardrails-over-refusal-under-refusal",
+    "title": "Testing AI Guardrails: Why a Wrongly Blocked Request Is a Bug Too",
+    "titleSr": "Testiranje AI zaštitnih filtera: zašto je pogrešno blokiran zahtjev takođe bag",
+    "excerpt": "A practical guide to testing AI safety filters for both failure directions: unsafe content that slips through, and safe requests that get wrongly refused.",
+    "excerptSr": "Praktični vodič za testiranje AI bezbjednosnih filtera u oba smjera grešaka: nebezbjedan sadržaj koji prođe i bezbjedni zahtjevi koji budu pogrešno odbijeni.",
+    "tags": [
+      "ai-in-qa",
+      "guardrail-testing",
+      "content-moderation",
+      "llm-testing"
+    ],
+    "date": "2026-12-16",
+    "readingTime": 6
+  },
+  {
     "slug": "characterization-testing-legacy-code-safety-net",
     "title": "Characterization Testing: How to Put a Safety Net Under Code Nobody Dares to Touch",
     "titleSr": "Characterization testiranje: kako postaviti sigurnosnu mrežu ispod koda koji niko ne smije da dira",

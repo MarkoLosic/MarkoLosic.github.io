@@ -14,7 +14,14 @@
 - Blog (SR): https://markolosic.github.io/sr/blog/
 - RSS: https://markolosic.github.io/rss.xml
 
-## All Blog Articles (55)
+## All Blog Articles (56)
+
+### Testing AI Guardrails: Why a Wrongly Blocked Request Is a Bug Too
+- URL (EN): https://markolosic.github.io/blog/testing-ai-guardrails-over-refusal-under-refusal/
+- URL (SR): https://markolosic.github.io/sr/blog/testing-ai-guardrails-over-refusal-under-refusal/
+- Date: 2026-12-16
+- Tags: ai-in-qa, guardrail-testing, content-moderation, llm-testing
+- Summary: A practical guide to testing AI safety filters for both failure directions: unsafe content that slips through, and safe requests that get wrongly refused.
 
 ### Characterization Testing: How to Put a Safety Net Under Code Nobody Dares to Touch
 - URL (EN): https://markolosic.github.io/blog/characterization-testing-legacy-code-safety-net/
