@@ -1,5 +1,19 @@
 [
   {
+    "slug": "low-code-test-automation-tradeoffs",
+    "title": "Low-Code Test Automation in 2026: What It Actually Solves, and What It Quietly Costs You",
+    "titleSr": "Low-code automatizacija testiranja u 2026: šta zaista rješava, a šta vas tiho košta",
+    "excerpt": "A practical look at low-code test automation platforms in 2026 — what they speed up, where vendor lock-in and debugging limits bite, and how to decide if one fits your team.",
+    "excerptSr": "Praktičan pogled na low-code platforme za automatizaciju testiranja u 2026 — šta ubrzavaju, gdje zaključavanje kod proizvođača i ograničeno debagovanje počnu da bole, i kako da odlučite da li odgovaraju vašem timu.",
+    "tags": [
+      "test-automation",
+      "low-code",
+      "tools-and-trends"
+    ],
+    "date": "2026-12-18",
+    "readingTime": 6
+  },
+  {
     "slug": "testing-ai-guardrails-over-refusal-under-refusal",
     "title": "Testing AI Guardrails: Why a Wrongly Blocked Request Is a Bug Too",
     "titleSr": "Testiranje AI zaštitnih filtera: zašto je pogrešno blokiran zahtjev takođe bag",

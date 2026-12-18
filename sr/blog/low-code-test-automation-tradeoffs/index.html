@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="sr" data-theme="dark" data-static-lang="sr" data-alt-url="../../../blog/low-code-test-automation-tradeoffs/">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Low-code automatizacija testiranja u 2026: šta zaista rješava, a šta vas tiho košta — Marko Lošić</title>
+  <meta name="description" content="Praktičan pogled na low-code platforme za automatizaciju testiranja u 2026 — šta ubrzavaju, gdje zaključavanje kod proizvođača i ograničeno debagovanje počnu d…">
+  <link rel="canonical" href="https://markolosic.github.io/sr/blog/low-code-test-automation-tradeoffs/">
+  <link rel="alternate" hreflang="en" href="https://markolosic.github.io/blog/low-code-test-automation-tradeoffs/">
+  <link rel="alternate" hreflang="sr" href="https://markolosic.github.io/sr/blog/low-code-test-automation-tradeoffs/">
+  <link rel="alternate" hreflang="x-default" href="https://markolosic.github.io/blog/low-code-test-automation-tradeoffs/">
+  <meta name="author" content="Marko Lošić">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#07090d">
+  <meta property="og:site_name" content="Marko Lošić">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="sr_RS">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:title" content="Low-code automatizacija testiranja u 2026: šta zaista rješava, a šta vas tiho košta — Marko Lošić">
+  <meta property="og:description" content="Praktičan pogled na low-code platforme za automatizaciju testiranja u 2026 — šta ubrzavaju, gdje zaključavanje kod proizvođača i ograničeno debagovanje počnu d…">
+  <meta property="og:url" content="https://markolosic.github.io/sr/blog/low-code-test-automation-tradeoffs/">
+  <meta property="og:image" content="https://markolosic.github.io/assets/blog/low-code-test-automation-tradeoffs.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="675">
+  <meta property="og:image:alt" content="Low-code automatizacija testiranja u 2026: šta zaista rješava, a šta vas tiho košta">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Low-code automatizacija testiranja u 2026: šta zaista rješava, a šta vas tiho košta — Marko Lošić">
+  <meta name="twitter:description" content="Praktičan pogled na low-code platforme za automatizaciju testiranja u 2026 — šta ubrzavaju, gdje zaključavanje kod proizvođača i ograničeno debagovanje počnu d…">
+  <meta name="twitter:image" content="https://markolosic.github.io/assets/blog/low-code-test-automation-tradeoffs.jpg">
+  <link rel="alternate" type="application/rss+xml" title="Marko Lošić — Blog" href="https://markolosic.github.io/rss.xml">
+  <link rel="alternate" type="text/markdown" title="Marko Lošić — LLMs.txt" href="https://markolosic.github.io/llms.txt">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","@id":"https://markolosic.github.io/sr/blog/low-code-test-automation-tradeoffs/#article","headline":"Low-code automatizacija testiranja u 2026: šta zaista rješava, a šta vas tiho košta","description":"Praktičan pogled na low-code platforme za automatizaciju testiranja u 2026 — šta ubrzavaju, gdje zaključavanje kod proizvođača i ograničeno debagovanje počnu da bole, i kako da odlučite da li odgovaraju vašem timu.","image":"https://markolosic.github.io/assets/blog/low-code-test-automation-tradeoffs.jpg","url":"https://markolosic.github.io/sr/blog/low-code-test-automation-tradeoffs/","inLanguage":"sr","wordCount":1188,"articleSection":"test-automation","mainEntityOfPage":{"@type":"WebPage","@id":"https://markolosic.github.io/sr/blog/low-code-test-automation-tradeoffs/"},"datePublished":"2026-12-18T09:00:00.000Z","dateModified":"2026-12-18T09:00:00.000Z","keywords":"test-automation, low-code, tools-and-trends","author":{"@type":"Person","@id":"https://markolosic.github.io/#person","name":"Marko Lošić","jobTitle":"QA Engineer","description":"QA Engineer at Bravo System in Banja Luka with 6+ years of manual and automated testing of web apps, mobile apps and browser extensions. Works daily with Playwright (C#), Maestro and Docker in CI, and tests local LLMs for product analytics. A primary school teacher by training (University of Banja Luka). Writes about what holds up in real test suites and always links the sources.","worksFor":{"@type":"Organization","name":"Bravo System"},"alumniOf":{"@type":"CollegeOrUniversity","name":"University of Banja Luka"},"url":"https://markolosic.github.io/","image":"https://markolosic.github.io/assets/marko.jpg","sameAs":["https://www.linkedin.com/in/markolo%C5%A1i%C4%87/","https://github.com/MarkoLosic","https://www.xn--uiteljskidnevnik-s7b.online/o-meni"]},"publisher":{"@type":"Person","@id":"https://markolosic.github.io/#person","name":"Marko Lošić","jobTitle":"QA Engineer","description":"QA Engineer at Bravo System in Banja Luka with 6+ years of manual and automated testing of web apps, mobile apps and browser extensions. Works daily with Playwright (C#), Maestro and Docker in CI, and tests local LLMs for product analytics. A primary school teacher by training (University of Banja Luka). Writes about what holds up in real test suites and always links the sources.","worksFor":{"@type":"Organization","name":"Bravo System"},"alumniOf":{"@type":"CollegeOrUniversity","name":"University of Banja Luka"},"url":"https://markolosic.github.io/","image":"https://markolosic.github.io/assets/marko.jpg","sameAs":["https://www.linkedin.com/in/markolo%C5%A1i%C4%87/","https://github.com/MarkoLosic","https://www.xn--uiteljskidnevnik-s7b.online/o-meni"]}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Početna","item":"https://markolosic.github.io/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://markolosic.github.io/sr/blog/"},{"@type":"ListItem","position":3,"name":"Low-code automatizacija testiranja u 2026: šta zaista rješava, a šta vas tiho košta","item":"https://markolosic.github.io/sr/blog/low-code-test-automation-tradeoffs/"}]}]}</script>
+  <meta property="article:published_time" content="2026-12-18T09:00:00.000Z">
+  <meta property="article:modified_time" content="2026-12-18T09:00:00.000Z">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 13 13' shape-rendering='crispEdges'%3E%3Crect width='13' height='13' rx='3' fill='%2307090d'/%3E%3Cpath d='M10 3h1v1h-1zM9 4h2v1h-2zM2 5h1v1h-1zM8 5h2v1h-2zM2 6h2v1h-2zM7 6h2v1h-2zM3 7h2v1h-2zM6 7h2v1h-2zM4 8h3v1h-3zM5 9h1v1h-1z' fill='%23ffe600'/%3E%3C/svg%3E">
+  <link rel="preload" href="../../../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../../assets/fonts.css">
+  <link rel="stylesheet" href="../../../styles.css">
+  <link rel="stylesheet" href="../../../blog/blog.css">
+  <script>
+    try {
+      var t = localStorage.getItem('theme');
+      if (!t) t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+      document.documentElement.dataset.theme = t;
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  <div class="progress" id="progress" aria-hidden="true"></div>
+  <div class="bg-glow" aria-hidden="true"><span></span><span></span></div>
+
+  <header class="nav" id="nav">
+    <a class="brand" href="../../../" aria-label="Marko Lošić — home">
+      <span class="brand-mark"><svg class="px" viewBox="0 0 9 9" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M8 1h1v1h-1zM7 2h2v1h-2zM0 3h1v1h-1zM6 3h2v1h-2zM0 4h2v1h-2zM5 4h2v1h-2zM1 5h2v1h-2zM4 5h2v1h-2zM2 6h3v1h-3zM3 7h1v1h-1z"/></svg></span>
+      <span class="brand-name">Marko&nbsp;Lošić</span>
+    </a>
+    <nav class="links" id="links" aria-label="Primary">
+      <a href="../../../#top" data-i18n="nav_about">O meni</a>
+      <a href="../../../#skills" data-i18n="nav_skills">Vještine</a>
+      <a href="../../../#ai" data-i18n="nav_ai">AI</a>
+      <a href="../../../#experience" data-i18n="nav_exp">Iskustvo</a>
+      <a href="../../../#education" data-i18n="nav_edu">Obrazovanje</a>
+      <a href="../../../sr/blog/" class="active" data-i18n="nav_blog">Blog</a>
+      <a href="../../../#contact" data-i18n="nav_contact">Kontakt</a>
+    </nav>
+    <div class="tools">
+      <button class="pill-btn" id="lang" type="button" aria-label="Switch language">
+        <span data-lang-label="en">EN</span><span class="sep">/</span><span data-lang-label="sr">SR</span>
+      </button>
+      <button class="icon-btn" id="theme" type="button" aria-label="Toggle light / dark theme">
+        <svg class="px i-moon" viewBox="0 0 9 9" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M3 0h4v1h-4zM2 1h2v1h-2zM1 2h2v1h-2zM1 3h2v1h-2zM1 4h2v1h-2zM1 5h2v1h-2zM8 5h1v1h-1zM2 6h2v1h-2zM7 6h2v1h-2zM3 7h5v1h-5z"/></svg>
+        <svg class="px i-sun" viewBox="0 0 9 9" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M4 0h1v1h-1zM1 1h1v1h-1zM7 1h1v1h-1zM3 2h3v1h-3zM2 3h5v1h-5zM0 4h1v1h-1zM2 4h5v1h-5zM8 4h1v1h-1zM2 5h5v1h-5zM3 6h3v1h-3zM1 7h1v1h-1zM7 7h1v1h-1zM4 8h1v1h-1z"/></svg>
+      </button>
+      <button class="icon-btn menu-btn" id="menu" type="button" aria-label="Menu" aria-expanded="false">
+        <svg class="px" viewBox="0 0 9 9" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M0 1h9v1h-9zM0 4h9v1h-9zM0 7h9v1h-9z"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main class="wrap post-wrap">
+    <a class="back" href="../"><svg class="px" viewBox="0 0 9 9" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M3 1h1v1h-1zM2 2h1v1h-1zM1 3h1v1h-1zM0 4h9v1h-9zM1 5h1v1h-1zM2 6h1v1h-1zM3 7h1v1h-1z"/></svg> <span>Svi članci</span></a>
+    <article>
+      <header class="post-head">
+        <div class="meta"><time datetime="2026-12-18" data-fmt="long">18. decembar 2026.</time><span>·</span><span>6 min čitanja</span></div>
+        <h1>Low-code automatizacija testiranja u 2026: šta zaista rješava, a šta vas tiho košta</h1>
+        <p class="lead">Praktičan pogled na low-code platforme za automatizaciju testiranja u 2026 — šta ubrzavaju, gdje zaključavanje kod proizvođača i ograničeno debagovanje počnu da bole, i kako da odlučite da li odgovaraju vašem timu.</p>
+        <div class="byline"><img src="../../../assets/marko.jpg" alt="Marko Lošić" width="44" height="44" loading="lazy" decoding="async"><div><span class="by"><span>Autor</span> <a href="../../../#about" rel="author">Marko Lošić</a></span><span class="role">QA inženjer · 6+ godina u testiranju</span></div></div>
+        <div class="tags"><span>test-automation</span><span>low-code</span><span>tools-and-trends</span></div>
+      </header>
+      <div class="prose"><p>QA lider u kompaniji srednje veličine dobija jednostavan zahtjev od produkt tima: „trebaju nam testovi za checkout, i trebaju nam ovaj sprint, ali niko u timu ne piše kod puno radno vrijeme.“ To je upravo situacija za koju su napravljene low-code platforme za automatizaciju testiranja — alati kao što su Mabl, Katalon, Tricentis Testim, testRigor i talas novijih alata zasnovanih na AI-ju, koji ljudima omogućavaju da pišu testove kroz vizuelni snimač, drag-and-drop editor ili čak obične rečenice na engleskom, umjesto u programskom jeziku. Obećanje je stvarna brzina. Ono što ne uđe u prodajni demo jeste šta se dešava osamnaest mjeseci kasnije, kad skup testova naraste i tim poželi da promijeni način na koji testira.</p>
+<p><img src="../../../assets/blog/low-code-test-automation-tradeoffs.jpg" alt="Infografika: lijevo je obećanje low-code automatizacije prvog dana — vizuelni snimač koji povezuje korake „Record Test: Guest Checkout“, „Fill Cart“, „Enter Shipping“ i „Click Buy“, uz samoispravljanje selektora; u sredini je mjerač „brzina naspram kontrole“ od prvog dana (brzo i lako) do 90+ dana (složeno i zaključano); desno je stvarnost nakon 90+ dana — zaključan katanac sa lancima kao simbol zaključavanja kod proizvođača, greška „Test Failed: Dynamic Cart Timeout“ i frustriran tester suočen sa netransparentnim debagovanjem bez pristupa kodu" width="1200" height="675" fetchpriority="high" decoding="async"></p>
+<h2 id="šta-low-code-ovdje-zapravo-znači">Šta „low-code“ ovdje zapravo znači</h2>
+<p>Low-code automatizacija testiranja nalazi se između dva starija pristupa. Potpuno ručno testiranje je samo osoba koja klikće kroz aplikaciju. Potpuno automatizacija u kodu (pisanje testova u Playwright-u, Cypress-u ili Selenium-u, na primjer) daje punu kontrolu, ali zahtijeva programere. Low-code platforme popunjavaju sredinu: većinu testova pravite kroz vizuelni interfejs ili strukturisan format bez koda, a u kod ulazite samo za zahtjevnije scenarije. Tester snimi tok prijave tako što ga jednom prokliće, alat generiše „korak testa“ koji se može ponovo koristiti, a neko ko nije inženjer onda može da poveže te korake u nove test slučajeve bez diranja skripte.</p>
+<p>Funkcija kojom svaki proizvođač otvara prezentaciju je <strong>samoispravljanje</strong> (self-healing): kad se promijeni HTML identifikator dugmeta („selektor“ koji test koristi da ga pronađe na stranici), platforma pokušava automatski da ponovo pronađe isti element umjesto da test odmah padne. To zaista smanjuje jedan od najzamornijih poslova u automatizaciji — ranije je takva promjena značila pretraživanje i popravljanje svake test skripte koja je dirala to dugme. <a href="/blog/self-healing-tests-hidden-risk/">Raniji članak na ovom blogu</a> detaljno pokriva ograničenja samoispravljanja, pa ga ovdje posmatrajte kao jednu korisnu funkciju među nekoliko, a ne kao cijelu priču.</p>
+<h2 id="konkretan-primjer-izbor-alata-za-checkout-testove">Konkretan primjer: izbor alata za checkout testove</h2>
+<p>Recimo da tim odozgo treba da pokrije checkout za goste, checkout sa sačuvanom karticom i tok sa kodom za popust — tri putanje, možda trideset test slučajeva kad se uračunaju granični slučajevi. Dvije realne opcije:</p>
+<p><strong>Opcija A — low-code platforma.</strong> Tester svaki tok jednom snimi u snimaču platforme, označi generisane korake („unesi broj kartice“, „primijeni kod za popust“) i ponovo ih koristi u varijacijama. Za dan-dva, svih trideset slučajeva postoji i pokreće se po rasporedu. Niko nije morao da uči test framework.</p>
+<p><strong>Opcija B — framework zasnovan na kodu.</strong> Inženjer napiše Playwright testove sa zajedničkim pomoćnim funkcijama za korake checkout-a, u istom Git repozitorijumu kao i kod aplikacije. Treba više vremena da prvi testovi prorade, ali svaki test je običan, čitljiv kod koji živi pored onoga što testira.</p>
+<p>Oba skupa testova hvataju iste bagove prvog dana. Razlika se vidi devedesetog dana, kad se checkout stranica redizajnira. U opciji B, programer otvori test fajl, vidi tačno šta je puklo i popravi to u kontekstu — istim alatima, istim code review procesom i istom istorijom verzija kao ostatak koda. U opciji A, popravka se radi u editoru proizvođača, sa alatima za debagovanje koji su obično znatno siromašniji od pravog IDE-a: obično možete da pogledate snimak izvršavanja, ali ne možete da prolazite kroz logiku korak po korak kao u pravom kodu, jer često ne postoji kod koji vi direktno kontrolišete — generisala ga je platforma.</p>
+<h2 id="zamke-i-ograničenja">Zamke i ograničenja</h2>
+<p>Dva problema koja se najčešće pojavljuju, i u studijama slučaja proizvođača i u nezavisnim izvještajima timova, jesu skaliranje održavanja i zaključavanje kod proizvođača:</p>
+<ul><li><strong>Održavanje ne nestaje, samo se seli.</strong> Samoispravljanje smanjuje jednostavna pucanja, ali ne uklanja posao provjere zašto je test promijenio ponašanje — a alat koji „izliječi“ selektor tako da pokazuje na pogrešan element može natjerati test da prođe dok tiho testira pogrešnu stvar.</li><li><strong>Zaključavanje kod proizvođača je najveći dugoročni trošak.</strong> Testovi napravljeni u zatvorenom vizuelnom formatu obično ne mogu da se prebace na drugu platformu bez ponovne izrade od nule. Ako proizvođač podigne cijene, promijeni smjer ili bude kupljen, izlazak može koštati više nego što je koštala izrada testova. Ovo je najčešća žalba timova koji ove alate koriste nekoliko godina — ne proizvođača.</li><li><strong>Debagovanje je pliće nego u kodu.</strong> Kad padne složen test koji zavisi od podataka (na primjer, kod za popust koji se ponaša drugačije u zavisnosti od sadržaja korpe), framework-ci zasnovani na kodu vam dozvoljavaju da dodate logovanje i pregledate stanje u bilo kojoj tački. Low-code platforme uglavnom ne daju taj nivo pristupa.</li><li><strong>Rupe u pokrivenosti zavisno od platforme.</strong> Više timova koji su procjenjivali ove alate otkrilo je da platforma jaka u testiranju web interfejsa primjetno zaostaje kod mobilnog ili API testiranja, pa jedan alat rijetko pokriva sve što timu treba.</li><li><strong>To zapravo nije „bez koda“.</strong> Svaki skup testova dovoljno složen da vrijedi automatizovati na kraju zahtijeva uslovnu logiku, test slučajeve vođene podacima ili prilagođene provjere — i tada neko ionako mora da uđe u skriptni dodatak platforme, često sa manje dokumentacije i podrške zajednice nego što ima neki popularan framework.</li></ul>
+<p>Ništa od ovoga ne čini low-code alate lošim izborom. Odlično odgovaraju jednostavnijim, prilično stabilnim web tokovima, timovima u kojima ljudi koji nisu inženjeri zaista treba da doprinose testovima, i za brzo uspostavljanje početne pokrivenosti dok se trajniji skup testova još planira.</p>
+<h2 id="šta-dalje">Šta dalje</h2>
+<ol><li>Prije usvajanja low-code platforme, napravite prototip tri najteža test slučaja koja će vam trebati — ne najlakša — u besplatnoj probnoj verziji, da vidite kako alat izlazi na kraj sa grananjem logike i dinamičkim podacima.</li><li>Pitajte proizvođača direktno u koji format se testovi izvoze ako odete, i zaista pokušajte da izvezete test tokom probnog perioda umjesto da im vjerujete na riječ.</li><li>Ako vaš tim već ima inženjere koji pišu kod, razmislite o hibridu: low-code za jednostavne UI smoke testove koji se često mijenjaju, a framework zasnovan na kodu za ključnu poslovnu logiku kojoj najviše morate da vjerujete.</li><li>Preispitajte odluku otprilike jednom godišnje — ova kategorija se brzo kreće, a i alati zasnovani na AI-ju i open-source framework-ci sa kojima se takmiče značajno se mijenjaju na svakih nekoliko mjeseci.</li></ol>
+<h2 id="izvori">Izvori</h2>
+<ul><li><a href="https://dev.to/hai_huang_f196ed9669351e0/best-low-code-test-automation-tools-in-2026-7-platforms-compared-3ml0" target="_blank" rel="noopener noreferrer">Best Low-Code Test Automation Tools in 2026: 7 Platforms Compared</a>, DEV Community</li><li><a href="https://www.ministryoftesting.com/articles/low-code-test-automation-tools-first-impressions-and-recommendations-for-beginners" target="_blank" rel="noopener noreferrer">Low-code test automation tools: First impressions and recommendations for beginners</a>, Ministry of Testing</li><li><a href="https://www.cio.com/article/3402717/9-dark-secrets-of-low-code-software-development.html" target="_blank" rel="noopener noreferrer">9 dark secrets of low-code software development</a>, CIO</li><li><a href="https://arxiv.org/pdf/2107.07482" target="_blank" rel="noopener noreferrer">Characteristics and Challenges of Low-Code Development: The Practitioners' Perspective</a>, arXiv</li></ul></div>
+    </article>
+    <aside class="author-box card" aria-labelledby="author-box-h">
+      <img src="../../../assets/marko.jpg" alt="Marko Lošić" width="88" height="88" loading="lazy" decoding="async">
+      <div>
+        <span class="author-kicker">O autoru</span>
+        <h2 id="author-box-h"><a href="../../../#about" rel="author">Marko Lošić</a></h2>
+        <p class="role">QA inženjer · 6+ godina u testiranju</p>
+        <p class="bio">QA inženjer u Bravo System-u u Banjoj Luci, sa više od šest godina iskustva u ručnom i automatizovanom testiranju web i mobilnih aplikacija i ekstenzija za pregledač. Svakodnevno radi sa Playwright-om (C#), Maestro-om i Docker-om u CI-ju i testira lokalne LLM modele za analitiku proizvoda. Po struci profesor razredne nastave (Univerzitet u Banjoj Luci). Piše o onome što se pokazalo u stvarnim test suite-ovima i uvijek navodi izvore.</p>
+        <div class="author-links">
+          <a href="../../../#about">Više o meni</a>
+          <a href="https://www.linkedin.com/in/markolo%C5%A1i%C4%87/" target="_blank" rel="noopener me">LinkedIn</a>
+          <a href="https://github.com/MarkoLosic" target="_blank" rel="noopener me">GitHub</a>
+          <a href="https://www.xn--uiteljskidnevnik-s7b.online/o-meni" target="_blank" rel="noopener me">Učiteljski blog</a>
+        </div>
+      </div>
+    </aside>
+    <div class="post-end">
+      <button class="btn ghost" id="share" type="button">Kopiraj link</button>
+      <a class="btn primary" href="../../../#contact">Kontaktiraj me</a>
+    </div>
+    <section class="more-posts"><h2>Slični članci</h2><div class="post-grid">
+      <a class="post-card card glow" href="../characterization-testing-legacy-code-safety-net/"><div class="meta"><time datetime="2026-12-14" data-fmt="short">14. dec 2026.</time><span>·</span><span>5 min čitanja</span></div><h3>Characterization testiranje: kako postaviti sigurnosnu mrežu ispod koda koji niko ne smije da dira</h3><p>Praktičan vodič kroz characterization (golden master) testiranje: kako zabilježiti šta netestirani legacy kod zaista radi, da bi mogao da ga mijenjaš bez nagađanja šta će puknuti.</p></a>
+      <a class="post-card card glow" href="../structured-output-testing/"><div class="meta"><time datetime="2026-12-09" data-fmt="short">9. dec 2026.</time><span>·</span><span>6 min čitanja</span></div><h3>Testiranje strukturisanog AI izlaza: gdje JSON šeme tiho pucaju</h3><p>AI funkcije koje vraćaju podatke umjesto teksta nisu automatski tačne samo zato što su podaci uredno formatirani. Evo gdje ta pretpostavka puca i kako to testirati.</p></a>
+      <a class="post-card card glow" href="../test-doubles-mocks-stubs-fakes/"><div class="meta"><time datetime="2026-11-30" data-fmt="short">30. nov 2026.</time><span>·</span><span>6 min čitanja</span></div><h3>Mockovi, stubovi i fejkovi: testni dubleri koji prolaze dok ti se integracija lomi</h3><p>Jednostavan vodič kroz mockove, stubove i fejkove — zamjene koje testeri koriste umjesto pravih sistema — i konkretne načine na koje svaka od njih može da propusti bug.</p></a></div></section>
+  </main>
+  <footer class="footer wrap">
+    <span>© <span id="year">2026</span> Marko Lošić</span>
+    <a href="../../../#contact" data-i18n="contact_cta">Kontaktiraj me</a>
+    <button type="button" data-consent data-i18n="cookies">Postavke kolačića</button>
+    <a href="../../../" data-i18n="back_home">Nazad na početnu ↑</a>
+  </footer>
+  <script src="../../../js/consent.js" data-ga="G-TP2Z3K3Z94"></script>
+  <script src="../../../blog/common.js"></script>
+  <script src="../../../blog/post.js"></script>
+</body>
+</html>

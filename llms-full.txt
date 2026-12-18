@@ -14,7 +14,14 @@
 - Blog (SR): https://markolosic.github.io/sr/blog/
 - RSS: https://markolosic.github.io/rss.xml
 
-## All Blog Articles (56)
+## All Blog Articles (57)
+
+### Low-Code Test Automation in 2026: What It Actually Solves, and What It Quietly Costs You
+- URL (EN): https://markolosic.github.io/blog/low-code-test-automation-tradeoffs/
+- URL (SR): https://markolosic.github.io/sr/blog/low-code-test-automation-tradeoffs/
+- Date: 2026-12-18
+- Tags: test-automation, low-code, tools-and-trends
+- Summary: A practical look at low-code test automation platforms in 2026 — what they speed up, where vendor lock-in and debugging limits bite, and how to decide if one fits your team.
 
 ### Testing AI Guardrails: Why a Wrongly Blocked Request Is a Bug Too
 - URL (EN): https://markolosic.github.io/blog/testing-ai-guardrails-over-refusal-under-refusal/
