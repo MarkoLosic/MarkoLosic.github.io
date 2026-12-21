@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="sr" data-theme="dark" data-static-lang="sr" data-alt-url="../../../blog/bdd-gherkin-given-when-then-practical-guide/">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Behavior-Driven Development: gdje Given/When/Then zaista donosi korist, a gdje postaje puki ritual — Marko Lošić</title>
+  <meta name="description" content="Praktičan pogled na Behavior-Driven Development i Gherkin — čemu format zapravo služi, konkretan primjer, i zamke u održavanju koje BDD testove pretvaraju u pr…">
+  <link rel="canonical" href="https://markolosic.github.io/sr/blog/bdd-gherkin-given-when-then-practical-guide/">
+  <link rel="alternate" hreflang="en" href="https://markolosic.github.io/blog/bdd-gherkin-given-when-then-practical-guide/">
+  <link rel="alternate" hreflang="sr" href="https://markolosic.github.io/sr/blog/bdd-gherkin-given-when-then-practical-guide/">
+  <link rel="alternate" hreflang="x-default" href="https://markolosic.github.io/blog/bdd-gherkin-given-when-then-practical-guide/">
+  <meta name="author" content="Marko Lošić">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#07090d">
+  <meta property="og:site_name" content="Marko Lošić">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="sr_RS">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:title" content="Behavior-Driven Development: gdje Given/When/Then zaista donosi korist, a gdje postaje puki ritual — Marko Lošić">
+  <meta property="og:description" content="Praktičan pogled na Behavior-Driven Development i Gherkin — čemu format zapravo služi, konkretan primjer, i zamke u održavanju koje BDD testove pretvaraju u pr…">
+  <meta property="og:url" content="https://markolosic.github.io/sr/blog/bdd-gherkin-given-when-then-practical-guide/">
+  <meta property="og:image" content="https://markolosic.github.io/assets/blog/bdd-gherkin-given-when-then-practical-guide.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="675">
+  <meta property="og:image:alt" content="Behavior-Driven Development: gdje Given/When/Then zaista donosi korist, a gdje postaje puki ritual">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Behavior-Driven Development: gdje Given/When/Then zaista donosi korist, a gdje postaje puki ritual — Marko Lošić">
+  <meta name="twitter:description" content="Praktičan pogled na Behavior-Driven Development i Gherkin — čemu format zapravo služi, konkretan primjer, i zamke u održavanju koje BDD testove pretvaraju u pr…">
+  <meta name="twitter:image" content="https://markolosic.github.io/assets/blog/bdd-gherkin-given-when-then-practical-guide.jpg">
+  <link rel="alternate" type="application/rss+xml" title="Marko Lošić — Blog" href="https://markolosic.github.io/rss.xml">
+  <link rel="alternate" type="text/markdown" title="Marko Lošić — LLMs.txt" href="https://markolosic.github.io/llms.txt">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","@id":"https://markolosic.github.io/sr/blog/bdd-gherkin-given-when-then-practical-guide/#article","headline":"Behavior-Driven Development: gdje Given/When/Then zaista donosi korist, a gdje postaje puki ritual","description":"Praktičan pogled na Behavior-Driven Development i Gherkin — čemu format zapravo služi, konkretan primjer, i zamke u održavanju koje BDD testove pretvaraju u prazan posao.","image":"https://markolosic.github.io/assets/blog/bdd-gherkin-given-when-then-practical-guide.jpg","url":"https://markolosic.github.io/sr/blog/bdd-gherkin-given-when-then-practical-guide/","inLanguage":"sr","wordCount":1064,"articleSection":"methodology","mainEntityOfPage":{"@type":"WebPage","@id":"https://markolosic.github.io/sr/blog/bdd-gherkin-given-when-then-practical-guide/"},"datePublished":"2026-12-21T09:00:00.000Z","dateModified":"2026-12-21T09:00:00.000Z","keywords":"qa, methodology, bdd, gherkin, test-strategy","author":{"@type":"Person","@id":"https://markolosic.github.io/#person","name":"Marko Lošić","jobTitle":"QA Engineer","description":"QA Engineer at Bravo System in Banja Luka with 6+ years of manual and automated testing of web apps, mobile apps and browser extensions. Works daily with Playwright (C#), Maestro and Docker in CI, and tests local LLMs for product analytics. A primary school teacher by training (University of Banja Luka). Writes about what holds up in real test suites and always links the sources.","worksFor":{"@type":"Organization","name":"Bravo System"},"alumniOf":{"@type":"CollegeOrUniversity","name":"University of Banja Luka"},"url":"https://markolosic.github.io/","image":"https://markolosic.github.io/assets/marko.jpg","sameAs":["https://www.linkedin.com/in/markolo%C5%A1i%C4%87/","https://github.com/MarkoLosic","https://www.xn--uiteljskidnevnik-s7b.online/o-meni"]},"publisher":{"@type":"Person","@id":"https://markolosic.github.io/#person","name":"Marko Lošić","jobTitle":"QA Engineer","description":"QA Engineer at Bravo System in Banja Luka with 6+ years of manual and automated testing of web apps, mobile apps and browser extensions. Works daily with Playwright (C#), Maestro and Docker in CI, and tests local LLMs for product analytics. A primary school teacher by training (University of Banja Luka). Writes about what holds up in real test suites and always links the sources.","worksFor":{"@type":"Organization","name":"Bravo System"},"alumniOf":{"@type":"CollegeOrUniversity","name":"University of Banja Luka"},"url":"https://markolosic.github.io/","image":"https://markolosic.github.io/assets/marko.jpg","sameAs":["https://www.linkedin.com/in/markolo%C5%A1i%C4%87/","https://github.com/MarkoLosic","https://www.xn--uiteljskidnevnik-s7b.online/o-meni"]}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Početna","item":"https://markolosic.github.io/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://markolosic.github.io/sr/blog/"},{"@type":"ListItem","position":3,"name":"Behavior-Driven Development: gdje Given/When/Then zaista donosi korist, a gdje postaje puki ritual","item":"https://markolosic.github.io/sr/blog/bdd-gherkin-given-when-then-practical-guide/"}]}]}</script>
+  <meta property="article:published_time" content="2026-12-21T09:00:00.000Z">
+  <meta property="article:modified_time" content="2026-12-21T09:00:00.000Z">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 13 13' shape-rendering='crispEdges'%3E%3Crect width='13' height='13' rx='3' fill='%2307090d'/%3E%3Cpath d='M10 3h1v1h-1zM9 4h2v1h-2zM2 5h1v1h-1zM8 5h2v1h-2zM2 6h2v1h-2zM7 6h2v1h-2zM3 7h2v1h-2zM6 7h2v1h-2zM4 8h3v1h-3zM5 9h1v1h-1z' fill='%23ffe600'/%3E%3C/svg%3E">
+  <link rel="preload" href="../../../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../../assets/fonts.css">
+  <link rel="stylesheet" href="../../../styles.css">
+  <link rel="stylesheet" href="../../../blog/blog.css">
+  <script>
+    try {
+      var t = localStorage.getItem('theme');
+      if (!t) t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+      document.documentElement.dataset.theme = t;
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  <div class="progress" id="progress" aria-hidden="true"></div>
+  <div class="bg-glow" aria-hidden="true"><span></span><span></span></div>
+
+  <header class="nav" id="nav">
+    <a class="brand" href="../../../" aria-label="Marko Lošić — home">
+      <span class="brand-mark"><svg class="px" viewBox="0 0 9 9" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M8 1h1v1h-1zM7 2h2v1h-2zM0 3h1v1h-1zM6 3h2v1h-2zM0 4h2v1h-2zM5 4h2v1h-2zM1 5h2v1h-2zM4 5h2v1h-2zM2 6h3v1h-3zM3 7h1v1h-1z"/></svg></span>
+      <span class="brand-name">Marko&nbsp;Lošić</span>
+    </a>
+    <nav class="links" id="links" aria-label="Primary">
+      <a href="../../../#top" data-i18n="nav_about">O meni</a>
+      <a href="../../../#skills" data-i18n="nav_skills">Vještine</a>
+      <a href="../../../#ai" data-i18n="nav_ai">AI</a>
+      <a href="../../../#experience" data-i18n="nav_exp">Iskustvo</a>
+      <a href="../../../#education" data-i18n="nav_edu">Obrazovanje</a>
+      <a href="../../../sr/blog/" class="active" data-i18n="nav_blog">Blog</a>
+      <a href="../../../#contact" data-i18n="nav_contact">Kontakt</a>
+    </nav>
+    <div class="tools">
+      <button class="pill-btn" id="lang" type="button" aria-label="Switch language">
+        <span data-lang-label="en">EN</span><span class="sep">/</span><span data-lang-label="sr">SR</span>
+      </button>
+      <button class="icon-btn" id="theme" type="button" aria-label="Toggle light / dark theme">
+        <svg class="px i-moon" viewBox="0 0 9 9" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M3 0h4v1h-4zM2 1h2v1h-2zM1 2h2v1h-2zM1 3h2v1h-2zM1 4h2v1h-2zM1 5h2v1h-2zM8 5h1v1h-1zM2 6h2v1h-2zM7 6h2v1h-2zM3 7h5v1h-5z"/></svg>
+        <svg class="px i-sun" viewBox="0 0 9 9" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M4 0h1v1h-1zM1 1h1v1h-1zM7 1h1v1h-1zM3 2h3v1h-3zM2 3h5v1h-5zM0 4h1v1h-1zM2 4h5v1h-5zM8 4h1v1h-1zM2 5h5v1h-5zM3 6h3v1h-3zM1 7h1v1h-1zM7 7h1v1h-1zM4 8h1v1h-1z"/></svg>
+      </button>
+      <button class="icon-btn menu-btn" id="menu" type="button" aria-label="Menu" aria-expanded="false">
+        <svg class="px" viewBox="0 0 9 9" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M0 1h9v1h-9zM0 4h9v1h-9zM0 7h9v1h-9z"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main class="wrap post-wrap">
+    <a class="back" href="../"><svg class="px" viewBox="0 0 9 9" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M3 1h1v1h-1zM2 2h1v1h-1zM1 3h1v1h-1zM0 4h9v1h-9zM1 5h1v1h-1zM2 6h1v1h-1zM3 7h1v1h-1z"/></svg> <span>Svi članci</span></a>
+    <article>
+      <header class="post-head">
+        <div class="meta"><time datetime="2026-12-21" data-fmt="long">21. decembar 2026.</time><span>·</span><span>5 min čitanja</span></div>
+        <h1>Behavior-Driven Development: gdje Given/When/Then zaista donosi korist, a gdje postaje puki ritual</h1>
+        <p class="lead">Praktičan pogled na Behavior-Driven Development i Gherkin — čemu format zapravo služi, konkretan primjer, i zamke u održavanju koje BDD testove pretvaraju u prazan posao.</p>
+        <div class="byline"><img src="../../../assets/marko.jpg" alt="Marko Lošić" width="44" height="44" loading="lazy" decoding="async"><div><span class="by"><span>Autor</span> <a href="../../../#about" rel="author">Marko Lošić</a></span><span class="role">QA inženjer · 6+ godina u testiranju</span></div></div>
+        <div class="tags"><span>qa</span><span>methodology</span><span>bdd</span><span>gherkin</span><span>test-strategy</span></div>
+      </header>
+      <div class="prose"><p>Produkt menadžer na sastanku za planiranje opiše pravilo za povraćaj novca. Programer napravi nešto malo drugačije od onoga što je čuo. Tester napiše test slučajeve na osnovu treće interpretacije. Niko ništa ne primijeti dok kupac ne dobije novac nazad dvaput, ili nijednom. Taj jaz između onoga što ljudi kažu da funkcionalnost treba da radi i onoga što se zaista napravi jeste problem koji je Behavior-Driven Development (BDD) osmišljen da zatvori.</p>
+<p>BDD je način rada u kojem se neko iz biznisa, programer i tester dogovore oko konkretnih primjera kako sistem treba da se ponaša, zapisanih jednostavnim jezikom, prije nego što se napiše kod. Ti primjeri onda služe i kao automatizovani testovi. Najčešći format je Gherkin, strukturisana ali čitljiva sintaksa sa ključnim riječima Given, When i Then (početno stanje, akcija i očekivani rezultat). Alati kao što su Cucumber, Behave ili Reqnroll pokreću ove scenarije napisane običnim jezikom direktno nad kodom za automatizaciju.</p>
+<p><img src="../../../assets/blog/bdd-gherkin-given-when-then-practical-guide.jpg" alt="Ilustracija sa naslovom „Behavior-Driven Development: gdje Given/When/Then zaista donosi korist, a gdje postaje puki ritual“. Lijevo, „donosi korist“: troje kolega iz produkta, razvoja i testiranja okupljeno oko stola sa blokovima Given, When i Then, oblačićima za razgovor i natpisom „Collaborative &amp; clear“. Desno, „postaje ritual“: iscrpljen inženjer za stolom zatrpan fasciklama sa Gherkin specifikacijama i dugim svicima papira sa koracima klik po klik, kao što su „Given I click…“, „And I hover…“, „And I scroll…“, „Then I see button…“, upetljan u crvenu traku i zupčanike" width="1200" height="675" fetchpriority="high" decoding="async"></p>
+<h2 id="kako-gherkin-scenario-zapravo-izgleda">Kako Gherkin scenario zapravo izgleda</h2>
+<p>Evo scenarija za pravilo povraćaja novca u online prodavnici:</p>
+<pre><code class="lang-gherkin">Feature: Order refunds
+
+  Scenario: Refund is blocked after the return window closes
+    Given an order was delivered 35 days ago
+    And the store's return window is 30 days
+    When the customer requests a refund
+    Then the refund request is rejected
+    And the customer sees the message &quot;Return window has closed&quot;</code></pre>
+<p>Produkt menadžer, šef podrške i inženjer mogu svi da pročitaju ovo i slože se da je tačno, a da niko od njih ne piše niti čita kod. U pozadini, svaka linija („Given an order was delivered 35 days ago“ — porudžbina je isporučena prije 35 dana) povezana je sa kratkim komadom koda za automatizaciju koji se zove step definition (definicija koraka). On postavi tačno to stanje, izvrši akciju i provjeri rezultat. Rečenica čitljiva za biznis i tehnička implementacija namjerno su razdvojene: feature fajl kaže <em>šta</em> treba da se desi, a definicija koraka rješava <em>kako</em>.</p>
+<p>Prava vrijednost se pokaže prije nego što se napiše ijedna linija koda, u razgovoru koji se često zove „Three Amigos“ (tri prijatelja): neko iz produkta, neko iz testiranja i neko iz razvoja zajedno prolaze kroz konkretne primjere i otkrivaju granične slučajeve (šta ako rok za povraćaj pada na vikend? šta sa djelimičnim povraćajem?) koje zahtjev od jedne rečenice, poput „dozvoli povraćaj u roku od 30 dana“, nikad ne bi otkrio. Scenariji koji proisteknu iz tog razgovora pokreću se kao regresioni testovi dok god funkcionalnost postoji.</p>
+<h2 id="gdje-stvari-krenu-naopako">Gdje stvari krenu naopako</h2>
+<p>BDD ima problem sa reputacijom, i to zasluženo. Većina timova koji ga napuste ne propadne zato što je ideja loša, nego zbog nekoliko navika koje se stalno ponavljaju.</p>
+<p><strong>Scenariji se pišu poslije koda, a ne prije.</strong> Kad programer završi funkcionalnost pa tek onda napiše Gherkin da odgovara onome što je napravio, scenariji prestaju da bilo šta usmjeravaju. Postaju ukrasni nazivi testova zakačeni na ponašanje o kojem niko van inženjeringa nikad nije razgovarao, i cijela korist za komunikaciju nestaje.</p>
+<p><strong>Piše ih pogrešna osoba.</strong> Gherkin je zamišljen da se piše zajednički, uz učešće biznisa. U praksi ga često piše inženjer za automatizaciju, i scenario i kod iza njega, sam, jer niko drugi nije bio u prostoriji. Tada se ne gradi nikakav zajednički jezik, nego samo nastaje test napisan neobičnom sintaksom.</p>
+<p><strong>Definicije koraka se vežu za jednu funkcionalnost.</strong> Definicija koraka koja ima smisla samo unutar jednog feature fajla, umjesto da bude napisana oko domenskih pojmova koji se mogu ponovo koristiti, vodi do dupliranih definicija koraka razbacanih po cijelom skupu testova. Cucumber-ova dokumentacija ovo direktno imenuje: definicije koraka vezane za jednu funkcionalnost i „spojeni“ koraci (dvije akcije nagurane u jedan korak sa „and“) navedeni su kao anti-paterni koji vremenom dovode do eksplozije skoro identičnog koda i rastućeg troška održavanja.</p>
+<p><strong>Feature fajlovi postaju skripte.</strong> Ako se scenario čita kao spisak klikova po interfejsu („Given I click the login button, And I type my password, And I click submit“) umjesto da opisuje ponašanje, postao je krhak end-to-end test u čitljivom kostimu. Mala izmjena interfejsa obori desetine scenarija, a glavna prednost formata, čitljivost za one koji nisu inženjeri, ionako nestaje, jer niko van inženjeringa ne želi da čita skriptu klik po klik.</p>
+<p><strong>Poslovni jezik se razilazi.</strong> Kad produkt, testiranje i razvoj svako na svoj način malo drugačije opisuju isto pravilo u feature fajlovima, scenariji prestaju da budu zajednička dokumentacija i postaju još jedan sloj prevođenja koji treba održavati.</p>
+<p>Nijedan od ovih problema nije urođen Gherkin-u. To je ono što se desi kad tim usvoji sintaksu bez saradnje koju je ta sintaksa trebalo da podrži.</p>
+<h2 id="šta-dalje">Šta dalje</h2>
+<ul><li>Prije pisanja feature fajla, održite kratak Three Amigos razgovor (15–20 minuta) sa nekim iz produkta, testiranja i razvoja, i gradite scenarije od konkretnih primjera koji se pojave u tom razgovoru, a ne samo iz dokumenta sa zahtjevima.</li><li>Držite scenarije na tri do pet koraka, gdje svaki korak opisuje poslovno pravilo, a ne akciju u interfejsu. Ako scenariju treba više od otprilike sedam koraka, vjerovatno testira više od jednog ponašanja.</li><li>Organizujte definicije koraka po domenskim pojmovima (porudžbine, povraćaji, nalozi), a ne po tome kojem je feature fajlu prvom zatrebala, kako bi se isti korak mogao koristiti u više scenarija bez dupliranja.</li><li>Prije daljeg ulaganja u BDD testove, zapitajte se da li iko van inženjeringa zaista čita feature fajlove. Ako je iskren odgovor ne, korist od saradnje se ne ostvaruje, i lakši pristup automatizaciji bi timu možda bolje poslužio.</li></ul>
+<h2 id="izvori">Izvori</h2>
+<ul><li><a href="https://github.com/cucumber/docs/commit/fa563a135a1869ad6a7e962d73f4e18d51e97204" target="_blank" rel="noopener noreferrer">Cucumber: Feature-Coupled Step Definitions anti-pattern</a></li><li><a href="https://docs.cucumber.io/gherkin/step-organization/" target="_blank" rel="noopener noreferrer">Cucumber: Step Organization</a></li><li><a href="https://sdtimes.com/test/why-behavior-driven-development-is-hurting-your-test-automation-efforts/" target="_blank" rel="noopener noreferrer">SD Times: Why behavior-driven development is hurting your test automation efforts</a></li><li><a href="https://techyorker.com/common-bdd-pitfalls-and-how-to-avoid-them/" target="_blank" rel="noopener noreferrer">TechYorker: Common BDD Pitfalls and How to Avoid Them</a></li><li><a href="https://dev.to/qawalah/3-things-nobody-tells-you-about-bdd-before-your-cucumber-suite-becomes-a-maintenance-nightmare-9c7" target="_blank" rel="noopener noreferrer">DEV Community: 3 Things Nobody Tells You About BDD Before Your Cucumber Suite Becomes a Maintenance Nightmare</a></li></ul></div>
+    </article>
+    <aside class="author-box card" aria-labelledby="author-box-h">
+      <img src="../../../assets/marko.jpg" alt="Marko Lošić" width="88" height="88" loading="lazy" decoding="async">
+      <div>
+        <span class="author-kicker">O autoru</span>
+        <h2 id="author-box-h"><a href="../../../#about" rel="author">Marko Lošić</a></h2>
+        <p class="role">QA inženjer · 6+ godina u testiranju</p>
+        <p class="bio">QA inženjer u Bravo System-u u Banjoj Luci, sa više od šest godina iskustva u ručnom i automatizovanom testiranju web i mobilnih aplikacija i ekstenzija za pregledač. Svakodnevno radi sa Playwright-om (C#), Maestro-om i Docker-om u CI-ju i testira lokalne LLM modele za analitiku proizvoda. Po struci profesor razredne nastave (Univerzitet u Banjoj Luci). Piše o onome što se pokazalo u stvarnim test suite-ovima i uvijek navodi izvore.</p>
+        <div class="author-links">
+          <a href="../../../#about">Više o meni</a>
+          <a href="https://www.linkedin.com/in/markolo%C5%A1i%C4%87/" target="_blank" rel="noopener me">LinkedIn</a>
+          <a href="https://github.com/MarkoLosic" target="_blank" rel="noopener me">GitHub</a>
+          <a href="https://www.xn--uiteljskidnevnik-s7b.online/o-meni" target="_blank" rel="noopener me">Učiteljski blog</a>
+        </div>
+      </div>
+    </aside>
+    <div class="post-end">
+      <button class="btn ghost" id="share" type="button">Kopiraj link</button>
+      <a class="btn primary" href="../../../#contact">Kontaktiraj me</a>
+    </div>
+    <section class="more-posts"><h2>Slični članci</h2><div class="post-grid">
+      <a class="post-card card glow" href="../equivalence-partitioning-boundary-value-analysis/"><div class="meta"><time datetime="2026-12-07" data-fmt="short">7. dec 2026.</time><span>·</span><span>6 min čitanja</span></div><h3>Particionisanje ekvivalencije i analiza graničnih vrijednosti: granice vrijedne testiranja nisu uvijek u specifikaciji</h3><p>Praktičan podsjetnik na particionisanje ekvivalencije i analizu graničnih vrijednosti, i na infrastrukturna ograničenja i ograničenja paginacije koja većina test suite-ova propusti.</p></a>
+      <a class="post-card card glow" href="../test-doubles-mocks-stubs-fakes/"><div class="meta"><time datetime="2026-11-30" data-fmt="short">30. nov 2026.</time><span>·</span><span>6 min čitanja</span></div><h3>Mockovi, stubovi i fejkovi: testni dubleri koji prolaze dok ti se integracija lomi</h3><p>Jednostavan vodič kroz mockove, stubove i fejkove — zamjene koje testeri koriste umjesto pravih sistema — i konkretne načine na koje svaka od njih može da propusti bug.</p></a>
+      <a class="post-card card glow" href="../cache-invalidation-stale-data-testing/"><div class="meta"><time datetime="2026-11-27" data-fmt="short">27. nov 2026.</time><span>·</span><span>4 min čitanja</span></div><h3>Zašto sajt ponekad prikazuje staru cijenu? Jednostavno objašnjenje keš bugova</h3><p>Jednostavno objašnjenje zašto sajtovi ponekad prikazuju zastarjele informacije i kako testeri hvataju ove bugove prije korisnika.</p></a></div></section>
+  </main>
+  <footer class="footer wrap">
+    <span>© <span id="year">2026</span> Marko Lošić</span>
+    <a href="../../../#contact" data-i18n="contact_cta">Kontaktiraj me</a>
+    <button type="button" data-consent data-i18n="cookies">Postavke kolačića</button>
+    <a href="../../../" data-i18n="back_home">Nazad na početnu ↑</a>
+  </footer>
+  <script src="../../../js/consent.js" data-ga="G-TP2Z3K3Z94"></script>
+  <script src="../../../blog/common.js"></script>
+  <script src="../../../blog/post.js"></script>
+</body>
+</html>

@@ -14,7 +14,14 @@
 - Blog (SR): https://markolosic.github.io/sr/blog/
 - RSS: https://markolosic.github.io/rss.xml
 
-## All Blog Articles (57)
+## All Blog Articles (58)
+
+### Behavior-Driven Development: Where Given/When/Then Earns Its Keep, and Where It Becomes Ceremony
+- URL (EN): https://markolosic.github.io/blog/bdd-gherkin-given-when-then-practical-guide/
+- URL (SR): https://markolosic.github.io/sr/blog/bdd-gherkin-given-when-then-practical-guide/
+- Date: 2026-12-21
+- Tags: qa, methodology, bdd, gherkin, test-strategy
+- Summary: A practical look at Behavior-Driven Development and Gherkin — what the format is actually for, a worked example, and the maintenance traps that turn a BDD suite into busywork.
 
 ### Low-Code Test Automation in 2026: What It Actually Solves, and What It Quietly Costs You
 - URL (EN): https://markolosic.github.io/blog/low-code-test-automation-tradeoffs/
