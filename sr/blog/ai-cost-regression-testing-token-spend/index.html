@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="sr" data-theme="dark" data-static-lang="sr" data-alt-url="../../../blog/ai-cost-regression-testing-token-spend/">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Testiranje regresija u troškovima: kada AI funkcionalnost i dalje radi, ali košta deset puta više — Marko Lošić</title>
+  <meta name="description" content="AI funkcionalnosti mogu postati mnogo skuplje, a da niko ne dira ni model ni prompt. Evo kako da provjere regresija u troškovima uvedete u svoj QA proces.">
+  <link rel="canonical" href="https://markolosic.github.io/sr/blog/ai-cost-regression-testing-token-spend/">
+  <link rel="alternate" hreflang="en" href="https://markolosic.github.io/blog/ai-cost-regression-testing-token-spend/">
+  <link rel="alternate" hreflang="sr" href="https://markolosic.github.io/sr/blog/ai-cost-regression-testing-token-spend/">
+  <link rel="alternate" hreflang="x-default" href="https://markolosic.github.io/blog/ai-cost-regression-testing-token-spend/">
+  <meta name="author" content="Marko Lošić">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#07090d">
+  <meta property="og:site_name" content="Marko Lošić">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="sr_RS">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:title" content="Testiranje regresija u troškovima: kada AI funkcionalnost i dalje radi, ali košta deset puta više — Marko Lošić">
+  <meta property="og:description" content="AI funkcionalnosti mogu postati mnogo skuplje, a da niko ne dira ni model ni prompt. Evo kako da provjere regresija u troškovima uvedete u svoj QA proces.">
+  <meta property="og:url" content="https://markolosic.github.io/sr/blog/ai-cost-regression-testing-token-spend/">
+  <meta property="og:image" content="https://markolosic.github.io/assets/blog/ai-cost-regression-testing-token-spend.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="675">
+  <meta property="og:image:alt" content="Testiranje regresija u troškovima: kada AI funkcionalnost i dalje radi, ali košta deset puta više">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Testiranje regresija u troškovima: kada AI funkcionalnost i dalje radi, ali košta deset puta više — Marko Lošić">
+  <meta name="twitter:description" content="AI funkcionalnosti mogu postati mnogo skuplje, a da niko ne dira ni model ni prompt. Evo kako da provjere regresija u troškovima uvedete u svoj QA proces.">
+  <meta name="twitter:image" content="https://markolosic.github.io/assets/blog/ai-cost-regression-testing-token-spend.jpg">
+  <link rel="alternate" type="application/rss+xml" title="Marko Lošić — Blog" href="https://markolosic.github.io/rss.xml">
+  <link rel="alternate" type="text/markdown" title="Marko Lošić — LLMs.txt" href="https://markolosic.github.io/llms.txt">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","@id":"https://markolosic.github.io/sr/blog/ai-cost-regression-testing-token-spend/#article","headline":"Testiranje regresija u troškovima: kada AI funkcionalnost i dalje radi, ali košta deset puta više","description":"AI funkcionalnosti mogu postati mnogo skuplje, a da niko ne dira ni model ni prompt. Evo kako da provjere regresija u troškovima uvedete u svoj QA proces.","image":"https://markolosic.github.io/assets/blog/ai-cost-regression-testing-token-spend.jpg","url":"https://markolosic.github.io/sr/blog/ai-cost-regression-testing-token-spend/","inLanguage":"sr","wordCount":1175,"articleSection":"ai-in-qa","mainEntityOfPage":{"@type":"WebPage","@id":"https://markolosic.github.io/sr/blog/ai-cost-regression-testing-token-spend/"},"datePublished":"2026-12-23T09:00:00.000Z","dateModified":"2026-12-23T09:00:00.000Z","keywords":"ai-in-qa, llm-testing, test-automation, cost-monitoring","author":{"@type":"Person","@id":"https://markolosic.github.io/#person","name":"Marko Lošić","jobTitle":"QA Engineer","description":"QA Engineer at Bravo System in Banja Luka with 6+ years of manual and automated testing of web apps, mobile apps and browser extensions. Works daily with Playwright (C#), Maestro and Docker in CI, and tests local LLMs for product analytics. A primary school teacher by training (University of Banja Luka). Writes about what holds up in real test suites and always links the sources.","worksFor":{"@type":"Organization","name":"Bravo System"},"alumniOf":{"@type":"CollegeOrUniversity","name":"University of Banja Luka"},"url":"https://markolosic.github.io/","image":"https://markolosic.github.io/assets/marko.jpg","sameAs":["https://www.linkedin.com/in/markolo%C5%A1i%C4%87/","https://github.com/MarkoLosic","https://www.xn--uiteljskidnevnik-s7b.online/o-meni"]},"publisher":{"@type":"Person","@id":"https://markolosic.github.io/#person","name":"Marko Lošić","jobTitle":"QA Engineer","description":"QA Engineer at Bravo System in Banja Luka with 6+ years of manual and automated testing of web apps, mobile apps and browser extensions. Works daily with Playwright (C#), Maestro and Docker in CI, and tests local LLMs for product analytics. A primary school teacher by training (University of Banja Luka). Writes about what holds up in real test suites and always links the sources.","worksFor":{"@type":"Organization","name":"Bravo System"},"alumniOf":{"@type":"CollegeOrUniversity","name":"University of Banja Luka"},"url":"https://markolosic.github.io/","image":"https://markolosic.github.io/assets/marko.jpg","sameAs":["https://www.linkedin.com/in/markolo%C5%A1i%C4%87/","https://github.com/MarkoLosic","https://www.xn--uiteljskidnevnik-s7b.online/o-meni"]}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Početna","item":"https://markolosic.github.io/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://markolosic.github.io/sr/blog/"},{"@type":"ListItem","position":3,"name":"Testiranje regresija u troškovima: kada AI funkcionalnost i dalje radi, ali košta deset puta više","item":"https://markolosic.github.io/sr/blog/ai-cost-regression-testing-token-spend/"}]}]}</script>
+  <meta property="article:published_time" content="2026-12-23T09:00:00.000Z">
+  <meta property="article:modified_time" content="2026-12-23T09:00:00.000Z">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 13 13' shape-rendering='crispEdges'%3E%3Crect width='13' height='13' rx='3' fill='%2307090d'/%3E%3Cpath d='M10 3h1v1h-1zM9 4h2v1h-2zM2 5h1v1h-1zM8 5h2v1h-2zM2 6h2v1h-2zM7 6h2v1h-2zM3 7h2v1h-2zM6 7h2v1h-2zM4 8h3v1h-3zM5 9h1v1h-1z' fill='%23ffe600'/%3E%3C/svg%3E">
+  <link rel="preload" href="../../../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../../assets/fonts.css">
+  <link rel="stylesheet" href="../../../styles.css">
+  <link rel="stylesheet" href="../../../blog/blog.css">
+  <script>
+    try {
+      var t = localStorage.getItem('theme');
+      if (!t) t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+      document.documentElement.dataset.theme = t;
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  <div class="progress" id="progress" aria-hidden="true"></div>
+  <div class="bg-glow" aria-hidden="true"><span></span><span></span></div>
+
+  <header class="nav" id="nav">
+    <a class="brand" href="../../../" aria-label="Marko Lošić — home">
+      <span class="brand-mark"><svg class="px" viewBox="0 0 9 9" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M8 1h1v1h-1zM7 2h2v1h-2zM0 3h1v1h-1zM6 3h2v1h-2zM0 4h2v1h-2zM5 4h2v1h-2zM1 5h2v1h-2zM4 5h2v1h-2zM2 6h3v1h-3zM3 7h1v1h-1z"/></svg></span>
+      <span class="brand-name">Marko&nbsp;Lošić</span>
+    </a>
+    <nav class="links" id="links" aria-label="Primary">
+      <a href="../../../#top" data-i18n="nav_about">O meni</a>
+      <a href="../../../#skills" data-i18n="nav_skills">Vještine</a>
+      <a href="../../../#ai" data-i18n="nav_ai">AI</a>
+      <a href="../../../#experience" data-i18n="nav_exp">Iskustvo</a>
+      <a href="../../../#education" data-i18n="nav_edu">Obrazovanje</a>
+      <a href="../../../sr/blog/" class="active" data-i18n="nav_blog">Blog</a>
+      <a href="../../../#contact" data-i18n="nav_contact">Kontakt</a>
+    </nav>
+    <div class="tools">
+      <button class="pill-btn" id="lang" type="button" aria-label="Switch language">
+        <span data-lang-label="en">EN</span><span class="sep">/</span><span data-lang-label="sr">SR</span>
+      </button>
+      <button class="icon-btn" id="theme" type="button" aria-label="Toggle light / dark theme">
+        <svg class="px i-moon" viewBox="0 0 9 9" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M3 0h4v1h-4zM2 1h2v1h-2zM1 2h2v1h-2zM1 3h2v1h-2zM1 4h2v1h-2zM1 5h2v1h-2zM8 5h1v1h-1zM2 6h2v1h-2zM7 6h2v1h-2zM3 7h5v1h-5z"/></svg>
+        <svg class="px i-sun" viewBox="0 0 9 9" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M4 0h1v1h-1zM1 1h1v1h-1zM7 1h1v1h-1zM3 2h3v1h-3zM2 3h5v1h-5zM0 4h1v1h-1zM2 4h5v1h-5zM8 4h1v1h-1zM2 5h5v1h-5zM3 6h3v1h-3zM1 7h1v1h-1zM7 7h1v1h-1zM4 8h1v1h-1z"/></svg>
+      </button>
+      <button class="icon-btn menu-btn" id="menu" type="button" aria-label="Menu" aria-expanded="false">
+        <svg class="px" viewBox="0 0 9 9" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M0 1h9v1h-9zM0 4h9v1h-9zM0 7h9v1h-9z"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main class="wrap post-wrap">
+    <a class="back" href="../"><svg class="px" viewBox="0 0 9 9" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M3 1h1v1h-1zM2 2h1v1h-1zM1 3h1v1h-1zM0 4h9v1h-9zM1 5h1v1h-1zM2 6h1v1h-1zM3 7h1v1h-1z"/></svg> <span>Svi članci</span></a>
+    <article>
+      <header class="post-head">
+        <div class="meta"><time datetime="2026-12-23" data-fmt="long">23. decembar 2026.</time><span>·</span><span>6 min čitanja</span></div>
+        <h1>Testiranje regresija u troškovima: kada AI funkcionalnost i dalje radi, ali košta deset puta više</h1>
+        <p class="lead">AI funkcionalnosti mogu postati mnogo skuplje, a da niko ne dira ni model ni prompt. Evo kako da provjere regresija u troškovima uvedete u svoj QA proces.</p>
+        <div class="byline"><img src="../../../assets/marko.jpg" alt="Marko Lošić" width="44" height="44" loading="lazy" decoding="async"><div><span class="by"><span>Autor</span> <a href="../../../#about" rel="author">Marko Lošić</a></span><span class="role">QA inženjer · 6+ godina u testiranju</span></div></div>
+        <div class="tags"><span>ai-in-qa</span><span>llm-testing</span><span>test-automation</span><span>cost-monitoring</span></div>
+      </header>
+      <div class="prose"><p>Tim objavi malu, nepovezanu izmjenu na AI funkcionalnosti — novu liniju u logu, drugačiji redoslijed liste alata, vremensku oznaku dodatu u sistemski prompt „radi debagovanja“. Svi testovi prolaze. Funkcionalnost odgovara tačno kao i prije. Onda stigne sljedeći račun, a trošak za tu funkcionalnost se utrostručio. Niko nije mijenjao model niti smisao prompta. Funkcionalnost i dalje radi — samo je tiho postala mnogo skuplja za pokretanje, a ništa u testovima nije napravljeno da to primijeti.</p>
+<p>To je regresija u troškovima: izmjena koja ne kvari funkcionalnost, ali kvari ekonomiju te funkcionalnosti. To je slijepa tačka koju većina QA procesa ne pokriva, jer su „da li i dalje odgovara tačno“ i „da li i dalje košta koliko očekujemo“ različita pitanja, a test obično postoji samo za prvo.</p>
+<p><img src="../../../assets/blog/ai-cost-regression-testing-token-spend.jpg" alt="Ilustracija sa naslovom „Testing for Cost Regressions: When an AI Feature Still Works, But Costs Ten Times More“. Lijevo, zeleni ekran prikazuje „Functional tests: 100% passed“ i prijateljskog robota sa natpisom „AI feature: working“. U sredini, panel sa kodom označava „Cache miss!“ pored komentara „Timestamp before cache marker“, mjerač pokazuje skok tokena sa 1.800 na 18.000, a CI/CD pipeline javlja „Token count assertion failed“. Desno, crveni ekran prikazuje grafikon troškova koji naglo raste, sa natpisom „Token cost: 10x spend!“ i upozorenjima „Cost regression detected“, dok programer za stolom drži tablet na kojem i dalje piše „Pass“" width="1200" height="675" fetchpriority="high" decoding="async"></p>
+<h2 id="zašto-ai-funkcionalnosti-tiho-poskupljuju">Zašto AI funkcionalnosti tiho poskupljuju</h2>
+<p>Većina AI funkcionalnosti naplaćuje se po tokenu — token je otprilike dio riječi, a provajderi naplaćuju po hiljadu ili milion tokena poslatih (ulaz) i generisanih nazad (izlaz). Dva mehanizma čine taj račun mnogo nestabilnijim nego što većina timova očekuje.</p>
+<p><strong>Keširanje prompta.</strong> Provajderi omogućavaju da se identičan blok teksta — obično dugačak, nepromjenljiv sistemski prompt ili skup definicija alata — ponovo koristi između poziva uz veliki popust, često oko desetine uobičajene cijene ulaza. Kvaka je u tome što popust važi samo ako je taj blok identičan bajt po bajt, na istoj poziciji, u svakom pojedinačnom pozivu. Ubacite jednu dinamičku vrijednost ispred njega — vremensku oznaku, ID zahtjeva, listu alata serijalizovanu drugačijim redoslijedom jer je došla iz neuređenog skupa ili rječnika — i poklapanje se gubi. Provajder ponovo obrađuje i punom cijenom naplaćuje cijeli blok, svaki put, bez greške ili upozorenja. Jedan često dijeljen opis tima koji pokreće agenta opisuje upravo ovo: commit koji je izgledao rutinski dodao je liniju sa trenutnim vremenom iznad bloka od 18.000 tokena sa statičkim šemama alata i dokumentacijom, i račun se utrostručio između jednog i sljedećeg deploya, bez ikakve promjene u ponašanju.</p>
+<p><strong>Agentske petlje koje se otmu kontroli.</strong> Kada je AI funkcionalnost napravljena kao agent koji poziva alate, rezonuje i u petlji poziva još alata, nedostajući ili pogrešno podešen uslov zaustavljanja (recimo, nepostavljeno ograničenje broja iteracija) znači da agent nastavlja da poziva sam sebe dok ga neko drugo ograničenje ne zaustavi. Svaka iteracija ponovo šalje sve dužu istoriju razgovora, pa trošak raste sa svakim prolazom, sve dok jedna zaglavljena sesija ne košta višestruko više od normalne.</p>
+<p>Obje greške imaju isti oblik: izlaz funkcionalnosti izgleda u redu pri nasumičnoj provjeri, pa prolaze uobičajeni QA, a pojave se tek kasnije kao broj na računu.</p>
+<h2 id="konkretan-primjer-diff-koji-kvari-keš">Konkretan primjer: diff koji kvari keš</h2>
+<p>Evo pojednostavljene verzije izmjene koja ovo izaziva, u stilu Anthropic prompta sa oznakom za keš:</p>
+<pre><code class="lang-python"># Before: static block is cacheable
+messages = [
+    {&quot;role&quot;: &quot;system&quot;, &quot;content&quot;: [
+        {&quot;type&quot;: &quot;text&quot;, &quot;text&quot;: TOOL_SCHEMAS_AND_DOCS,
+         &quot;cache_control&quot;: {&quot;type&quot;: &quot;ephemeral&quot;}}
+    ]}
+]
+
+# After: looks harmless, breaks the cache
+messages = [
+    {&quot;role&quot;: &quot;system&quot;, &quot;content&quot;: [
+        {&quot;type&quot;: &quot;text&quot;, &quot;text&quot;: f&quot;Current time: {now()}\n&quot;},
+        {&quot;type&quot;: &quot;text&quot;, &quot;text&quot;: TOOL_SCHEMAS_AND_DOCS,
+         &quot;cache_control&quot;: {&quot;type&quot;: &quot;ephemeral&quot;}}
+    ]}
+]</code></pre>
+<p>Oznaka <code>cache_control</code> govori provajderu „sve do ovog mjesta može da se kešira“. Stavljanje vremenske oznake ispred te oznake znači da se sadržaj ispred keširanog bloka mijenja u svakom pozivu, pa se keš nikad ne poklopi. Rješenje je jednostavno: sve dinamičko — vremenske oznake, ID-jeve zahtjeva, kontekst specifičan za korisnika — premjestite iza keširanog, statičkog bloka, i pobrinite se da se sve unutar tog statičkog bloka (na primjer lista dostupnih alata) uvijek serijalizuje istim redoslijedom. Ništa od ovoga nije logička greška koju bi funkcionalni test uhvatio; model i dalje odgovara tačno u oba slučaja.</p>
+<h2 id="zamke-i-ograničenja">Zamke i ograničenja</h2>
+<p>Ovo nije zamjena za funkcionalno ili bezbjednosno testiranje, i nosi svoje zamke:</p>
+<ul><li><strong>Signali sa dosta šuma.</strong> Trošak po zahtjevu može da poraste iz dobrih razloga — više korisnika, duži legitimni odgovori, nova funkcionalnost kojoj treba više konteksta — pa provjeri troškova treba osnovna vrijednost (baseline) i razuman prag, a ne univerzalni alarm koji se oglasi na svaku izmjenu.</li><li><strong>Troškovi pravih poziva u CI-ju.</strong> Pokretanje testova AI funkcionalnosti nad pravim modelom na svakom pull requestu samo po sebi troši pravi novac, a timovi koji svake noći pokreću velike regresione testove nad pravim modelima mogu potrošiti više na testiranje nego što sama funkcionalnost košta u produkciji. Mjerenje tokena ne zahtijeva da svaki put pozovete pravi model; gdje god je moguće, bilježite broj tokena na manjem, reprezentativnom uzorku.</li><li><strong>Nema jasnog vlasnika.</strong> Troškovi se nalaze između inženjeringa, QA-a i finansija, i ako niko eksplicitno nije zadužen za pitanje „da li nas je ova izmjena poskupila“, ono propadne kroz pukotine čak i kada alati postoje.</li><li><strong>Ovo je nova disciplina, ne zrela.</strong> Alati za praćenje troškova na nivou tokena su još mladi i dosta se razlikuju od proizvođača do proizvođača, pa očekujte da ćete ono što napravite prilagođavati kako ekosistem sazrijeva.</li></ul>
+<h2 id="šta-dalje">Šta dalje</h2>
+<ol><li><strong>Dodajte provjeru broja tokena u svoj „zlatni“ skup testova.</strong> Pored provjere da fiksni skup test promptova daje odgovarajuću vrstu odgovora, zabilježite broj ulaznih i izlaznih tokena za svaki i oborite build ako je pokretanje primjetno iznad zabilježene osnovne vrijednosti — ista ideja kao test regresije performansi, samo mjereno u tokenima umjesto u milisekundama.</li><li><strong>Pratite stopu pogodaka keša, ne samo da keš postoji.</strong> Ako vaš provajder prijavljuje tokene pročitane iz keša nasuprot tokenima upisanim u keš, bilježite taj odnos po funkcionalnosti. Nagli pad inače zdrave stope pogodaka keša nakon deploya jedan je od najjasnijih ranih signala upravo greške opisane gore.</li><li><strong>Postavite tvrdu gornju granicu za agentske petlje.</strong> Pobrinite se da svaki agent ima eksplicitan maksimalan broj iteracija ili poziva alata, testirajte da se ograničenje zaista aktivira (a ne samo da je podešeno), i nepostavljenu ili „neograničenu“ granicu petlje tretirajte kao grešku, isto kao što biste tretirali nedostajući timeout.</li><li><strong>Pregledajte izmjene šablona prompta zbog pozicije keša.</strong> Kad god se promijeni sistemski prompt, lista alata ili struktura agenta, posebno provjerite da li je nešto dinamičko dodato ispred keširanog, statičkog bloka, i da li bi se nešto unutar tog bloka sada moglo serijalizovati drugačijim redoslijedom.</li></ol>
+<h2 id="izvori">Izvori</h2>
+<ul><li><a href="https://dev.to/speed_engineer/your-ai-agents-bill-tripled-overnight-the-prompt-cache-broke-not-the-model-32b2" target="_blank" rel="noopener noreferrer">DEV Community: Your AI Agent's Bill Tripled Overnight. The Prompt Cache Broke, Not the Model.</a></li><li><a href="https://www.getmaxim.ai/articles/how-to-monitor-llm-api-costs-in-production.md" target="_blank" rel="noopener noreferrer">Maxim AI: How to Monitor LLM API Costs in Production</a></li><li><a href="https://www.braintrust.dev/articles/what-is-llm-cost-management" target="_blank" rel="noopener noreferrer">Braintrust: What is LLM cost management?</a></li><li><a href="https://pypi.org/project/llmdoctor/" target="_blank" rel="noopener noreferrer">PyPI: llmdoctor — static cost-leak checks for LLM SDK calls</a></li><li><a href="https://forum.langchain.com/t/how-are-you-handling-runaway-agent-costs/3913" target="_blank" rel="noopener noreferrer">LangChain forum: How are you handling runaway agent costs?</a></li></ul></div>
+    </article>
+    <aside class="author-box card" aria-labelledby="author-box-h">
+      <img src="../../../assets/marko.jpg" alt="Marko Lošić" width="88" height="88" loading="lazy" decoding="async">
+      <div>
+        <span class="author-kicker">O autoru</span>
+        <h2 id="author-box-h"><a href="../../../#about" rel="author">Marko Lošić</a></h2>
+        <p class="role">QA inženjer · 6+ godina u testiranju</p>
+        <p class="bio">QA inženjer u Bravo System-u u Banjoj Luci, sa više od šest godina iskustva u ručnom i automatizovanom testiranju web i mobilnih aplikacija i ekstenzija za pregledač. Svakodnevno radi sa Playwright-om (C#), Maestro-om i Docker-om u CI-ju i testira lokalne LLM modele za analitiku proizvoda. Po struci profesor razredne nastave (Univerzitet u Banjoj Luci). Piše o onome što se pokazalo u stvarnim test suite-ovima i uvijek navodi izvore.</p>
+        <div class="author-links">
+          <a href="../../../#about">Više o meni</a>
+          <a href="https://www.linkedin.com/in/markolo%C5%A1i%C4%87/" target="_blank" rel="noopener me">LinkedIn</a>
+          <a href="https://github.com/MarkoLosic" target="_blank" rel="noopener me">GitHub</a>
+          <a href="https://www.xn--uiteljskidnevnik-s7b.online/o-meni" target="_blank" rel="noopener me">Učiteljski blog</a>
+        </div>
+      </div>
+    </aside>
+    <div class="post-end">
+      <button class="btn ghost" id="share" type="button">Kopiraj link</button>
+      <a class="btn primary" href="../../../#contact">Kontaktiraj me</a>
+    </div>
+    <section class="more-posts"><h2>Slični članci</h2><div class="post-grid">
+      <a class="post-card card glow" href="../structured-output-testing/"><div class="meta"><time datetime="2026-12-09" data-fmt="short">9. dec 2026.</time><span>·</span><span>6 min čitanja</span></div><h3>Testiranje strukturisanog AI izlaza: gdje JSON šeme tiho pucaju</h3><p>AI funkcije koje vraćaju podatke umjesto teksta nisu automatski tačne samo zato što su podaci uredno formatirani. Evo gdje ta pretpostavka puca i kako to testirati.</p></a>
+      <a class="post-card card glow" href="../testing-ai-guardrails-over-refusal-under-refusal/"><div class="meta"><time datetime="2026-12-16" data-fmt="short">16. dec 2026.</time><span>·</span><span>5 min čitanja</span></div><h3>Testiranje AI zaštitnih filtera: zašto je pogrešno blokiran zahtjev takođe bag</h3><p>Praktični vodič za testiranje AI bezbjednosnih filtera u oba smjera grešaka: nebezbjedan sadržaj koji prođe i bezbjedni zahtjevi koji budu pogrešno odbijeni.</p></a>
+      <a class="post-card card glow" href="../testing-ai-model-drift-vendor-updates/"><div class="meta"><time datetime="2026-12-02" data-fmt="short">2. dec 2026.</time><span>·</span><span>5 min čitanja</span></div><h3>Kad se tvoja AI funkcija pokvari, a ti ništa nisi mijenjao</h3><p>Zašto AI funkcije odjednom mogu da rade lošije iako niko nije dirao kod, i jednostavni načini da to uhvatiš prije korisnika.</p></a></div></section>
+  </main>
+  <footer class="footer wrap">
+    <span>© <span id="year">2026</span> Marko Lošić</span>
+    <a href="../../../#contact" data-i18n="contact_cta">Kontaktiraj me</a>
+    <button type="button" data-consent data-i18n="cookies">Postavke kolačića</button>
+    <a href="../../../" data-i18n="back_home">Nazad na početnu ↑</a>
+  </footer>
+  <script src="../../../js/consent.js" data-ga="G-TP2Z3K3Z94"></script>
+  <script src="../../../blog/common.js"></script>
+  <script src="../../../blog/post.js"></script>
+</body>
+</html>

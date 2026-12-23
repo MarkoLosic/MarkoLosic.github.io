@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" data-alt-url="../../sr/blog/ai-cost-regression-testing-token-spend/">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Testing for Cost Regressions: When an AI Feature Still Works, But Costs Ten Times More — Marko Lošić</title>
+  <meta name="description" content="AI features can get far more expensive without anyone touching the model or the prompt. Here's how to add cost regression checks to your QA process.">
+  <link rel="canonical" href="https://markolosic.github.io/blog/ai-cost-regression-testing-token-spend/">
+  <link rel="alternate" hreflang="en" href="https://markolosic.github.io/blog/ai-cost-regression-testing-token-spend/">
+  <link rel="alternate" hreflang="sr" href="https://markolosic.github.io/sr/blog/ai-cost-regression-testing-token-spend/">
+  <link rel="alternate" hreflang="x-default" href="https://markolosic.github.io/blog/ai-cost-regression-testing-token-spend/">
+  <meta name="author" content="Marko Lošić">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#07090d">
+  <meta property="og:site_name" content="Marko Lošić">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="sr_RS">
+  <meta property="og:title" content="Testing for Cost Regressions: When an AI Feature Still Works, But Costs Ten Times More — Marko Lošić">
+  <meta property="og:description" content="AI features can get far more expensive without anyone touching the model or the prompt. Here's how to add cost regression checks to your QA process.">
+  <meta property="og:url" content="https://markolosic.github.io/blog/ai-cost-regression-testing-token-spend/">
+  <meta property="og:image" content="https://markolosic.github.io/assets/blog/ai-cost-regression-testing-token-spend.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="675">
+  <meta property="og:image:alt" content="Testing for Cost Regressions: When an AI Feature Still Works, But Costs Ten Times More">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Testing for Cost Regressions: When an AI Feature Still Works, But Costs Ten Times More — Marko Lošić">
+  <meta name="twitter:description" content="AI features can get far more expensive without anyone touching the model or the prompt. Here's how to add cost regression checks to your QA process.">
+  <meta name="twitter:image" content="https://markolosic.github.io/assets/blog/ai-cost-regression-testing-token-spend.jpg">
+  <link rel="alternate" type="application/rss+xml" title="Marko Lošić — Blog" href="https://markolosic.github.io/rss.xml">
+  <link rel="alternate" type="text/markdown" title="Marko Lošić — LLMs.txt" href="https://markolosic.github.io/llms.txt">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","@id":"https://markolosic.github.io/blog/ai-cost-regression-testing-token-spend/#article","headline":"Testing for Cost Regressions: When an AI Feature Still Works, But Costs Ten Times More","description":"AI features can get far more expensive without anyone touching the model or the prompt. Here's how to add cost regression checks to your QA process.","image":"https://markolosic.github.io/assets/blog/ai-cost-regression-testing-token-spend.jpg","url":"https://markolosic.github.io/blog/ai-cost-regression-testing-token-spend/","inLanguage":"en","wordCount":1254,"articleSection":"ai-in-qa","mainEntityOfPage":{"@type":"WebPage","@id":"https://markolosic.github.io/blog/ai-cost-regression-testing-token-spend/"},"datePublished":"2026-12-23T09:00:00.000Z","dateModified":"2026-12-23T09:00:00.000Z","keywords":"ai-in-qa, llm-testing, test-automation, cost-monitoring","author":{"@type":"Person","@id":"https://markolosic.github.io/#person","name":"Marko Lošić","jobTitle":"QA Engineer","description":"QA Engineer at Bravo System in Banja Luka with 6+ years of manual and automated testing of web apps, mobile apps and browser extensions. Works daily with Playwright (C#), Maestro and Docker in CI, and tests local LLMs for product analytics. A primary school teacher by training (University of Banja Luka). Writes about what holds up in real test suites and always links the sources.","worksFor":{"@type":"Organization","name":"Bravo System"},"alumniOf":{"@type":"CollegeOrUniversity","name":"University of Banja Luka"},"url":"https://markolosic.github.io/","image":"https://markolosic.github.io/assets/marko.jpg","sameAs":["https://www.linkedin.com/in/markolo%C5%A1i%C4%87/","https://github.com/MarkoLosic","https://www.xn--uiteljskidnevnik-s7b.online/o-meni"]},"publisher":{"@type":"Person","@id":"https://markolosic.github.io/#person","name":"Marko Lošić","jobTitle":"QA Engineer","description":"QA Engineer at Bravo System in Banja Luka with 6+ years of manual and automated testing of web apps, mobile apps and browser extensions. Works daily with Playwright (C#), Maestro and Docker in CI, and tests local LLMs for product analytics. A primary school teacher by training (University of Banja Luka). Writes about what holds up in real test suites and always links the sources.","worksFor":{"@type":"Organization","name":"Bravo System"},"alumniOf":{"@type":"CollegeOrUniversity","name":"University of Banja Luka"},"url":"https://markolosic.github.io/","image":"https://markolosic.github.io/assets/marko.jpg","sameAs":["https://www.linkedin.com/in/markolo%C5%A1i%C4%87/","https://github.com/MarkoLosic","https://www.xn--uiteljskidnevnik-s7b.online/o-meni"]}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://markolosic.github.io/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://markolosic.github.io/blog/"},{"@type":"ListItem","position":3,"name":"Testing for Cost Regressions: When an AI Feature Still Works, But Costs Ten Times More","item":"https://markolosic.github.io/blog/ai-cost-regression-testing-token-spend/"}]}]}</script>
+  <meta property="article:published_time" content="2026-12-23T09:00:00.000Z">
+  <meta property="article:modified_time" content="2026-12-23T09:00:00.000Z">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 13 13' shape-rendering='crispEdges'%3E%3Crect width='13' height='13' rx='3' fill='%2307090d'/%3E%3Cpath d='M10 3h1v1h-1zM9 4h2v1h-2zM2 5h1v1h-1zM8 5h2v1h-2zM2 6h2v1h-2zM7 6h2v1h-2zM3 7h2v1h-2zM6 7h2v1h-2zM4 8h3v1h-3zM5 9h1v1h-1z' fill='%23ffe600'/%3E%3C/svg%3E">
+  <link rel="preload" href="../../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../assets/fonts.css">
+  <link rel="stylesheet" href="../../styles.css">
+  <link rel="stylesheet" href="../../blog/blog.css">
+  <script>
+    try {
+      var t = localStorage.getItem('theme');
+      if (!t) t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+      document.documentElement.dataset.theme = t;
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  <div class="progress" id="progress" aria-hidden="true"></div>
+  <div class="bg-glow" aria-hidden="true"><span></span><span></span></div>
+
+  <header class="nav" id="nav">
+    <a class="brand" href="../../" aria-label="Marko Lošić — home">
+      <span class="brand-mark"><svg class="px" viewBox="0 0 9 9" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M8 1h1v1h-1zM7 2h2v1h-2zM0 3h1v1h-1zM6 3h2v1h-2zM0 4h2v1h-2zM5 4h2v1h-2zM1 5h2v1h-2zM4 5h2v1h-2zM2 6h3v1h-3zM3 7h1v1h-1z"/></svg></span>
+      <span class="brand-name">Marko&nbsp;Lošić</span>
+    </a>
+    <nav class="links" id="links" aria-label="Primary">
+      <a href="../../#top" data-i18n="nav_about">About</a>
+      <a href="../../#skills" data-i18n="nav_skills">Skills</a>
+      <a href="../../#ai" data-i18n="nav_ai">AI</a>
+      <a href="../../#experience" data-i18n="nav_exp">Experience</a>
+      <a href="../../#education" data-i18n="nav_edu">Education</a>
+      <a href="../../blog/" class="active" data-i18n="nav_blog">Blog</a>
+      <a href="../../#contact" data-i18n="nav_contact">Contact</a>
+    </nav>
+    <div class="tools">
+      <button class="pill-btn" id="lang" type="button" aria-label="Switch language">
+        <span data-lang-label="en">EN</span><span class="sep">/</span><span data-lang-label="sr">SR</span>
+      </button>
+      <button class="icon-btn" id="theme" type="button" aria-label="Toggle light / dark theme">
+        <svg class="px i-moon" viewBox="0 0 9 9" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M3 0h4v1h-4zM2 1h2v1h-2zM1 2h2v1h-2zM1 3h2v1h-2zM1 4h2v1h-2zM1 5h2v1h-2zM8 5h1v1h-1zM2 6h2v1h-2zM7 6h2v1h-2zM3 7h5v1h-5z"/></svg>
+        <svg class="px i-sun" viewBox="0 0 9 9" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M4 0h1v1h-1zM1 1h1v1h-1zM7 1h1v1h-1zM3 2h3v1h-3zM2 3h5v1h-5zM0 4h1v1h-1zM2 4h5v1h-5zM8 4h1v1h-1zM2 5h5v1h-5zM3 6h3v1h-3zM1 7h1v1h-1zM7 7h1v1h-1zM4 8h1v1h-1z"/></svg>
+      </button>
+      <button class="icon-btn menu-btn" id="menu" type="button" aria-label="Menu" aria-expanded="false">
+        <svg class="px" viewBox="0 0 9 9" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M0 1h9v1h-9zM0 4h9v1h-9zM0 7h9v1h-9z"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main class="wrap post-wrap">
+    <a class="back" href="../"><svg class="px" viewBox="0 0 9 9" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M3 1h1v1h-1zM2 2h1v1h-1zM1 3h1v1h-1zM0 4h9v1h-9zM1 5h1v1h-1zM2 6h1v1h-1zM3 7h1v1h-1z"/></svg> <span data-i18n="all_posts">All posts</span></a>
+    <article>
+      <header class="post-head">
+        <div class="meta"><time datetime="2026-12-23" data-fmt="long">23 December 2026</time><span>·</span><span>6 <span data-i18n="min_read">min read</span></span></div>
+        <h1 data-title-sr="Testiranje regresija u troškovima: kada AI funkcionalnost i dalje radi, ali košta deset puta više">Testing for Cost Regressions: When an AI Feature Still Works, But Costs Ten Times More</h1>
+        <p class="lead" data-excerpt-sr="AI funkcionalnosti mogu postati mnogo skuplje, a da niko ne dira ni model ni prompt. Evo kako da provjere regresija u troškovima uvedete u svoj QA proces.">AI features can get far more expensive without anyone touching the model or the prompt. Here's how to add cost regression checks to your QA process.</p>
+        <div class="byline"><img src="../../assets/marko.jpg" alt="Marko Lošić" width="44" height="44" loading="lazy" decoding="async"><div><span class="by"><span data-i18n="by">By</span> <a href="../../#about" rel="author">Marko Lošić</a></span><span class="role" data-i18n="author_role">QA Engineer · 6+ years in testing</span></div></div>
+        <div class="tags"><span>ai-in-qa</span><span>llm-testing</span><span>test-automation</span><span>cost-monitoring</span></div>
+      </header>
+      <div class="prose"><p>A team ships a small, unrelated change to an AI feature — a new log line, a reordered list of tools, a timestamp added to the system prompt &quot;for debugging.&quot; Every test passes. The feature answers exactly as before. Then the next invoice arrives, and the bill for that feature has tripled. Nobody changed the model or the prompt's meaning. The feature still works — it just quietly got far more expensive to run, and nothing in the test suite was built to notice.</p>
+<p>This is a cost regression: a change that doesn't break functionality but breaks the economics of a feature. It's a blind spot most QA processes don't cover, because &quot;does it still answer correctly&quot; and &quot;does it still cost what we expect&quot; are different questions, and only the first one usually has a test.</p>
+<p><img src="../../assets/blog/ai-cost-regression-testing-token-spend.jpg" alt="Illustration titled &quot;Testing for Cost Regressions: When an AI Feature Still Works, But Costs Ten Times More&quot;. On the left, a green screen shows &quot;Functional tests: 100% passed&quot; with a friendly robot labeled &quot;AI feature: working&quot;. In the middle, a code panel flags &quot;Cache miss!&quot; next to a &quot;Timestamp before cache marker&quot; comment, a gauge shows tokens jumping from 1,800 to 18,000, and a CI/CD pipeline reports &quot;Token count assertion failed&quot;. On the right, a red screen shows a soaring cost chart labeled &quot;Token cost: 10x spend!&quot; with &quot;Cost regression detected&quot; warnings, while a developer at a desk holds a tablet that still says &quot;Pass&quot;" width="1200" height="675" fetchpriority="high" decoding="async"></p>
+<h2 id="why-ai-features-get-silently-more-expensive">Why AI features get silently more expensive</h2>
+<p>Most AI-powered features are billed per token — a token is roughly a chunk of a word, and providers charge per thousand or million tokens sent in (input) and generated back (output). Two mechanisms make that bill far more volatile than most teams expect.</p>
+<p><strong>Prompt caching.</strong> Providers let you reuse an identical block of text — typically a long, unchanging system prompt or set of tool definitions — across calls at a steep discount, often around a tenth of the normal input price. The catch is that the discount only applies if that block is byte-for-byte identical, in the same position, every single call. Insert one dynamic value before it — a timestamp, a request ID, a list of tools serialized in a different order because it came from an unordered set or dictionary — and the match breaks. The provider re-processes and fully bills the whole block, every time, with no error or warning. One widely shared account from a team running an agent described exactly this: a routine-looking commit added a current-timestamp line above an 18,000-token block of static tool schemas and documentation, and the bill tripled between one deploy and the next with no change in behavior.</p>
+<p><strong>Runaway agent loops.</strong> When an AI feature is built as an agent that calls tools, reasons, and calls more tools in a loop, a missing or misconfigured stop condition (an iteration limit left unset, say) means the agent keeps calling itself until some other limit stops it. Each iteration resends the growing conversation history, so cost grows with every pass until a single stuck session can cost many times a normal one.</p>
+<p>Both bugs share the same shape: the feature's output looks fine in a spot check, so they pass ordinary QA, and only show up later as a number on a bill.</p>
+<h2 id="a-concrete-example-a-cache-breaking-diff">A concrete example: a cache-breaking diff</h2>
+<p>Here's a simplified version of the kind of change that causes this, using an Anthropic-style prompt with a cache marker:</p>
+<pre><code class="lang-python"># Before: static block is cacheable
+messages = [
+    {&quot;role&quot;: &quot;system&quot;, &quot;content&quot;: [
+        {&quot;type&quot;: &quot;text&quot;, &quot;text&quot;: TOOL_SCHEMAS_AND_DOCS,
+         &quot;cache_control&quot;: {&quot;type&quot;: &quot;ephemeral&quot;}}
+    ]}
+]
+
+# After: looks harmless, breaks the cache
+messages = [
+    {&quot;role&quot;: &quot;system&quot;, &quot;content&quot;: [
+        {&quot;type&quot;: &quot;text&quot;, &quot;text&quot;: f&quot;Current time: {now()}\n&quot;},
+        {&quot;type&quot;: &quot;text&quot;, &quot;text&quot;: TOOL_SCHEMAS_AND_DOCS,
+         &quot;cache_control&quot;: {&quot;type&quot;: &quot;ephemeral&quot;}}
+    ]}
+]</code></pre>
+<p>The <code>cache_control</code> marker tells the provider &quot;everything up to here can be cached.&quot; Caching works on the exact prefix up to that marker, so putting a timestamp in front of it changes the prefix on every call, and the cache never matches. The fix is just to move anything dynamic — timestamps, request IDs, user-specific context — after the cached, static block, and to make sure anything inside that static block (like a list of available tools) is always serialized in the same order. Nothing here is a logic bug a functional test would catch; the model still answers correctly either way.</p>
+<h2 id="pitfalls-and-limits">Pitfalls and limits</h2>
+<p>This isn't a replacement for functional or safety testing, and it comes with its own traps:</p>
+<ul><li><strong>Noisy signals.</strong> Cost per request can rise for good reasons — more users, longer legitimate answers, a new feature that needs more context — so a cost check needs a baseline and a reasonable threshold, not a one-size-fits-all alarm that fires on every change.</li><li><strong>Live-call costs in CI.</strong> Running your AI feature's test suite against the real model on every pull request burns real money on its own, and teams running large nightly regression suites against live models can spend more on testing than the feature itself costs in production. Measuring tokens doesn't require hitting the live model every time; where possible, record token counts from a smaller, representative sample instead.</li><li><strong>No single owner.</strong> Cost sits between engineering, QA, and finance, and if nobody explicitly owns &quot;did this change make us more expensive,&quot; the question falls through the cracks even when the tooling exists.</li><li><strong>It's a new discipline, not a mature one.</strong> Token-level cost observability tools are still young and vary a lot between vendors, so expect to adapt whatever you build as the ecosystem matures.</li></ul>
+<h2 id="what-to-do-next">What to do next</h2>
+<ol><li><strong>Add a token-count assertion to your golden test set.</strong> Alongside checking that a fixed set of test prompts produces the right kind of answer, record the input and output token counts for each and fail the build if a run comes in meaningfully above the recorded baseline — the same idea as a performance regression test, just measured in tokens instead of milliseconds.</li><li><strong>Check cache hit rate, not just the cache's existence.</strong> If your provider reports cache-read versus cache-write tokens, log that ratio per feature. A healthy cache hit rate dropping sharply after a deploy is one of the clearest early signals of exactly the bug described above.</li><li><strong>Put a hard ceiling on agent loops.</strong> Make sure every agent has an explicit maximum number of iterations or tool calls, test that the limit actually triggers (not just that it's configured), and treat an unset or &quot;unlimited&quot; loop bound as a bug, the same way you'd treat a missing timeout.</li><li><strong>Review prompt-template diffs for cache placement.</strong> When any system prompt, tool list, or agent scaffold changes, specifically check whether something dynamic got added before a cached, static block, and whether anything inside that block could now serialize in a different order.</li></ol>
+<h2 id="sources">Sources</h2>
+<ul><li><a href="https://dev.to/speed_engineer/your-ai-agents-bill-tripled-overnight-the-prompt-cache-broke-not-the-model-32b2" target="_blank" rel="noopener noreferrer">DEV Community: Your AI Agent's Bill Tripled Overnight. The Prompt Cache Broke, Not the Model.</a></li><li><a href="https://www.getmaxim.ai/articles/how-to-monitor-llm-api-costs-in-production.md" target="_blank" rel="noopener noreferrer">Maxim AI: How to Monitor LLM API Costs in Production</a></li><li><a href="https://www.braintrust.dev/articles/what-is-llm-cost-management" target="_blank" rel="noopener noreferrer">Braintrust: What is LLM cost management?</a></li><li><a href="https://pypi.org/project/llmdoctor/" target="_blank" rel="noopener noreferrer">PyPI: llmdoctor — static cost-leak checks for LLM SDK calls</a></li><li><a href="https://forum.langchain.com/t/how-are-you-handling-runaway-agent-costs/3913" target="_blank" rel="noopener noreferrer">LangChain forum: How are you handling runaway agent costs?</a></li></ul></div>
+      <template id="prose-sr"><p>Tim objavi malu, nepovezanu izmjenu na AI funkcionalnosti — novu liniju u logu, drugačiji redoslijed liste alata, vremensku oznaku dodatu u sistemski prompt „radi debagovanja“. Svi testovi prolaze. Funkcionalnost odgovara tačno kao i prije. Onda stigne sljedeći račun, a trošak za tu funkcionalnost se utrostručio. Niko nije mijenjao model niti smisao prompta. Funkcionalnost i dalje radi — samo je tiho postala mnogo skuplja za pokretanje, a ništa u testovima nije napravljeno da to primijeti.</p>
+<p>To je regresija u troškovima: izmjena koja ne kvari funkcionalnost, ali kvari ekonomiju te funkcionalnosti. To je slijepa tačka koju većina QA procesa ne pokriva, jer su „da li i dalje odgovara tačno“ i „da li i dalje košta koliko očekujemo“ različita pitanja, a test obično postoji samo za prvo.</p>
+<p><img src="../../assets/blog/ai-cost-regression-testing-token-spend.jpg" alt="Ilustracija sa naslovom „Testing for Cost Regressions: When an AI Feature Still Works, But Costs Ten Times More“. Lijevo, zeleni ekran prikazuje „Functional tests: 100% passed“ i prijateljskog robota sa natpisom „AI feature: working“. U sredini, panel sa kodom označava „Cache miss!“ pored komentara „Timestamp before cache marker“, mjerač pokazuje skok tokena sa 1.800 na 18.000, a CI/CD pipeline javlja „Token count assertion failed“. Desno, crveni ekran prikazuje grafikon troškova koji naglo raste, sa natpisom „Token cost: 10x spend!“ i upozorenjima „Cost regression detected“, dok programer za stolom drži tablet na kojem i dalje piše „Pass“" width="1200" height="675" fetchpriority="high" decoding="async"></p>
+<h2 id="zašto-ai-funkcionalnosti-tiho-poskupljuju">Zašto AI funkcionalnosti tiho poskupljuju</h2>
+<p>Većina AI funkcionalnosti naplaćuje se po tokenu — token je otprilike dio riječi, a provajderi naplaćuju po hiljadu ili milion tokena poslatih (ulaz) i generisanih nazad (izlaz). Dva mehanizma čine taj račun mnogo nestabilnijim nego što većina timova očekuje.</p>
+<p><strong>Keširanje prompta.</strong> Provajderi omogućavaju da se identičan blok teksta — obično dugačak, nepromjenljiv sistemski prompt ili skup definicija alata — ponovo koristi između poziva uz veliki popust, često oko desetine uobičajene cijene ulaza. Kvaka je u tome što popust važi samo ako je taj blok identičan bajt po bajt, na istoj poziciji, u svakom pojedinačnom pozivu. Ubacite jednu dinamičku vrijednost ispred njega — vremensku oznaku, ID zahtjeva, listu alata serijalizovanu drugačijim redoslijedom jer je došla iz neuređenog skupa ili rječnika — i poklapanje se gubi. Provajder ponovo obrađuje i punom cijenom naplaćuje cijeli blok, svaki put, bez greške ili upozorenja. Jedan često dijeljen opis tima koji pokreće agenta opisuje upravo ovo: commit koji je izgledao rutinski dodao je liniju sa trenutnim vremenom iznad bloka od 18.000 tokena sa statičkim šemama alata i dokumentacijom, i račun se utrostručio između jednog i sljedećeg deploya, bez ikakve promjene u ponašanju.</p>
+<p><strong>Agentske petlje koje se otmu kontroli.</strong> Kada je AI funkcionalnost napravljena kao agent koji poziva alate, rezonuje i u petlji poziva još alata, nedostajući ili pogrešno podešen uslov zaustavljanja (recimo, nepostavljeno ograničenje broja iteracija) znači da agent nastavlja da poziva sam sebe dok ga neko drugo ograničenje ne zaustavi. Svaka iteracija ponovo šalje sve dužu istoriju razgovora, pa trošak raste sa svakim prolazom, sve dok jedna zaglavljena sesija ne košta višestruko više od normalne.</p>
+<p>Obje greške imaju isti oblik: izlaz funkcionalnosti izgleda u redu pri nasumičnoj provjeri, pa prolaze uobičajeni QA, a pojave se tek kasnije kao broj na računu.</p>
+<h2 id="konkretan-primjer-diff-koji-kvari-keš">Konkretan primjer: diff koji kvari keš</h2>
+<p>Evo pojednostavljene verzije izmjene koja ovo izaziva, u stilu Anthropic prompta sa oznakom za keš:</p>
+<pre><code class="lang-python"># Before: static block is cacheable
+messages = [
+    {&quot;role&quot;: &quot;system&quot;, &quot;content&quot;: [
+        {&quot;type&quot;: &quot;text&quot;, &quot;text&quot;: TOOL_SCHEMAS_AND_DOCS,
+         &quot;cache_control&quot;: {&quot;type&quot;: &quot;ephemeral&quot;}}
+    ]}
+]
+
+# After: looks harmless, breaks the cache
+messages = [
+    {&quot;role&quot;: &quot;system&quot;, &quot;content&quot;: [
+        {&quot;type&quot;: &quot;text&quot;, &quot;text&quot;: f&quot;Current time: {now()}\n&quot;},
+        {&quot;type&quot;: &quot;text&quot;, &quot;text&quot;: TOOL_SCHEMAS_AND_DOCS,
+         &quot;cache_control&quot;: {&quot;type&quot;: &quot;ephemeral&quot;}}
+    ]}
+]</code></pre>
+<p>Oznaka <code>cache_control</code> govori provajderu „sve do ovog mjesta može da se kešira“. Stavljanje vremenske oznake ispred te oznake znači da se sadržaj ispred keširanog bloka mijenja u svakom pozivu, pa se keš nikad ne poklopi. Rješenje je jednostavno: sve dinamičko — vremenske oznake, ID-jeve zahtjeva, kontekst specifičan za korisnika — premjestite iza keširanog, statičkog bloka, i pobrinite se da se sve unutar tog statičkog bloka (na primjer lista dostupnih alata) uvijek serijalizuje istim redoslijedom. Ništa od ovoga nije logička greška koju bi funkcionalni test uhvatio; model i dalje odgovara tačno u oba slučaja.</p>
+<h2 id="zamke-i-ograničenja">Zamke i ograničenja</h2>
+<p>Ovo nije zamjena za funkcionalno ili bezbjednosno testiranje, i nosi svoje zamke:</p>
+<ul><li><strong>Signali sa dosta šuma.</strong> Trošak po zahtjevu može da poraste iz dobrih razloga — više korisnika, duži legitimni odgovori, nova funkcionalnost kojoj treba više konteksta — pa provjeri troškova treba osnovna vrijednost (baseline) i razuman prag, a ne univerzalni alarm koji se oglasi na svaku izmjenu.</li><li><strong>Troškovi pravih poziva u CI-ju.</strong> Pokretanje testova AI funkcionalnosti nad pravim modelom na svakom pull requestu samo po sebi troši pravi novac, a timovi koji svake noći pokreću velike regresione testove nad pravim modelima mogu potrošiti više na testiranje nego što sama funkcionalnost košta u produkciji. Mjerenje tokena ne zahtijeva da svaki put pozovete pravi model; gdje god je moguće, bilježite broj tokena na manjem, reprezentativnom uzorku.</li><li><strong>Nema jasnog vlasnika.</strong> Troškovi se nalaze između inženjeringa, QA-a i finansija, i ako niko eksplicitno nije zadužen za pitanje „da li nas je ova izmjena poskupila“, ono propadne kroz pukotine čak i kada alati postoje.</li><li><strong>Ovo je nova disciplina, ne zrela.</strong> Alati za praćenje troškova na nivou tokena su još mladi i dosta se razlikuju od proizvođača do proizvođača, pa očekujte da ćete ono što napravite prilagođavati kako ekosistem sazrijeva.</li></ul>
+<h2 id="šta-dalje">Šta dalje</h2>
+<ol><li><strong>Dodajte provjeru broja tokena u svoj „zlatni“ skup testova.</strong> Pored provjere da fiksni skup test promptova daje odgovarajuću vrstu odgovora, zabilježite broj ulaznih i izlaznih tokena za svaki i oborite build ako je pokretanje primjetno iznad zabilježene osnovne vrijednosti — ista ideja kao test regresije performansi, samo mjereno u tokenima umjesto u milisekundama.</li><li><strong>Pratite stopu pogodaka keša, ne samo da keš postoji.</strong> Ako vaš provajder prijavljuje tokene pročitane iz keša nasuprot tokenima upisanim u keš, bilježite taj odnos po funkcionalnosti. Nagli pad inače zdrave stope pogodaka keša nakon deploya jedan je od najjasnijih ranih signala upravo greške opisane gore.</li><li><strong>Postavite tvrdu gornju granicu za agentske petlje.</strong> Pobrinite se da svaki agent ima eksplicitan maksimalan broj iteracija ili poziva alata, testirajte da se ograničenje zaista aktivira (a ne samo da je podešeno), i nepostavljenu ili „neograničenu“ granicu petlje tretirajte kao grešku, isto kao što biste tretirali nedostajući timeout.</li><li><strong>Pregledajte izmjene šablona prompta zbog pozicije keša.</strong> Kad god se promijeni sistemski prompt, lista alata ili struktura agenta, posebno provjerite da li je nešto dinamičko dodato ispred keširanog, statičkog bloka, i da li bi se nešto unutar tog bloka sada moglo serijalizovati drugačijim redoslijedom.</li></ol>
+<h2 id="izvori">Izvori</h2>
+<ul><li><a href="https://dev.to/speed_engineer/your-ai-agents-bill-tripled-overnight-the-prompt-cache-broke-not-the-model-32b2" target="_blank" rel="noopener noreferrer">DEV Community: Your AI Agent's Bill Tripled Overnight. The Prompt Cache Broke, Not the Model.</a></li><li><a href="https://www.getmaxim.ai/articles/how-to-monitor-llm-api-costs-in-production.md" target="_blank" rel="noopener noreferrer">Maxim AI: How to Monitor LLM API Costs in Production</a></li><li><a href="https://www.braintrust.dev/articles/what-is-llm-cost-management" target="_blank" rel="noopener noreferrer">Braintrust: What is LLM cost management?</a></li><li><a href="https://pypi.org/project/llmdoctor/" target="_blank" rel="noopener noreferrer">PyPI: llmdoctor — static cost-leak checks for LLM SDK calls</a></li><li><a href="https://forum.langchain.com/t/how-are-you-handling-runaway-agent-costs/3913" target="_blank" rel="noopener noreferrer">LangChain forum: How are you handling runaway agent costs?</a></li></ul></template>
+    </article>
+    <aside class="author-box card" aria-labelledby="author-box-h">
+      <img src="../../assets/marko.jpg" alt="Marko Lošić" width="88" height="88" loading="lazy" decoding="async">
+      <div>
+        <span class="author-kicker"><span data-i18n="about_author">About the author</span></span>
+        <h2 id="author-box-h"><a href="../../#about" rel="author">Marko Lošić</a></h2>
+        <p class="role"><span data-i18n="author_role">QA Engineer · 6+ years in testing</span></p>
+        <p class="bio"><span data-i18n="author_bio">QA Engineer at Bravo System in Banja Luka with 6+ years of manual and automated testing of web apps, mobile apps and browser extensions. Works daily with Playwright (C#), Maestro and Docker in CI, and tests local LLMs for product analytics. A primary school teacher by training (University of Banja Luka). Writes about what holds up in real test suites and always links the sources.</span></p>
+        <div class="author-links">
+          <a href="../../#about"><span data-i18n="more_about">More about me</span></a>
+          <a href="https://www.linkedin.com/in/markolo%C5%A1i%C4%87/" target="_blank" rel="noopener me">LinkedIn</a>
+          <a href="https://github.com/MarkoLosic" target="_blank" rel="noopener me">GitHub</a>
+          <a href="https://www.xn--uiteljskidnevnik-s7b.online/o-meni" target="_blank" rel="noopener me"><span data-i18n="teaching_blog">Teaching blog</span></a>
+        </div>
+      </div>
+    </aside>
+    <div class="post-end">
+      <button class="btn ghost" id="share" type="button" data-i18n="copy_link">Copy link</button>
+      <a class="btn primary" href="../../#contact" data-i18n="contact_cta">Get in touch</a>
+    </div>
+    <section class="more-posts"><h2 data-i18n="more_posts">Related posts</h2><div class="post-grid">
+      <a class="post-card card glow" href="../structured-output-testing/" data-title-sr="Testiranje strukturisanog AI izlaza: gdje JSON šeme tiho pucaju" data-excerpt-sr="AI funkcije koje vraćaju podatke umjesto teksta nisu automatski tačne samo zato što su podaci uredno formatirani. Evo gdje ta pretpostavka puca i kako to testirati."><div class="meta"><time datetime="2026-12-09" data-fmt="short">9 Dec 2026</time><span>·</span><span>6 <span data-i18n="min_read">min read</span></span></div><h3>Testing Structured AI Output: Where JSON Schemas Quietly Break</h3><p>AI features that return data instead of text aren't automatically correct just because the data is well-formed. Here's where that assumption breaks, and how to test for it.</p></a>
+      <a class="post-card card glow" href="../testing-ai-guardrails-over-refusal-under-refusal/" data-title-sr="Testiranje AI zaštitnih filtera: zašto je pogrešno blokiran zahtjev takođe bag" data-excerpt-sr="Praktični vodič za testiranje AI bezbjednosnih filtera u oba smjera grešaka: nebezbjedan sadržaj koji prođe i bezbjedni zahtjevi koji budu pogrešno odbijeni."><div class="meta"><time datetime="2026-12-16" data-fmt="short">16 Dec 2026</time><span>·</span><span>6 <span data-i18n="min_read">min read</span></span></div><h3>Testing AI Guardrails: Why a Wrongly Blocked Request Is a Bug Too</h3><p>A practical guide to testing AI safety filters for both failure directions: unsafe content that slips through, and safe requests that get wrongly refused.</p></a>
+      <a class="post-card card glow" href="../testing-ai-model-drift-vendor-updates/" data-title-sr="Kad se tvoja AI funkcija pokvari, a ti ništa nisi mijenjao" data-excerpt-sr="Zašto AI funkcije odjednom mogu da rade lošije iako niko nije dirao kod, i jednostavni načini da to uhvatiš prije korisnika."><div class="meta"><time datetime="2026-12-02" data-fmt="short">2 Dec 2026</time><span>·</span><span>5 <span data-i18n="min_read">min read</span></span></div><h3>When Your AI Feature Breaks and You Didn't Change Anything</h3><p>Why AI-powered features can suddenly behave worse even when nobody touched the code, and simple ways to catch it before users do.</p></a></div></section>
+  </main>
+  <footer class="footer wrap">
+    <span>© <span id="year">2026</span> Marko Lošić</span>
+    <a href="../../#contact" data-i18n="contact_cta">Get in touch</a>
+    <button type="button" data-consent data-i18n="cookies">Cookie settings</button>
+    <a href="../../" data-i18n="back_home">Back to home ↑</a>
+  </footer>
+  <script src="../../js/consent.js" data-ga="G-TP2Z3K3Z94"></script>
+  <script src="../../blog/common.js"></script>
+  <script src="../post.js"></script>
+</body>
+</html>

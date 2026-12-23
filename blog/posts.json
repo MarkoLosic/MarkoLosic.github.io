@@ -1,5 +1,20 @@
 [
   {
+    "slug": "ai-cost-regression-testing-token-spend",
+    "title": "Testing for Cost Regressions: When an AI Feature Still Works, But Costs Ten Times More",
+    "titleSr": "Testiranje regresija u troškovima: kada AI funkcionalnost i dalje radi, ali košta deset puta više",
+    "excerpt": "AI features can get far more expensive without anyone touching the model or the prompt. Here's how to add cost regression checks to your QA process.",
+    "excerptSr": "AI funkcionalnosti mogu postati mnogo skuplje, a da niko ne dira ni model ni prompt. Evo kako da provjere regresija u troškovima uvedete u svoj QA proces.",
+    "tags": [
+      "ai-in-qa",
+      "llm-testing",
+      "test-automation",
+      "cost-monitoring"
+    ],
+    "date": "2026-12-23",
+    "readingTime": 6
+  },
+  {
     "slug": "bdd-gherkin-given-when-then-practical-guide",
     "title": "Behavior-Driven Development: Where Given/When/Then Earns Its Keep, and Where It Becomes Ceremony",
     "titleSr": "Behavior-Driven Development: gdje Given/When/Then zaista donosi korist, a gdje postaje puki ritual",

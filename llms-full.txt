@@ -14,7 +14,14 @@
 - Blog (SR): https://markolosic.github.io/sr/blog/
 - RSS: https://markolosic.github.io/rss.xml
 
-## All Blog Articles (58)
+## All Blog Articles (59)
+
+### Testing for Cost Regressions: When an AI Feature Still Works, But Costs Ten Times More
+- URL (EN): https://markolosic.github.io/blog/ai-cost-regression-testing-token-spend/
+- URL (SR): https://markolosic.github.io/sr/blog/ai-cost-regression-testing-token-spend/
+- Date: 2026-12-23
+- Tags: ai-in-qa, llm-testing, test-automation, cost-monitoring
+- Summary: AI features can get far more expensive without anyone touching the model or the prompt. Here's how to add cost regression checks to your QA process.
 
 ### Behavior-Driven Development: Where Given/When/Then Earns Its Keep, and Where It Becomes Ceremony
 - URL (EN): https://markolosic.github.io/blog/bdd-gherkin-given-when-then-practical-guide/
