@@ -14,7 +14,14 @@
 - Blog (SR): https://markolosic.github.io/sr/blog/
 - RSS: https://markolosic.github.io/rss.xml
 
-## All Blog Articles (59)
+## All Blog Articles (60)
+
+### Testcontainers: What Real Dependencies in Your Test Suite Actually Buy You, and What They Cost in CI
+- URL (EN): https://markolosic.github.io/blog/testcontainers-integration-testing/
+- URL (SR): https://markolosic.github.io/sr/blog/testcontainers-integration-testing/
+- Date: 2026-12-28
+- Tags: qa, test-automation, testcontainers, integration-testing, ci-cd
+- Summary: A practical look at using Testcontainers to run integration tests against real databases and queues, and the CI pitfalls that come with it.
 
 ### Testing for Cost Regressions: When an AI Feature Still Works, But Costs Ten Times More
 - URL (EN): https://markolosic.github.io/blog/ai-cost-regression-testing-token-spend/

@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" data-alt-url="../../sr/blog/testcontainers-integration-testing/">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Testcontainers: What Real Dependencies in Your Test Suite Actually Buy You, and What They Cost in CI — Marko Lošić</title>
+  <meta name="description" content="A practical look at using Testcontainers to run integration tests against real databases and queues, and the CI pitfalls that come with it.">
+  <link rel="canonical" href="https://markolosic.github.io/blog/testcontainers-integration-testing/">
+  <link rel="alternate" hreflang="en" href="https://markolosic.github.io/blog/testcontainers-integration-testing/">
+  <link rel="alternate" hreflang="sr" href="https://markolosic.github.io/sr/blog/testcontainers-integration-testing/">
+  <link rel="alternate" hreflang="x-default" href="https://markolosic.github.io/blog/testcontainers-integration-testing/">
+  <meta name="author" content="Marko Lošić">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#07090d">
+  <meta property="og:site_name" content="Marko Lošić">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="sr_RS">
+  <meta property="og:title" content="Testcontainers: What Real Dependencies in Your Test Suite Actually Buy You, and What They Cost in CI — Marko Lošić">
+  <meta property="og:description" content="A practical look at using Testcontainers to run integration tests against real databases and queues, and the CI pitfalls that come with it.">
+  <meta property="og:url" content="https://markolosic.github.io/blog/testcontainers-integration-testing/">
+  <meta property="og:image" content="https://markolosic.github.io/assets/blog/testcontainers-integration-testing.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="675">
+  <meta property="og:image:alt" content="Testcontainers: What Real Dependencies in Your Test Suite Actually Buy You, and What They Cost in CI">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Testcontainers: What Real Dependencies in Your Test Suite Actually Buy You, and What They Cost in CI — Marko Lošić">
+  <meta name="twitter:description" content="A practical look at using Testcontainers to run integration tests against real databases and queues, and the CI pitfalls that come with it.">
+  <meta name="twitter:image" content="https://markolosic.github.io/assets/blog/testcontainers-integration-testing.jpg">
+  <link rel="alternate" type="application/rss+xml" title="Marko Lošić — Blog" href="https://markolosic.github.io/rss.xml">
+  <link rel="alternate" type="text/markdown" title="Marko Lošić — LLMs.txt" href="https://markolosic.github.io/llms.txt">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","@id":"https://markolosic.github.io/blog/testcontainers-integration-testing/#article","headline":"Testcontainers: What Real Dependencies in Your Test Suite Actually Buy You, and What They Cost in CI","description":"A practical look at using Testcontainers to run integration tests against real databases and queues, and the CI pitfalls that come with it.","image":"https://markolosic.github.io/assets/blog/testcontainers-integration-testing.jpg","url":"https://markolosic.github.io/blog/testcontainers-integration-testing/","inLanguage":"en","wordCount":1145,"articleSection":"test-automation","mainEntityOfPage":{"@type":"WebPage","@id":"https://markolosic.github.io/blog/testcontainers-integration-testing/"},"datePublished":"2026-12-28T09:00:00.000Z","dateModified":"2026-12-28T09:00:00.000Z","keywords":"qa, test-automation, testcontainers, integration-testing, ci-cd","author":{"@type":"Person","@id":"https://markolosic.github.io/#person","name":"Marko Lošić","jobTitle":"QA Engineer","description":"QA Engineer at Bravo System in Banja Luka with 6+ years of manual and automated testing of web apps, mobile apps and browser extensions. Works daily with Playwright (C#), Maestro and Docker in CI, and tests local LLMs for product analytics. A primary school teacher by training (University of Banja Luka). Writes about what holds up in real test suites and always links the sources.","worksFor":{"@type":"Organization","name":"Bravo System"},"alumniOf":{"@type":"CollegeOrUniversity","name":"University of Banja Luka"},"url":"https://markolosic.github.io/","image":"https://markolosic.github.io/assets/marko.jpg","sameAs":["https://www.linkedin.com/in/markolo%C5%A1i%C4%87/","https://github.com/MarkoLosic","https://www.xn--uiteljskidnevnik-s7b.online/o-meni"]},"publisher":{"@type":"Person","@id":"https://markolosic.github.io/#person","name":"Marko Lošić","jobTitle":"QA Engineer","description":"QA Engineer at Bravo System in Banja Luka with 6+ years of manual and automated testing of web apps, mobile apps and browser extensions. Works daily with Playwright (C#), Maestro and Docker in CI, and tests local LLMs for product analytics. A primary school teacher by training (University of Banja Luka). Writes about what holds up in real test suites and always links the sources.","worksFor":{"@type":"Organization","name":"Bravo System"},"alumniOf":{"@type":"CollegeOrUniversity","name":"University of Banja Luka"},"url":"https://markolosic.github.io/","image":"https://markolosic.github.io/assets/marko.jpg","sameAs":["https://www.linkedin.com/in/markolo%C5%A1i%C4%87/","https://github.com/MarkoLosic","https://www.xn--uiteljskidnevnik-s7b.online/o-meni"]}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://markolosic.github.io/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://markolosic.github.io/blog/"},{"@type":"ListItem","position":3,"name":"Testcontainers: What Real Dependencies in Your Test Suite Actually Buy You, and What They Cost in CI","item":"https://markolosic.github.io/blog/testcontainers-integration-testing/"}]}]}</script>
+  <meta property="article:published_time" content="2026-12-28T09:00:00.000Z">
+  <meta property="article:modified_time" content="2026-12-28T09:00:00.000Z">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 13 13' shape-rendering='crispEdges'%3E%3Crect width='13' height='13' rx='3' fill='%2307090d'/%3E%3Cpath d='M10 3h1v1h-1zM9 4h2v1h-2zM2 5h1v1h-1zM8 5h2v1h-2zM2 6h2v1h-2zM7 6h2v1h-2zM3 7h2v1h-2zM6 7h2v1h-2zM4 8h3v1h-3zM5 9h1v1h-1z' fill='%23ffe600'/%3E%3C/svg%3E">
+  <link rel="preload" href="../../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../assets/fonts.css">
+  <link rel="stylesheet" href="../../styles.css">
+  <link rel="stylesheet" href="../../blog/blog.css">
+  <script>
+    try {
+      var t = localStorage.getItem('theme');
+      if (!t) t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+      document.documentElement.dataset.theme = t;
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  <div class="progress" id="progress" aria-hidden="true"></div>
+  <div class="bg-glow" aria-hidden="true"><span></span><span></span></div>
+
+  <header class="nav" id="nav">
+    <a class="brand" href="../../" aria-label="Marko Lošić — home">
+      <span class="brand-mark"><svg class="px" viewBox="0 0 9 9" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M8 1h1v1h-1zM7 2h2v1h-2zM0 3h1v1h-1zM6 3h2v1h-2zM0 4h2v1h-2zM5 4h2v1h-2zM1 5h2v1h-2zM4 5h2v1h-2zM2 6h3v1h-3zM3 7h1v1h-1z"/></svg></span>
+      <span class="brand-name">Marko&nbsp;Lošić</span>
+    </a>
+    <nav class="links" id="links" aria-label="Primary">
+      <a href="../../#top" data-i18n="nav_about">About</a>
+      <a href="../../#skills" data-i18n="nav_skills">Skills</a>
+      <a href="../../#ai" data-i18n="nav_ai">AI</a>
+      <a href="../../#experience" data-i18n="nav_exp">Experience</a>
+      <a href="../../#education" data-i18n="nav_edu">Education</a>
+      <a href="../../blog/" class="active" data-i18n="nav_blog">Blog</a>
+      <a href="../../#contact" data-i18n="nav_contact">Contact</a>
+    </nav>
+    <div class="tools">
+      <button class="pill-btn" id="lang" type="button" aria-label="Switch language">
+        <span data-lang-label="en">EN</span><span class="sep">/</span><span data-lang-label="sr">SR</span>
+      </button>
+      <button class="icon-btn" id="theme" type="button" aria-label="Toggle light / dark theme">
+        <svg class="px i-moon" viewBox="0 0 9 9" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M3 0h4v1h-4zM2 1h2v1h-2zM1 2h2v1h-2zM1 3h2v1h-2zM1 4h2v1h-2zM1 5h2v1h-2zM8 5h1v1h-1zM2 6h2v1h-2zM7 6h2v1h-2zM3 7h5v1h-5z"/></svg>
+        <svg class="px i-sun" viewBox="0 0 9 9" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M4 0h1v1h-1zM1 1h1v1h-1zM7 1h1v1h-1zM3 2h3v1h-3zM2 3h5v1h-5zM0 4h1v1h-1zM2 4h5v1h-5zM8 4h1v1h-1zM2 5h5v1h-5zM3 6h3v1h-3zM1 7h1v1h-1zM7 7h1v1h-1zM4 8h1v1h-1z"/></svg>
+      </button>
+      <button class="icon-btn menu-btn" id="menu" type="button" aria-label="Menu" aria-expanded="false">
+        <svg class="px" viewBox="0 0 9 9" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M0 1h9v1h-9zM0 4h9v1h-9zM0 7h9v1h-9z"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main class="wrap post-wrap">
+    <a class="back" href="../"><svg class="px" viewBox="0 0 9 9" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M3 1h1v1h-1zM2 2h1v1h-1zM1 3h1v1h-1zM0 4h9v1h-9zM1 5h1v1h-1zM2 6h1v1h-1zM3 7h1v1h-1z"/></svg> <span data-i18n="all_posts">All posts</span></a>
+    <article>
+      <header class="post-head">
+        <div class="meta"><time datetime="2026-12-28" data-fmt="long">28 December 2026</time><span>·</span><span>6 <span data-i18n="min_read">min read</span></span></div>
+        <h1 data-title-sr="Testcontainers: šta zaista dobijate sa pravim zavisnostima u testovima, a koliko vas to košta u CI-ju">Testcontainers: What Real Dependencies in Your Test Suite Actually Buy You, and What They Cost in CI</h1>
+        <p class="lead" data-excerpt-sr="Praktičan pogled na Testcontainers — kako da integracione testove pokrećete nad pravim bazama i redovima poruka, i koje zamke to donosi u CI-ju.">A practical look at using Testcontainers to run integration tests against real databases and queues, and the CI pitfalls that come with it.</p>
+        <div class="byline"><img src="../../assets/marko.jpg" alt="Marko Lošić" width="44" height="44" loading="lazy" decoding="async"><div><span class="by"><span data-i18n="by">By</span> <a href="../../#about" rel="author">Marko Lošić</a></span><span class="role" data-i18n="author_role">QA Engineer · 6+ years in testing</span></div></div>
+        <div class="tags"><span>qa</span><span>test-automation</span><span>testcontainers</span><span>integration-testing</span><span>ci-cd</span></div>
+      </header>
+      <div class="prose"><p>A test suite can be green for months and still miss the bug that takes down production on deploy day. One common reason: the tests never talked to the real database, queue, or cache your app depends on — they talked to a lightweight stand-in that behaves just differently enough to let a real problem through. Testcontainers is a tool built to close that gap by running the actual dependency, in a disposable Docker container, for the length of a single test run.</p>
+<p><img src="../../assets/blog/testcontainers-integration-testing.jpg" alt="Isometric illustration of shipping containers labeled Postgres, Redis, Kafka and Database on platforms and a conveyor belt. On the left, gauges titled &quot;CI runner resources&quot; show CPU at 82% next to a memory gauge and a &quot;Docker daemon&quot; icon, above a code window reading &quot;Tests passed&quot; and &quot;Testcontainers started in 3.4s&quot;. On the right, server racks carry a continuous integration pipeline: Build, Testcontainers, Integration tests, Deploy" width="1200" height="675" fetchpriority="high" decoding="async"></p>
+<h2 id="the-problem-with-convenient-stand-ins">The problem with convenient stand-ins</h2>
+<p>A common integration-testing shortcut is to swap a production dependency for something smaller and faster: an in-memory database instead of the real one, a fake queue instead of the real message broker. It's a reasonable instinct — these stand-ins start in milliseconds and need no extra infrastructure. The catch is that an in-memory database is not the same database engine your app runs against in production, and the two don't always agree on what's valid. A schema migration can use syntax the in-memory substitute quietly accepts and the production database rejects, and a test suite built on that substitute will never see the failure until it's a deploy-time outage.</p>
+<p>This is the gap Testcontainers is designed to close. Instead of a stand-in, each test (or test suite) starts a real instance of the dependency — Postgres, MySQL, Redis, Kafka, Elasticsearch, whatever the app actually uses — inside a Docker container (a lightweight, isolated package that runs a piece of software as if it had its own small machine), runs the tests against it, and tears the container down afterward. The library exists for most major languages (Java, Go, .NET, Python, Node), and the pattern is the same everywhere: describe the container you need, wait until it's actually ready, point your test's connection string at it, run the test.</p>
+<h2 id="what-this-looks-like-in-practice">What this looks like in practice</h2>
+<p>Here's a trimmed example in Java with JUnit 5, starting a real Postgres container for a repository test:</p>
+<pre><code class="lang-java">@Testcontainers
+class OrderRepositoryTest {
+
+    @Container
+    static PostgreSQLContainer&lt;?&gt; postgres =
+        new PostgreSQLContainer&lt;&gt;(&quot;postgres:16&quot;)
+            .withDatabaseName(&quot;orders_test&quot;);
+
+    @Test
+    void savesAndReloadsAnOrder() {
+        var dataSource = DataSourceBuilder.create()
+            .url(postgres.getJdbcUrl())
+            .username(postgres.getUsername())
+            .password(postgres.getPassword())
+            .build();
+
+        var repo = new OrderRepository(dataSource);
+        repo.save(new Order(&quot;ord-1&quot;, &quot;pending&quot;));
+
+        assertThat(repo.findById(&quot;ord-1&quot;).status())
+            .isEqualTo(&quot;pending&quot;);
+    }
+}</code></pre>
+<p>Nothing here is mocked. The test runs real SQL against a real Postgres engine, through the same JDBC driver and the same Flyway or Liquibase migrations the application uses in production, so a migration that's invalid on real Postgres fails the test instead of surfacing after a deploy. Frameworks like Spring Boot, Quarkus, and Micronaut now wire this up almost automatically, injecting the container's connection details straight into the app's configuration so you don't hand-wire a data source for every test class.</p>
+<p>Two patterns are worth adopting from the start rather than retrofitting later. First, let the library assign the container's port at runtime (<code>postgres.getJdbcUrl()</code> above) instead of hardcoding one — a fixed port collides the moment two test suites run side by side in CI. Second, for a test suite with dozens of integration test classes, starting a fresh container per class adds up fast; a shared &quot;singleton container&quot; that starts once for the whole run (or persists across local runs with a reuse flag) cuts that cost sharply without weakening the tests, since each test still resets its own data.</p>
+<h2 id="pitfalls-and-limits">Pitfalls and limits</h2>
+<p>Real infrastructure is heavier than a fake one, and that weight shows up in specific, predictable ways.</p>
+<p><strong>CI runners get resource-starved fast.</strong> A database container competes with your test runner for the same CPU and memory the CI box has, and many pipelines run Docker-in-Docker (one Docker daemon running inside another, needed when the CI job itself runs in a container), which adds a second layer of disk overhead on top of an already loaded runner. Run three or four such containers in parallel and container startup — not your application code — becomes the slowest, least predictable part of the pipeline.</p>
+<p><strong><code>Thread.sleep</code> is a trap, not a fix.</strong> It's tempting to wait a fixed number of seconds for a container to be &quot;ready,&quot; but readiness time varies with image pull speed and host load, so a fixed sleep is either too short (flaky failures) or too long (a slow suite) depending on the day. Poll for the actual condition you care about — a port accepting connections, a health endpoint returning 200 — with a sensible timeout, and let the test fail fast with a real error when that condition is never met.</p>
+<p><strong>Leaked containers quietly eat CI capacity.</strong> Every container a test starts needs to be stopped, including on a failed test; skip that and CI runners accumulate zombie containers until a job starts failing with &quot;resource exhausted&quot; errors that have nothing to do with the code being tested.</p>
+<p><strong>It's not a universal replacement.</strong> Locked-down CI environments without Docker access can't run it at all, and for a feature that's genuinely covered by a fast unit test, spinning up a container is pure overhead with no payoff. The right scope is the integration layer: the handful of tests that specifically exist to catch what a fake dependency would hide.</p>
+<h2 id="what-to-do-next">What to do next</h2>
+<ul><li>Pick one integration test suite that currently runs against an in-memory or mocked database, and convert its slowest or most-trusted test to a real container for the same engine you run in production.</li><li>Replace any fixed-delay waits in that suite with a polling check against an actual readiness signal.</li><li>If the suite has more than a handful of test classes, introduce a shared container (singleton pattern, or your framework's built-in Testcontainers support) before the per-class startup cost becomes a CI complaint.</li><li>Budget CI resources explicitly for this suite — run it on its own job or with limited parallelism — rather than discovering the contention after flaky failures start.</li></ul>
+<h2 id="sources">Sources</h2>
+<ul><li><a href="https://dzone.com/articles/testcontainers-explained-bringing-real-services-to" target="_blank" rel="noopener noreferrer">Testcontainers Explained: Bringing Real Services to Your Test Suite, DZone</a></li><li><a href="https://dev.to/ximanta/stop-lying-to-your-tests-real-infrastructure-testing-with-testcontainers-spring-boot-4-pl9" target="_blank" rel="noopener noreferrer">Stop Lying to Your Tests: Real Infrastructure Testing with Testcontainers (Spring Boot 4), DEV Community</a></li><li><a href="https://www.docker.com/blog/testcontainers-best-practices/" target="_blank" rel="noopener noreferrer">Testcontainers Best Practices, Docker</a></li><li><a href="https://seatunnel.apache.org/docs/3.1.0/developer/test-coding-guide" target="_blank" rel="noopener noreferrer">SeaTunnel Test Coding Guide: dynamic ports, polling over sleep, resource cleanup</a></li></ul></div>
+      <template id="prose-sr"><p>Testovi mogu mjesecima biti zeleni, a da ipak propuste bug koji obori produkciju na dan deploya. Jedan čest razlog: testovi nikad nisu razgovarali sa pravom bazom, redom poruka ili kešom od kojih aplikacija zavisi — razgovarali su sa laganom zamjenom koja se ponaša taman toliko drugačije da pravi problem prođe. Testcontainers je alat napravljen da zatvori tu rupu: pokreće pravu zavisnost, u Docker kontejneru za jednokratnu upotrebu, tačno onoliko koliko traje jedno pokretanje testova.</p>
+<p><img src="../../assets/blog/testcontainers-integration-testing.jpg" alt="Izometrijska ilustracija brodskih kontejnera sa natpisima Postgres, Redis, Kafka i Database na platformama i pokretnoj traci. Lijevo, mjerači sa naslovom „CI runner resources“ prikazuju CPU na 82%, pored mjerača memorije i ikone „Docker daemon“, a ispod njih je prozor sa kodom i porukama „Tests passed“ i „Testcontainers started in 3.4s“. Desno, na serverskim ormarima je prikazan CI pipeline: Build, Testcontainers, Integration tests, Deploy" width="1200" height="675" fetchpriority="high" decoding="async"></p>
+<h2 id="problem-sa-praktičnim-zamjenama">Problem sa praktičnim zamjenama</h2>
+<p>Česta prečica u integracionom testiranju je da se produkcijska zavisnost zamijeni nečim manjim i bržim: in-memory baza umjesto prave, lažni red umjesto pravog message brokera. Instinkt je razuman — takve zamjene se pokreću za nekoliko milisekundi i ne traže dodatnu infrastrukturu. Kvaka je u tome što in-memory baza nije isti engine nad kojim vaša aplikacija radi u produkciji, a njih dvije se ne slažu uvijek oko toga šta je ispravno. Migracija šeme može da koristi sintaksu koju in-memory zamjena tiho prihvati, a produkcijska baza odbije, i testovi izgrađeni na toj zamjeni nikad neće vidjeti grešku dok ona ne postane pad pri deployu.</p>
+<p>Upravo tu rupu Testcontainers treba da zatvori. Umjesto zamjene, svaki test (ili skup testova) pokreće pravu instancu zavisnosti — Postgres, MySQL, Redis, Kafka, Elasticsearch, šta god aplikacija zaista koristi — unutar Docker kontejnera (laganog, izolovanog paketa koji pokreće softver kao da ima svoju malu mašinu), izvrši testove nad njom, i poslije ugasi kontejner. Biblioteka postoji za većinu glavnih jezika (Java, Go, .NET, Python, Node), a obrazac je svuda isti: opišite kontejner koji vam treba, sačekajte da zaista bude spreman, usmjerite connection string testa na njega, pokrenite test.</p>
+<h2 id="kako-to-izgleda-u-praksi">Kako to izgleda u praksi</h2>
+<p>Evo skraćenog primjera u Javi sa JUnit 5, koji pokreće pravi Postgres kontejner za test repozitorijuma:</p>
+<pre><code class="lang-java">@Testcontainers
+class OrderRepositoryTest {
+
+    @Container
+    static PostgreSQLContainer&lt;?&gt; postgres =
+        new PostgreSQLContainer&lt;&gt;(&quot;postgres:16&quot;)
+            .withDatabaseName(&quot;orders_test&quot;);
+
+    @Test
+    void savesAndReloadsAnOrder() {
+        var dataSource = DataSourceBuilder.create()
+            .url(postgres.getJdbcUrl())
+            .username(postgres.getUsername())
+            .password(postgres.getPassword())
+            .build();
+
+        var repo = new OrderRepository(dataSource);
+        repo.save(new Order(&quot;ord-1&quot;, &quot;pending&quot;));
+
+        assertThat(repo.findById(&quot;ord-1&quot;).status())
+            .isEqualTo(&quot;pending&quot;);
+    }
+}</code></pre>
+<p>Ovdje ništa nije mockovano. Test izvršava pravi SQL nad pravim Postgres engineom, kroz isti JDBC drajver i iste Flyway ili Liquibase migracije koje aplikacija koristi u produkciji, pa migracija koja nije ispravna na pravom Postgresu obori test umjesto da ispliva nakon deploya. Frameworci kao što su Spring Boot, Quarkus i Micronaut danas ovo povezuju skoro automatski: podatke za konekciju na kontejner ubacuju pravo u konfiguraciju aplikacije, pa ne morate ručno da povezujete izvor podataka za svaku test klasu.</p>
+<p>Dva obrasca vrijedi usvojiti od početka, umjesto da ih naknadno ugrađujete. Prvo, pustite biblioteku da dodijeli port kontejnera pri pokretanju (<code>postgres.getJdbcUrl()</code> iznad) umjesto da ga upišete fiksno — fiksni port dovodi do sudara čim se dva skupa testova pokrenu uporedo u CI-ju. Drugo, kod projekta sa desetinama integracionih test klasa, trošak pokretanja novog kontejnera po klasi se brzo nakupi; zajednički „singleton kontejner“ koji se pokrene jednom za cijelo izvršavanje (ili ostaje živ između lokalnih pokretanja uz reuse opciju) drastično smanjuje taj trošak, a ne slabi testove, jer svaki test i dalje resetuje svoje podatke.</p>
+<h2 id="zamke-i-ograničenja">Zamke i ograničenja</h2>
+<p>Prava infrastruktura je teža od lažne, i ta težina se pokazuje na konkretne, predvidljive načine.</p>
+<p><strong>CI runneri brzo ostanu bez resursa.</strong> Kontejner sa bazom se takmiči sa test runnerom za isti CPU i istu memoriju koju CI mašina ima, a mnogi pipelinei koriste Docker-in-Docker (jedan Docker daemon koji radi unutar drugog, potreban kada se i sam CI posao izvršava u kontejneru), što dodaje još jedan sloj opterećenja diska na već opterećen runner. Pokrenite tri ili četiri takva kontejnera paralelno i pokretanje kontejnera — a ne kod vaše aplikacije — postaje najsporiji i najmanje predvidljiv dio pipelinea.</p>
+<p><strong><code>Thread.sleep</code> je zamka, a ne rješenje.</strong> Primamljivo je sačekati fiksan broj sekundi da kontejner bude „spreman“, ali vrijeme do spremnosti zavisi od brzine preuzimanja imagea i opterećenja mašine, pa je fiksno čekanje, zavisno od dana, ili prekratko (nestabilni testovi) ili predugo (spori testovi). Umjesto toga, periodično provjeravajte stvarni uslov koji vam je bitan — port koji prihvata konekcije, health endpoint koji vraća 200 — uz razuman timeout, i pustite da test brzo padne sa pravom greškom kada se taj uslov ne ispuni.</p>
+<p><strong>Zaostali kontejneri tiho jedu CI kapacitet.</strong> Svaki kontejner koji test pokrene mora i da se ugasi, čak i kada test padne; preskočite to i na CI runnerima se gomilaju zombi kontejneri, dok neki posao ne počne da pada sa „resource exhausted“ greškama koje nemaju nikakve veze sa kodom koji se testira.</p>
+<p><strong>Nije univerzalna zamjena.</strong> Zaključana CI okruženja bez pristupa Dockeru uopšte ne mogu da ga pokrenu, a za funkcionalnost koju brz unit test zaista pokriva, podizanje kontejnera je čist trošak bez ikakve koristi. Pravo mjesto mu je integracioni sloj: ona nekolicina testova koji postoje baš zato da uhvate ono što bi lažna zavisnost sakrila.</p>
+<h2 id="šta-dalje">Šta dalje</h2>
+<ul><li>Izaberite jedan skup integracionih testova koji se trenutno izvršava nad in-memory ili mockovanom bazom, i prebacite njegov najsporiji test, ili onaj kojem najviše vjerujete, na pravi kontejner sa istim engineom koji koristite u produkciji.</li><li>Zamijenite sva fiksna čekanja u tom skupu periodičnom provjerom stvarnog signala spremnosti.</li><li>Ako skup ima više od nekoliko test klasa, uvedite zajednički kontejner (singleton obrazac ili ugrađenu Testcontainers podršku vašeg frameworka) prije nego što trošak pokretanja po klasi postane pritužba na CI.</li><li>Eksplicitno planirajte CI resurse za ove testove — pokrećite ih u zasebnom poslu ili uz ograničen paralelizam — umjesto da borbu za resurse otkrijete tek kada testovi počnu nasumično da padaju.</li></ul>
+<h2 id="izvori">Izvori</h2>
+<ul><li><a href="https://dzone.com/articles/testcontainers-explained-bringing-real-services-to" target="_blank" rel="noopener noreferrer">Testcontainers Explained: Bringing Real Services to Your Test Suite, DZone</a></li><li><a href="https://dev.to/ximanta/stop-lying-to-your-tests-real-infrastructure-testing-with-testcontainers-spring-boot-4-pl9" target="_blank" rel="noopener noreferrer">Stop Lying to Your Tests: Real Infrastructure Testing with Testcontainers (Spring Boot 4), DEV Community</a></li><li><a href="https://www.docker.com/blog/testcontainers-best-practices/" target="_blank" rel="noopener noreferrer">Testcontainers Best Practices, Docker</a></li><li><a href="https://seatunnel.apache.org/docs/3.1.0/developer/test-coding-guide" target="_blank" rel="noopener noreferrer">SeaTunnel Test Coding Guide: dynamic ports, polling over sleep, resource cleanup</a></li></ul></template>
+    </article>
+    <aside class="author-box card" aria-labelledby="author-box-h">
+      <img src="../../assets/marko.jpg" alt="Marko Lošić" width="88" height="88" loading="lazy" decoding="async">
+      <div>
+        <span class="author-kicker"><span data-i18n="about_author">About the author</span></span>
+        <h2 id="author-box-h"><a href="../../#about" rel="author">Marko Lošić</a></h2>
+        <p class="role"><span data-i18n="author_role">QA Engineer · 6+ years in testing</span></p>
+        <p class="bio"><span data-i18n="author_bio">QA Engineer at Bravo System in Banja Luka with 6+ years of manual and automated testing of web apps, mobile apps and browser extensions. Works daily with Playwright (C#), Maestro and Docker in CI, and tests local LLMs for product analytics. A primary school teacher by training (University of Banja Luka). Writes about what holds up in real test suites and always links the sources.</span></p>
+        <div class="author-links">
+          <a href="../../#about"><span data-i18n="more_about">More about me</span></a>
+          <a href="https://www.linkedin.com/in/markolo%C5%A1i%C4%87/" target="_blank" rel="noopener me">LinkedIn</a>
+          <a href="https://github.com/MarkoLosic" target="_blank" rel="noopener me">GitHub</a>
+          <a href="https://www.xn--uiteljskidnevnik-s7b.online/o-meni" target="_blank" rel="noopener me"><span data-i18n="teaching_blog">Teaching blog</span></a>
+        </div>
+      </div>
+    </aside>
+    <div class="post-end">
+      <button class="btn ghost" id="share" type="button" data-i18n="copy_link">Copy link</button>
+      <a class="btn primary" href="../../#contact" data-i18n="contact_cta">Get in touch</a>
+    </div>
+    <section class="more-posts"><h2 data-i18n="more_posts">Related posts</h2><div class="post-grid">
+      <a class="post-card card glow" href="../load-testing-qa-teams-k6-thresholds/" data-title-sr="Load testiranje za QA timove: šta k6 hvata, a šta prolazni prag i dalje može da sakrije" data-excerpt-sr="Praktičan k6 vodič za QA timove: pisanje load testa, postavljanje pragova i zamke zbog kojih zelen dashboard može da zavara."><div class="meta"><time datetime="2026-11-20" data-fmt="short">20 Nov 2026</time><span>·</span><span>6 <span data-i18n="min_read">min read</span></span></div><h3>Load Testing for QA Teams: What k6 Catches, and What a Passing Threshold Can Still Hide</h3><p>A practical k6 walkthrough for QA teams: scripting a load test, setting thresholds, and the pitfalls that make a green dashboard misleading.</p></a>
+      <a class="post-card card glow" href="../visual-regression-testing-ui-bugs/" data-title-sr="Vizuelno regresiono testiranje: kako uhvatiti UI bagove pored kojih vaši funkcionalni testovi prolaze" data-excerpt-sr="Zašto provjere na nivou piksela hvataju greške u rasporedu koje funkcionalni testovi propuštaju, kako ih spriječiti da budu nestabilne i koji alati se zaista uklapaju u vaš pipeline."><div class="meta"><time datetime="2026-10-23" data-fmt="short">23 Oct 2026</time><span>·</span><span>5 <span data-i18n="min_read">min read</span></span></div><h3>Visual Regression Testing: Catching the UI Bugs Your Functional Tests Walk Right Past</h3><p>Why pixel-level checks catch layout bugs functional tests miss, how to stop them from flaking, and which tools actually fit your pipeline.</p></a>
+      <a class="post-card card glow" href="../accessibility-testing-automation-coverage-gap/" data-title-sr="Automatsko testiranje pristupačnosti hvata samo dio problema — evo šta zatvara jaz" data-excerpt-sr="Skeneri poput axe-core hvataju samo dio stvarnih problema sa pristupačnošću. Evo kako da ih razumno uvežete u CI i šta i dalje zahtijeva čovjeka."><div class="meta"><time datetime="2026-10-15" data-fmt="short">15 Oct 2026</time><span>·</span><span>5 <span data-i18n="min_read">min read</span></span></div><h3>Automated Accessibility Testing Catches Only Part of Your Problems — Here's What Closes the Gap</h3><p>Scanners like axe-core catch only a portion of real accessibility failures. Here's how to wire them into CI sensibly and what still needs a human.</p></a></div></section>
+  </main>
+  <footer class="footer wrap">
+    <span>© <span id="year">2026</span> Marko Lošić</span>
+    <a href="../../#contact" data-i18n="contact_cta">Get in touch</a>
+    <button type="button" data-consent data-i18n="cookies">Cookie settings</button>
+    <a href="../../" data-i18n="back_home">Back to home ↑</a>
+  </footer>
+  <script src="../../js/consent.js" data-ga="G-TP2Z3K3Z94"></script>
+  <script src="../../blog/common.js"></script>
+  <script src="../post.js"></script>
+</body>
+</html>

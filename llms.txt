@@ -23,15 +23,16 @@ Contact: markolosic1993@gmail.com
 - [GitHub](https://github.com/MarkoLosic)
 - [Teaching blog (Serbian)](https://www.xn--uiteljskidnevnik-s7b.online/blog): my blog on classroom practice, education research and technology in teaching
 
-## Blog (59 articles in English and Serbian)
+## Blog (60 articles in English and Serbian)
 
-- [Blog (English)](https://markolosic.github.io/blog/): 59 articles on QA, test automation, mobile and AI testing
-- [Blog (Serbian)](https://markolosic.github.io/sr/blog/): 59 articles in Serbian
+- [Blog (English)](https://markolosic.github.io/blog/): 60 articles on QA, test automation, mobile and AI testing
+- [Blog (Serbian)](https://markolosic.github.io/sr/blog/): 60 articles in Serbian
 - [Full article index for LLMs](https://markolosic.github.io/llms-full.txt): complete catalog with summaries and tags
 - [RSS](https://markolosic.github.io/rss.xml)
 
 ### Latest Articles
 
+- [Testcontainers: What Real Dependencies in Your Test Suite Actually Buy You, and What They Cost in CI](https://markolosic.github.io/blog/testcontainers-integration-testing/): A practical look at using Testcontainers to run integration tests against real databases and queues, and the CI pitfalls that come with it.
 - [Testing for Cost Regressions: When an AI Feature Still Works, But Costs Ten Times More](https://markolosic.github.io/blog/ai-cost-regression-testing-token-spend/): AI features can get far more expensive without anyone touching the model or the prompt. Here's how to add cost regression checks to your QA process.
 - [Behavior-Driven Development: Where Given/When/Then Earns Its Keep, and Where It Becomes Ceremony](https://markolosic.github.io/blog/bdd-gherkin-given-when-then-practical-guide/): A practical look at Behavior-Driven Development and Gherkin — what the format is actually for, a worked example, and the maintenance traps that turn a BDD suite into busywork.
 - [Low-Code Test Automation in 2026: What It Actually Solves, and What It Quietly Costs You](https://markolosic.github.io/blog/low-code-test-automation-tradeoffs/): A practical look at low-code test automation platforms in 2026 — what they speed up, where vendor lock-in and debugging limits bite, and how to decide if one fits your team.
@@ -41,4 +42,3 @@ Contact: markolosic1993@gmail.com
 - [Testing Structured AI Output: Where JSON Schemas Quietly Break](https://markolosic.github.io/blog/structured-output-testing/): AI features that return data instead of text aren't automatically correct just because the data is well-formed. Here's where that assumption breaks, and how to test for it.
 - [Equivalence Partitioning and Boundary Value Analysis: The Boundaries Worth Testing Aren't Always in the Spec](https://markolosic.github.io/blog/equivalence-partitioning-boundary-value-analysis/): A practical refresher on equivalence partitioning and boundary value analysis, and the infrastructure and pagination limits most test suites miss.
 - [When Your AI Feature Breaks and You Didn't Change Anything](https://markolosic.github.io/blog/testing-ai-model-drift-vendor-updates/): Why AI-powered features can suddenly behave worse even when nobody touched the code, and simple ways to catch it before users do.
-- [Mocks, Stubs, and Fakes: The Test Doubles That Can Pass While Your Integration Breaks](https://markolosic.github.io/blog/test-doubles-mocks-stubs-fakes/): A plain-language guide to mocks, stubs, and fakes — the stand-ins testers use for real systems — and the specific ways each one can let a bug through.
